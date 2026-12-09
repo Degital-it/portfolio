@@ -49,13 +49,17 @@ const staticTranslations = {
     "contact.copy": "Copier l'e-mail", "contact.copied": "E-mail copié ✓",
     "footer.made": "Conçu et codé à la main, sans framework.", "footer.top": "Haut de page ↑",
     "detail.back": "← Tous les projets",
+    "a11y.nav": "Navigation principale", "a11y.lang": "Langue", "a11y.theme": "Changer le thème",
+    "a11y.menu": "Ouvrir le menu", "a11y.portrait": "Portrait de Hicham Mellal",
+    "title.home": "Hicham Mellal — Développeur Full-Stack", "title.projects": "Projets — Hicham Mellal",
+    "meta.home": "Hicham Mellal, développeur Full-Stack (Laravel, React, TypeScript, PostgreSQL) basé en Algérie : applications web, SaaS et logiciels de gestion.",
     "term.role": "développeur full-stack", "term.status": "Rentivo en construction"
   },
   en: {
     "nav.about": "About", "nav.projects": "Work", "nav.skills": "Skills",
-    "nav.journey": "Journey", "nav.contact": "Contact", "nav.cv": "Résumé",
+    "nav.journey": "Journey", "nav.contact": "Contact", "nav.cv": "Resume",
     "hero.title": "Full-Stack Developer", "hero.available": "Open to international opportunities",
-    "hero.viewProjects": "See my work", "hero.cv": "Download my résumé (EN)", "hero.location": "Tizi-Ouzou, Algeria",
+    "hero.viewProjects": "See my work", "hero.cv": "Download my resume", "hero.location": "Tizi-Ouzou, Algeria",
     "about.title": "About",
     "lang.title": "Languages", "qual.title": "Strengths",
     "projects.title": "Selected work",
@@ -72,6 +76,10 @@ const staticTranslations = {
     "contact.copy": "Copy email", "contact.copied": "Email copied ✓",
     "footer.made": "Designed and hand-coded, no framework.", "footer.top": "Back to top ↑",
     "detail.back": "← All projects",
+    "a11y.nav": "Main navigation", "a11y.lang": "Language", "a11y.theme": "Toggle theme",
+    "a11y.menu": "Open menu", "a11y.portrait": "Portrait of Hicham Mellal",
+    "title.home": "Hicham Mellal — Full-Stack Developer", "title.projects": "Projects — Hicham Mellal",
+    "meta.home": "Hicham Mellal, Full-Stack Developer (Laravel, React, TypeScript, PostgreSQL) based in Algeria: web applications, SaaS and business software.",
     "term.role": "full-stack developer", "term.status": "building Rentivo"
   }
 };
@@ -85,10 +93,13 @@ function renderAll() {
   const d = portfolioData, L = state.lang;
   document.documentElement.lang = L;
 
-  $$("[data-i18n]").forEach((el) => {
-    const label = staticTranslations[L][el.dataset.i18n];
-    if (label) el.textContent = label;
-  });
+  const T = staticTranslations[L];
+  $$("[data-i18n]").forEach((el) => { const v = T[el.dataset.i18n]; if (v) el.textContent = v; });
+  $$("[data-i18n-aria]").forEach((el) => { const v = T[el.dataset.i18nAria]; if (v) el.setAttribute("aria-label", v); });
+  $$("[data-i18n-alt]").forEach((el) => { const v = T[el.dataset.i18nAlt]; if (v) el.setAttribute("alt", v); });
+  const page = document.body.dataset.page;
+  if (T["title." + page]) document.title = T["title." + page];
+  if (page === "home") $('meta[name="description"]')?.setAttribute("content", T["meta.home"]);
 
   fill("heroText", TPL.esc(t(d.personal.heroText)));
   fill("marquee", TPL.marquee(d));
