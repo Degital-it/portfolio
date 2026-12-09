@@ -1,0 +1,783 @@
+/* ============================================================
+   DATA.JS — Toutes les informations du portfolio sont ici.
+   Modifie UNIQUEMENT ce fichier pour mettre à jour le site.
+   Chaque champ texte est un objet { fr, en }.
+   ============================================================ */
+
+const portfolioData = {
+  personal: {
+    name: "Hicham Mellal",
+    title: { fr: "Développeur Full-Stack", en: "Full-Stack Developer" },
+    location: { fr: "Tizi-Ouzou, Algérie", en: "Tizi-Ouzou, Algeria" },
+    phone: "+213 654 865 281",
+    email: "hichammellal.dev@gmail.com",
+    mobility: { fr: "Mobilité internationale", en: "International mobility" },
+    available: { fr: "Disponible pour opportunités internationales", en: "Available for international opportunities" },
+    heroText: {
+      fr: "Je conçois et développe des applications web, des solutions SaaS et des logiciels de gestion adaptés aux besoins métiers.",
+      en: "I design and build web applications, SaaS solutions and business management software tailored to real-world needs."
+    },
+    cvLink: "assets/cv/CV-Hicham-Mellal.pdf",
+ photo: "assets/images/hicham1.jpeg",
+  showPhoto: true
+  },
+
+  about: {
+    fr: "Développeur full-stack titulaire d'un BTS en Informatique (Développement d'Applications Multiplateformes), avec une expérience concrète dans la conception et la livraison d'applications web, de solutions SaaS et de logiciels de gestion. Indépendant depuis 2025, je réalise des projets pour des clients professionnels et développe mes propres produits SaaS. À l'aise sur le frontend, le backend, les bases de données, l'intégration d'API et le déploiement, je souhaite rejoindre une équipe technique pour contribuer à des projets logiciels concrets.",
+    en: "Full-stack developer with a BTS in Computer Science (Multiplatform Application Development), with hands-on experience designing and delivering web applications, SaaS solutions and management software. Independent since 2025, I build projects for professional clients and develop my own SaaS products. Comfortable across frontend, backend, databases, API integration and deployment, I want to join a technical team to contribute to concrete software projects."
+  },
+
+  stats: [
+    { value: "9+", label: { fr: "Projets réalisés", en: "Projects delivered" }, note: "Cf. projets ci-dessous" },
+    { value: "2025", label: { fr: "Indépendant depuis", en: "Independent since" }, note: "" },
+    { value: "20+", label: { fr: "Technologies", en: "Technologies" }, note: "" },
+    { value: "3", label: { fr: "SaaS en cours", en: "SaaS in progress" }, note: "" }
+  ],
+
+  /* Compétences par catégorie — ajouter/retirer des items librement */
+  skills: [
+    { category: { fr: "Frontend", en: "Frontend" }, items: ["HTML5","CSS3","JavaScript","React","Angular","Next.js","Bootstrap"] },
+    { category: { fr: "Backend", en: "Backend" }, items: ["Laravel","PHP","Java","Java EE","C#",".NET / ASP.NET"] },
+    { category: { fr: "Bases de données", en: "Databases" }, items: ["MySQL","MariaDB"] },
+    { category: { fr: "API & intégration", en: "API & integration" }, items: ["REST API","Intégration de services externes / External services","WhatsApp Business API"] },
+    { category: { fr: "Outils", en: "Tools" }, items: ["Git","GitHub","VS Code","Visual Studio","NetBeans","Eclipse","Android Studio","XAMPP","phpMyAdmin","MySQL Workbench"] },
+    { category: { fr: "Systèmes", en: "Systems" }, items: ["Windows 10/11","Linux (notions / basics)","Déploiement VPS / VPS deployment"] },
+    { category: { fr: "Smartphones", en: "Smartphones" }, items: ["Installation & dépannage / setup & troubleshooting","Réparation GSM / GSM repair"] },
+    { category: { fr: "Bureautique", en: "Office" }, items: ["Word","Excel","PowerPoint"] }
+  ],
+
+  /* Expérience professionnelle */
+  experiences: [
+    {
+      role: { fr: "Développeur Full-Stack Freelance", en: "Freelance Full-Stack Developer" },
+      company: { fr: "Auto-entrepreneur", en: "Self-employed" },
+      period: { fr: "Mai 2025 – Présent", en: "May 2025 – Present" },
+      bullets: {
+        fr: [
+          "Gestion du cycle complet des projets : recueil des besoins, conception, développement, tests, livraison et suivi.",
+          "Développement de solutions web, SaaS et logiciels de gestion adaptés aux besoins métier de clients professionnels.",
+          "Intégration de bases de données et de services externes."
+        ],
+        en: [
+          "Full project lifecycle management: requirements gathering, design, development, testing, delivery and follow-up.",
+          "Development of web solutions, SaaS and management software tailored to professional clients' business needs.",
+          "Database and external service integration."
+        ]
+      }
+    },
+    {
+      role: { fr: "Agent de Dispatch", en: "Dispatch Agent" },
+      company: { fr: "Entreprise de livraison", en: "Delivery company" },
+      period: { fr: "Oct. 2025 – Mars 2026", en: "Oct. 2025 – Mar. 2026" },
+      bullets: {
+        fr: ["Coordination des tournées de livraison en temps réel, suivi opérationnel des livreurs et résolution des incidents."],
+        en: ["Real-time coordination of delivery routes, operational tracking of drivers and incident resolution."]
+      }
+    },
+    {
+      role: { fr: "Commerçant E-commerce", en: "E-commerce Merchant" },
+      company: { fr: "Activité indépendante", en: "Independent activity" },
+      period: { fr: "2023 – Présent", en: "2023 – Present" },
+      bullets: {
+        fr: ["Gestion d'une activité de vente en ligne en parallèle du développement : publicité Facebook / TikTok, création de contenus et gestion des réseaux sociaux."],
+        en: ["Managing an online sales activity alongside development: Facebook / TikTok advertising, content creation and social media management."]
+      }
+    }
+  ],
+
+  /* Projets — chaque objet génère une carte + une page détail via project.html?id=... */
+  projects: [
+   
+{
+  id: "saas-notifications-livraison",
+
+  title: {
+    fr: "SaaS d'automatisation des notifications clients",
+    en: "Customer Notification Automation SaaS"
+  },
+
+  client: {
+    fr: "Entreprise de livraison",
+    en: "Delivery company"
+  },
+
+  category: "saas",
+
+  type: {
+    fr: "Projet client",
+    en: "Client project"
+  },
+
+  status: {
+    fr: "Réalisé",
+    en: "Completed"
+  },
+
+  short: {
+    fr: "Développement d'une solution SaaS permettant d'automatiser les notifications clients liées au suivi des colis, grâce à l'intégration de l'API WhatsApp Business et à la synchronisation des données de livraison.",
+    en: "Development of a SaaS solution to automate customer notifications related to parcel tracking through WhatsApp Business API integration and delivery data synchronization."
+  },
+
+  context: {
+    fr: "Dans le cadre de la digitalisation de ses opérations, une entreprise de livraison avait besoin d'une solution permettant d'automatiser la communication avec ses clients et de les informer de l'évolution de leurs livraisons. Le projet consistait à mettre en place un système centralisé capable de synchroniser les données de livraison et de déclencher automatiquement les notifications correspondantes.",
+    en: "As part of its operational digitalization, a delivery company needed a solution to automate customer communication and keep customers informed about delivery progress. The project involved building a centralized system capable of synchronizing delivery data and triggering corresponding notifications automatically."
+  },
+
+  problem: {
+    fr: "La gestion manuelle des notifications représentait une charge opérationnelle supplémentaire. Elle nécessitait des interventions répétitives et pouvait entraîner des retards dans la transmission des informations aux clients. L'entreprise avait besoin d'un processus plus automatisé, fiable et centralisé.",
+    en: "Manual notification management created additional operational workload. It required repetitive interventions and could delay the delivery of information to customers. The company needed a more automated, reliable and centralized process."
+  },
+
+  solution: {
+    fr: "Conception et développement d'une application web basée sur Laravel, intégrant l'API WhatsApp Business et le service de suivi des colis Ecotrack. Le système assure la synchronisation périodique des données de livraison, analyse leur évolution et permet l'automatisation de l'envoi des notifications WhatsApp aux clients. L'application dispose également d'un tableau de bord permettant de suivre les envois et les erreurs de notification. La solution a été déployée sur un serveur VPS.",
+    en: "Design and development of a web application based on Laravel, integrating the WhatsApp Business API and Ecotrack parcel tracking service. The system periodically synchronizes delivery data, monitors status changes and automates the sending of WhatsApp notifications to customers. The application also includes a dashboard for monitoring sent notifications and delivery errors. The solution was deployed on a VPS."
+  },
+
+  features: {
+    fr: [
+      "Intégration de l'API WhatsApp Business",
+      "Intégration du service de suivi des colis Ecotrack",
+      "Synchronisation automatique des données de livraison",
+      "Automatisation des notifications clients",
+      "Tableau de bord de suivi des notifications",
+      "Suivi des envois réussis et des erreurs",
+      "Filtrage des données par expéditeur",
+      "Déploiement et configuration sur VPS"
+    ],
+    en: [
+      "WhatsApp Business API integration",
+      "Ecotrack parcel tracking integration",
+      "Automatic delivery data synchronization",
+      "Automated customer notifications",
+      "Notification monitoring dashboard",
+      "Successful and failed message tracking",
+      "Sender-based data filtering",
+      "VPS deployment and configuration"
+    ]
+  },
+
+  role: {
+    fr: "Conception, développement backend, intégration des API, mise en place des automatisations et déploiement de la solution.",
+    en: "System design, backend development, API integration, automation implementation and solution deployment."
+  },
+
+  technologies: [
+    "Laravel",
+    "PHP",
+    "MySQL",
+    "WhatsApp Business API",
+    "Ecotrack API",
+    "VPS"
+  ],
+
+  filters: ["web", "saas", "backend", "freelance"],
+
+  images: [
+    "assets/images/notifications-livraison-1.png"
+  ],
+
+  github: "",
+  demo: ""
+}
+,
+  
+{
+  id: "saas-archives-municipales",
+
+  title: {
+    fr: "SaaS de gestion des archives municipales",
+    en: "Municipal Archives Management SaaS"
+  },
+
+  client: {
+    fr: "Structure municipale",
+    en: "Municipal institution"
+  },
+
+  category: "saas",
+
+  type: {
+    fr: "Projet professionnel",
+    en: "Professional project"
+  },
+
+  status: {
+    fr: "En cours",
+    en: "In progress"
+  },
+
+  short: {
+    fr: "Conception et développement d'une application web dédiée à la gestion, au classement et à la recherche numérique des archives municipales.",
+    en: "Design and development of a web application dedicated to the management, classification and digital search of municipal archives."
+  },
+
+  context: {
+    fr: "Ce projet consiste à développer une solution numérique destinée à une structure municipale afin de faciliter la gestion et l'organisation de ses archives. L'objectif est de mettre en place un système centralisé permettant de structurer les informations archivées et de simplifier leur consultation.",
+    en: "This project involves developing a digital solution for a municipal institution to facilitate archive management and organization. The objective is to establish a centralized system for structuring archived information and simplifying access to records."
+  },
+
+  problem: {
+    fr: "La gestion des archives nécessite une organisation rigoureuse et un système de classement permettant de retrouver rapidement les documents. L'absence d'un outil numérique centralisé peut compliquer la consultation, le classement et le suivi des archives.",
+    en: "Archive management requires a structured classification system that makes documents easy to retrieve. The absence of a centralized digital tool can make consultation, classification and archive tracking more difficult."
+  },
+
+  solution: {
+    fr: "Conception et développement d'une application web avec Laravel et MySQL, destinée à centraliser la gestion des archives municipales. La solution vise à structurer les données archivées et à faciliter leur consultation grâce à un système de recherche organisé. Le projet est actuellement en cours de développement.",
+    en: "Design and development of a web application using Laravel and MySQL to centralize municipal archive management. The solution aims to structure archived data and facilitate access through an organized search system. The project is currently under development."
+  },
+
+  features: {
+    fr: [
+      "Gestion numérique des archives",
+      "Organisation et classement des données archivées",
+      "Recherche structurée des archives",
+      "Centralisation des informations",
+      "Consultation des archives"
+    ],
+    en: [
+      "Digital archive management",
+      "Organization and classification of archived data",
+      "Structured archive search",
+      "Centralized information management",
+      "Archive consultation"
+    ]
+  },
+
+  role: {
+    fr: "Analyse des besoins, conception de la solution et développement de l'application web.",
+    en: "Requirements analysis, solution design and web application development."
+  },
+
+  technologies: [
+    "Laravel",
+    "PHP",
+    "MySQL"
+  ],
+
+  filters: ["web", "saas", "backend", "in-progress"],
+
+  images: [
+    "assets/images/Admin-archivage.png"
+  ],
+
+  github: "",
+  demo: ""
+}
+,
+ {
+  id: "saas-atelier-mecanique",
+  title: {
+    fr: "SaaS de gestion d'atelier mécanique",
+    en: "Mechanical Workshop Management SaaS"
+  },
+  client: {
+    fr: "Projet en équipe",
+    en: "Team project"
+  },
+  category: "saas",
+  type: {
+    fr: "Projet en équipe",
+    en: "Team project"
+  },
+  status: {
+    fr: "Réalisé",
+    en: "Delivered"
+  },
+  short: {
+    fr: "Conception et développement d'une plateforme SaaS de gestion d'atelier mécanique, avec une architecture frontend/backend et des fonctionnalités adaptées aux besoins métier.",
+    en: "Design and development of a mechanical workshop management SaaS platform, featuring a frontend/backend architecture and business-specific management features."
+  },
+  context: {
+    fr: "Développement en équipe d'une solution SaaS destinée à moderniser et simplifier la gestion quotidienne d'un atelier mécanique.",
+    en: "Team development of a SaaS solution designed to modernise and simplify the daily operations of a mechanical workshop."
+  },
+  problem: {
+    fr: "Nécessité de centraliser les opérations et les informations de gestion de l'atelier au sein d'une seule plateforme.",
+    en: "The need to centralise workshop operations and management information within a single platform."
+  },
+  solution: {
+    fr: "Conception et développement d'une application web complète reposant sur Angular pour le frontend, Laravel pour le backend et MySQL pour la gestion des données.",
+    en: "Design and development of a complete web application using Angular for the frontend, Laravel for the backend and MySQL for data management."
+  },
+  features: {
+    fr: [
+      "Développement de l'interface frontend avec Angular",
+      "Développement du backend avec Laravel",
+      "Conception et gestion de la base de données MySQL",
+      "Développement de fonctionnalités de gestion métier"
+    ],
+    en: [
+      "Frontend development with Angular",
+      "Backend development with Laravel",
+      "MySQL database design and management",
+      "Development of business management features"
+    ]
+  },
+  role: {
+    fr: "Membre de l'équipe de développement, participant à la conception et au développement frontend et backend.",
+    en: "Development team member, contributing to frontend and backend design and development."
+  },
+  technologies: ["Angular", "Laravel", "MySQL"],
+  filters: ["web", "saas", "team", "delivered"],
+  images: [
+    "assets/images/sira-services.png"
+  ],
+  github: "",
+  demo: ""
+},
+    
+{
+  id: "saas-location-vehicules",
+
+  title: {
+    fr: "SaaS de gestion pour agences de location de véhicules",
+    en: "Vehicle Rental Management SaaS"
+  },
+
+  client: {
+    fr: "Produit personnel",
+    en: "Personal product"
+  },
+
+  category: "saas",
+
+  type: {
+    fr: "Produit SaaS personnel",
+    en: "Personal SaaS product"
+  },
+
+  status: {
+    fr: "En cours de développement",
+    en: "Under development"
+  },
+
+  short: {
+    fr: "Conception et développement d'une plateforme SaaS destinée aux agences de location de véhicules, avec un modèle économique basé sur des abonnements.",
+    en: "Design and development of a SaaS platform for vehicle rental agencies, built around a subscription-based business model."
+  },
+
+  context: {
+    fr: "Ce projet personnel consiste à concevoir une solution logicielle destinée aux professionnels de la location automobile. L'objectif est de proposer une plateforme web adaptée à leurs besoins métier, accessible en ligne et commercialisable sous forme d'abonnements.",
+    en: "This personal project involves designing a software solution for vehicle rental professionals. The goal is to provide a web platform tailored to their business needs, accessible online and offered through subscription plans."
+  },
+
+  problem: {
+    fr: "Les agences de location de véhicules ont besoin d'outils adaptés pour organiser et gérer leurs activités quotidiennes. Le projet vise à répondre à ce besoin en développant une solution centralisée, conçue spécifiquement pour ce secteur d'activité.",
+    en: "Vehicle rental agencies need suitable tools to organize and manage their daily operations. This project aims to address this need by developing a centralized solution specifically designed for this industry."
+  },
+
+  solution: {
+    fr: "Conception et développement autonomes d'une plateforme SaaS avec Next.js pour le frontend, Laravel pour le backend et MySQL pour la gestion des données. Le produit est pensé pour une commercialisation par abonnements, avec une architecture destinée à accueillir plusieurs agences clientes. Le développement est actuellement en cours.",
+    en: "Independent design and development of a SaaS platform using Next.js for the frontend, Laravel for the backend and MySQL for data management. The product is designed for subscription-based commercialization, with an architecture intended to support multiple rental agency customers. Development is currently ongoing."
+  },
+
+  features: {
+    fr: [
+      "Plateforme SaaS dédiée aux agences de location",
+      "Architecture frontend avec Next.js",
+      "Backend développé avec Laravel",
+      "Gestion des données avec MySQL",
+      "Modèle économique basé sur les abonnements",
+      "Conception d'une solution destinée à plusieurs agences"
+    ],
+    en: [
+      "SaaS platform dedicated to vehicle rental agencies",
+      "Frontend architecture with Next.js",
+      "Backend developed with Laravel",
+      "MySQL database management",
+      "Subscription-based business model",
+      "Solution designed for multiple rental agencies"
+    ]
+  },
+
+  role: {
+    fr: "Gestion autonome du projet : analyse des besoins, conception de l'architecture, développement frontend et backend, gestion de la base de données et conception du modèle SaaS.",
+    en: "Independent project management: requirements analysis, architecture design, frontend and backend development, database management and SaaS business model design."
+  },
+
+  technologies: [
+    "Next.js",
+    "React",
+    "Laravel",
+    "PHP",
+    "MySQL"
+  ],
+
+  filters: ["web", "saas", "personal", "in-progress"],
+
+  images: [
+    "assets/images/location.png"
+  ],
+
+  github: "",
+  demo: ""
+},
+
+
+   {
+  id: "site-livraison",
+  title: {
+    fr: "Site web avec administration — Société de livraison",
+    en: "Website with Admin Dashboard — Delivery Company"
+  },
+  client: {
+    fr: "Société de livraison",
+    en: "Delivery company"
+  },
+  category: "web",
+  type: {
+    fr: "Site web avec interface d'administration",
+    en: "Website with Admin Dashboard"
+  },
+  status: {
+    fr: "Réalisé",
+    en: "Delivered"
+  },
+  short: {
+    fr: "Développement d'un site web avec un espace d'administration permettant de gérer les inscriptions des nouveaux expéditeurs et les messages envoyés par les clients.",
+    en: "Development of a website with an administration panel to manage new sender registrations and customer messages."
+  },
+  context: {
+    fr: "Création d'un site web pour une société de livraison afin de présenter ses services et de faciliter les échanges avec ses clients et les nouveaux expéditeurs.",
+    en: "Website development for a delivery company to showcase its services and facilitate communication with customers and new senders."
+  },
+  problem: {
+    fr: "Besoin de centraliser les demandes d'inscription des nouveaux expéditeurs et les messages des clients reçus depuis le site web.",
+    en: "The need to centralise new sender registration requests and customer messages submitted through the website."
+  },
+  solution: {
+    fr: "Développement d'un site web dynamique avec une interface d'administration permettant de consulter et de gérer les demandes reçues via des formulaires en ligne.",
+    en: "Development of a dynamic website with an administration panel for viewing and managing requests submitted through online forms."
+  },
+  features: {
+    fr: [
+      "Création du site web avec HTML, CSS et JavaScript",
+      "Formulaire d'inscription des nouveaux expéditeurs",
+      "Formulaire de contact pour les clients",
+      "Réception et enregistrement des demandes avec PHP",
+      "Interface d'administration pour consulter et gérer les inscriptions",
+      "Gestion des messages envoyés par les clients"
+    ],
+    en: [
+      "Website development using HTML, CSS and JavaScript",
+      "New sender registration form",
+      "Customer contact form",
+      "Request processing and storage with PHP",
+      "Admin dashboard to view and manage registrations",
+      "Management of customer messages"
+    ]
+  },
+  role: {
+    fr: "Conception et développement du site web et de son interface d'administration.",
+    en: "Design and development of the website and its administration panel."
+  },
+  technologies: ["HTML", "CSS", "JavaScript", "PHP"],
+  filters: ["web", "frontend", "backend", "delivered"],
+  images: [
+    "assets/images/admin.png"
+  ],
+  github: "",
+  demo: ""
+},
+   
+{
+  id: "site-brosses",
+
+  title: {
+    fr: "Site vitrine pour une entreprise de fabrication de brosses",
+    en: "Showcase Website for a Brush Manufacturing Company"
+  },
+
+  client: {
+    fr: "Entreprise de fabrication",
+    en: "Manufacturing company"
+  },
+
+  category: "web",
+
+  type: {
+    fr: "Projet client",
+    en: "Client project"
+  },
+
+  status: {
+    fr: "Réalisé",
+    en: "Completed"
+  },
+
+  short: {
+    fr: "Développement d'un site vitrine professionnel pour présenter l'activité, les produits et le savoir-faire d'une entreprise spécialisée dans la fabrication de brosses, avec un formulaire de contact permettant aux visiteurs d'envoyer directement leurs demandes par e-mail.",
+    en: "Development of a professional showcase website presenting the activities, products and expertise of a brush manufacturing company, featuring a contact form that allows visitors to send inquiries directly by email."
+  },
+
+  context: {
+    fr: "L'entreprise souhaitait disposer d'une présence en ligne pour présenter son activité industrielle, mettre en valeur ses produits et permettre aux visiteurs de prendre facilement contact avec elle.",
+    en: "The company wanted to establish an online presence to showcase its manufacturing activities, highlight its products and make it easier for visitors to get in touch."
+  },
+
+  problem: {
+    fr: "L'entreprise avait besoin d'un support numérique permettant de présenter clairement ses produits et son activité, tout en offrant aux clients et prospects un moyen simple de transmettre leurs demandes.",
+    en: "The company needed a digital platform to clearly present its products and activities while providing customers and prospects with a simple way to submit inquiries."
+  },
+
+  solution: {
+    fr: "Conception et développement d'un site web vitrine avec HTML, CSS et JavaScript. Le site met en valeur les produits et l'activité de l'entreprise à travers une présentation structurée et intègre un formulaire de contact permettant la transmission des messages par e-mail.",
+    en: "Design and development of a showcase website using HTML, CSS and JavaScript. The website highlights the company's products and activities through a structured presentation and includes a contact form that enables messages to be received by email."
+  },
+
+  features: {
+    fr: [
+      "Présentation de l'entreprise et de son activité",
+      "Mise en valeur du catalogue de produits",
+      "Interface web structurée et intuitive",
+      "Formulaire de contact",
+      "Transmission des demandes par e-mail"
+    ],
+    en: [
+      "Company and business presentation",
+      "Product catalog showcase",
+      "Structured and intuitive web interface",
+      "Contact form",
+      "Email inquiry submission"
+    ]
+  },
+
+  role: {
+    fr: "Développement frontend, intégration des interfaces et mise en place du formulaire de contact.",
+    en: "Frontend development, interface implementation and contact form integration."
+  },
+
+  technologies: [
+    "HTML5",
+    "CSS3",
+    "JavaScript"
+  ],
+
+  filters: ["web", "frontend", "delivered"],
+
+  images: [
+    "assets/images/brosserie-tamgout.png"
+  ],
+
+  github: "",
+  demo: ""
+}
+,
+   
+{
+  id: "site-startup-canadienne",
+  title: {
+    fr: "Site web professionnel — Startup canadienne",
+    en: "Professional Website — Canadian Startup"
+  },
+  client: {
+    fr: "Startup canadienne",
+    en: "Canadian Startup"
+  },
+  category: "web",
+  type: {
+    fr: "Développement web / Site vitrine",
+    en: "Web Development / Corporate Website"
+  },
+  status: {
+    fr: "Réalisé et livré",
+    en: "Completed and delivered"
+  },
+  short: {
+    fr: "Conception et développement d'un site web professionnel pour une startup canadienne, avec une interface moderne, une présentation structurée de ses activités et une expérience utilisateur adaptée aux différents appareils.",
+    en: "Design and development of a professional website for a Canadian startup, featuring a modern interface, structured presentation of its services and an optimized user experience across devices."
+  },
+  context: {
+    fr: "Projet réalisé pour une startup canadienne souhaitant renforcer sa présence en ligne et disposer d'un site professionnel pour présenter son entreprise, son activité et ses services.",
+    en: "Website developed for a Canadian startup seeking to strengthen its online presence and establish a professional platform to showcase its business, activities and services."
+  },
+  problem: {
+    fr: "La startup avait besoin d'une présence digitale professionnelle permettant de présenter clairement son activité, de valoriser son image de marque et de faciliter la découverte de ses services par ses visiteurs.",
+    en: "The startup needed a professional digital presence to clearly communicate its business, strengthen its brand image and help visitors discover its services."
+  },
+  solution: {
+    fr: "Développement d'un site web avec Next.js, en mettant l'accent sur une interface soignée, une navigation fluide, une structure claire du contenu et une adaptation responsive aux ordinateurs, tablettes et smartphones.",
+    en: "Development of a website using Next.js, focusing on a polished interface, smooth navigation, clear content structure and responsive layouts for desktops, tablets and smartphones."
+  },
+  features: {
+    fr: [
+      "Présentation professionnelle de la startup",
+      "Mise en valeur de son activité et de ses services",
+      "Interface utilisateur moderne et soignée",
+      "Navigation intuitive et structure claire",
+      "Design responsive multi-appareils",
+      "Organisation et hiérarchisation du contenu"
+    ],
+    en: [
+      "Professional company presentation",
+      "Business activities and services showcase",
+      "Modern and polished user interface",
+      "Intuitive navigation and clear structure",
+      "Responsive multi-device design",
+      "Structured and well-organized content"
+    ]
+  },
+  role: {
+    fr: "Prise en charge du développement frontend, de l'intégration des interfaces et de l'adaptation responsive du site.",
+    en: "Responsible for frontend development, interface integration and responsive implementation."
+  },
+  technologies: [
+    "Next.js",
+    "React",
+    "JavaScript"
+  ],
+  filters: ["web", "frontend", "delivered"],
+  images: [
+    "assets/images/spikegate.png"
+  ],
+  github: "",
+  demo: ""
+}
+,
+  {
+  id: "logiciel-gestion-atelier",
+  title: {
+    fr: "Logiciel de gestion d'entreprise — Atelier mécanique et tôlerie",
+    en: "Business Management Software — Mechanical and Bodywork Workshop"
+  },
+  client: {
+    fr: "Projet réalisé en équipe pour une entreprise",
+    en: "Team project developed for a company"
+  },
+  category: "desktop",
+  type: {
+    fr: "Application desktop",
+    en: "Desktop application"
+  },
+  status: {
+    fr: "Réalisé",
+    en: "Completed"
+  },
+  short: {
+    fr: "Développement d'une application desktop permettant de centraliser et de simplifier la gestion quotidienne d'un atelier mécanique et de tôlerie : clients, véhicules, prestations, devis, factures et casses.",
+    en: "Development of a desktop application designed to centralize and streamline the daily operations of a mechanical and bodywork workshop, including clients, vehicles, services, quotations, invoices and damage records."
+  },
+  context: {
+    fr: "Projet réalisé en équipe pour une entreprise souhaitant informatiser et structurer la gestion de ses activités administratives et commerciales.",
+    en: "Team project developed for a company seeking to digitize and organize its administrative and business operations."
+  },
+  problem: {
+    fr: "La gestion des informations clients, des véhicules, des prestations et des documents commerciaux nécessitait une solution centralisée afin de faciliter le suivi des opérations et l'organisation du travail.",
+    en: "Managing customer information, vehicles, services and business documents required a centralized solution to improve operational tracking and workflow organization."
+  },
+  solution: {
+    fr: "Conception et développement d'une application desktop en Java Swing, connectée à une base de données MySQL, permettant de centraliser les données et de gérer les principales opérations de l'entreprise.",
+    en: "Design and development of a Java Swing desktop application connected to a MySQL database, providing centralized data management and support for the company's main business operations."
+  },
+  features: {
+    fr: [
+      "Gestion et suivi des clients",
+      "Gestion des véhicules",
+      "Gestion des prestations et services",
+      "Création et suivi des devis",
+      "Gestion des factures",
+      "Enregistrement et suivi des casses"
+    ],
+    en: [
+      "Customer management and tracking",
+      "Vehicle management",
+      "Services and operations management",
+      "Quotation creation and tracking",
+      "Invoice management",
+      "Damage recording and tracking"
+    ]
+  },
+  role: {
+    fr: "Participation au développement de l'application au sein d'une équipe, avec contribution à la conception et à l'implémentation des fonctionnalités.",
+    en: "Contributed to application development as part of a team, participating in the design and implementation of its features."
+  },
+  technologies: [
+    "Java",
+    "Java Swing",
+    "MySQL"
+  ],
+  filters: ["desktop", "team", "delivered"],
+  images: [ "assets/images/java.jpeg"],
+  github: "",
+  demo: ""
+}
+  ],
+
+ education: [
+  { 
+    title: { fr: "Formation Web Application Development — Academy IQRA / APFET (720 heures)", en: "Web Application Development Training — Academy IQRA / APFET (720 hours)" }, 
+    period: { fr: "2025", en: "2025" } 
+  },
+  { 
+    title: { fr: "Formation Développement d'applications web — CCR Center Azazga (6 mois, théorique et pratique)", en: "Web Application Development Training — CCR Center Azazga (6 months, theory and practice)" }, 
+    period: { fr: "2024", en: "2024" } 
+  },
+  { 
+    title: { fr: "BTS Informatique — Développement d'Applications Multiplateformes", en: "BTS Computer Science — Multiplatform Application Development" }, 
+    period: { fr: "Nov. 2023", en: "Nov. 2023" } 
+  },
+  { 
+    title: { fr: "Formation en réparation de téléphones mobiles (GSM)", en: "Mobile phone repair training (GSM)" }, 
+    period: { fr: "2020", en: "2020" } 
+  },
+  { 
+    title: { fr: "Baccalauréat — Gestion & Économie", en: "Baccalaureate — Management & Economics" }, 
+    period: { fr: "2017 – 2018", en: "2017 – 2018" } 
+  },
+  { 
+    title: { fr: "Formation d'Animateur Scientifique — AYEN", en: "Scientific Animator Training — AYEN" }, 
+    period: { fr: "2017", en: "2017" } 
+  },
+],
+  associative: {
+    role: { fr: "Membre fondateur d'AYEN", en: "Founding member of AYEN" },
+    period: { fr: "2018 – 2022", en: "2018 – 2022" },
+    description: {
+      fr: "Animation et formation d'activités scientifiques et numériques pour les jeunes. Participation à l'organisation d'initiatives éducatives.",
+      en: "Running and teaching scientific and digital activities for young people. Participation in organising educational initiatives."
+    }
+  },
+
+  languages: [
+    { name: { fr: "Arabe", en: "Arabic" }, level: { fr: "Courant", en: "Fluent" } },
+    { name: { fr: "Kabyle", en: "Kabyle" }, level: { fr: "Courant", en: "Fluent" } },
+    { name: { fr: "Français", en: "French" }, level: { fr: "Très bon niveau", en: "Very good" } },
+    { name: { fr: "Anglais", en: "English" }, level: { fr: "Intermédiaire", en: "Intermediate" } }
+  ],
+
+  qualities: [
+    { key: "autonomy", fr: "Autonomie", en: "Autonomy" },
+    { key: "team", fr: "Travail d'équipe", en: "Teamwork" },
+    { key: "adapt", fr: "Adaptabilité", en: "Adaptability" },
+    { key: "problem", fr: "Résolution de problèmes", en: "Problem solving" },
+    { key: "learn", fr: "Apprentissage rapide", en: "Fast learning" },
+    { key: "reliability", fr: "Fiabilité", en: "Reliability" }
+  ],
+
+  problemSolving: {
+    fr: "Au cours de mes projets, je suis régulièrement sollicité pour analyser et résoudre des problèmes techniques complexes, notamment lorsque l'origine d'un bug est difficile à identifier.",
+    en: "Throughout my projects, I am regularly called upon to analyse and solve complex technical problems, especially when the root cause of a bug is hard to identify."
+  },
+
+  interests: [
+    { fr: "Développement logiciel & technologie", en: "Software development & technology" },
+    { fr: "Innovation numérique", en: "Digital innovation" },
+    { fr: "Photographie", en: "Photography" },
+    { fr: "Voyages", en: "Travel" },
+    { fr: "Sport", en: "Sports" }
+  ]
+};
+
+/* Libellés de filtres (FR/EN) */
+const projectFilters = [
+  { key: "all", fr: "Tous", en: "All" },
+  { key: "web", fr: "Web", en: "Web" },
+  { key: "saas", fr: "SaaS", en: "SaaS" },
+  { key: "desktop", fr: "Desktop", en: "Desktop" },
+  { key: "frontend", fr: "Frontend", en: "Frontend" },
+  { key: "backend", fr: "Backend", en: "Backend" },
+  { key: "team", fr: "Projet en équipe", en: "Team project" },
+  { key: "personal", fr: "Projet personnel", en: "Personal project" },
+  { key: "in-progress", fr: "En cours", en: "In progress" },
+  { key: "delivered", fr: "Réalisé", en: "Delivered" }
+];
