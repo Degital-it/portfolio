@@ -33,8 +33,7 @@ const portfolioData = {
   stats: [
     { value: "9+", label: { fr: "Projets réalisés", en: "Projects delivered" }, note: "Cf. projets ci-dessous" },
     { value: "2025", label: { fr: "Indépendant depuis", en: "Independent since" }, note: "" },
-    { value: "20+", label: { fr: "Technologies", en: "Technologies" }, note: "" },
-    { value: "230+", label: { fr: "Tests automatisés (Rentivo)", en: "Automated tests (Rentivo)" }, note: "" }
+    { value: "20+", label: { fr: "Technologies", en: "Technologies" }, note: "" }
   ],
 
   /* Compétences par catégorie — ajouter/retirer des items librement */
