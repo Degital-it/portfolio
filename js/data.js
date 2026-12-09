@@ -17,7 +17,7 @@ const portfolioData = {
       fr: "Je conçois et développe des applications web, des solutions SaaS et des logiciels de gestion adaptés aux besoins métiers.",
       en: "I design and build web applications, SaaS solutions and business management software tailored to real-world needs."
     },
-    cvLink: "assets/cv/CV-Hicham-Mellal.pdf",
+    cvLink: { fr: "assets/cv/CV-Hicham-Mellal.pdf", en: "assets/cv/CV-Hicham-Mellal-EN.pdf" },
     /* Liens publics : laisser "" pour masquer un lien */
     github: "https://github.com/Degital-it",
     linkedin: "",

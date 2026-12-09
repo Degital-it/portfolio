@@ -59,7 +59,7 @@ const staticTranslations = {
     "nav.about": "About", "nav.projects": "Work", "nav.skills": "Skills",
     "nav.journey": "Journey", "nav.contact": "Contact", "nav.cv": "Resume",
     "hero.title": "Full-Stack Developer", "hero.available": "Open to international opportunities",
-    "hero.viewProjects": "See my work", "hero.cv": "Download my resume (in French)", "hero.location": "Tizi-Ouzou, Algeria",
+    "hero.viewProjects": "See my work", "hero.cv": "Download my resume", "hero.location": "Tizi-Ouzou, Algeria",
     "about.title": "About",
     "lang.title": "Languages", "qual.title": "Strengths",
     "projects.title": "Selected work",
