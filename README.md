@@ -23,7 +23,6 @@ HTML, CSS et JavaScript sans framework ni dépendance. Tout le contenu (FR et EN
 | `js/main.js` | thème, langue, rendu des sections, animations |
 | `js/projects.js`, `js/project-detail.js` | page des projets et page de détail |
 | `scripts/prerender.mjs` | écrit le contenu français directement dans le HTML (SEO) |
-| `sources/cv-en.html` | source du CV anglais (`assets/cv/CV-Hicham-Mellal-EN.pdf`) |
 
 ## Modifier le site
 
@@ -31,7 +30,6 @@ HTML, CSS et JavaScript sans framework ni dépendance. Tout le contenu (FR et EN
 2. Lancer `node scripts/prerender.mjs` (Node.js 18 ou plus récent) pour mettre à jour le HTML lu par Google et LinkedIn.
 3. Commit + push. Si Netlify est relié au dépôt, il relance lui-même le pré-rendu (`netlify.toml`).
 
-Pour regénérer le CV anglais après modification de `sources/cv-en.html` : l'ouvrir dans Chrome, puis Imprimer → Enregistrer en PDF (format A4, sans en-têtes ni pieds de page).
 
 ## Aperçu local
 
