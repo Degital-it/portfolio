@@ -17,9 +17,12 @@ const portfolioData = {
       fr: "Je conçois et développe des applications web, des solutions SaaS et des logiciels de gestion adaptés aux besoins métiers.",
       en: "I design and build web applications, SaaS solutions and business management software tailored to real-world needs."
     },
-    cvLink: "assets/cv/CV-Hicham-Mellal.pdf",
- photo: "assets/images/hicham1.jpeg",
-  showPhoto: true
+    cvLink: { fr: "assets/cv/CV-Hicham-Mellal.pdf", en: "assets/cv/CV-Hicham-Mellal-EN.pdf" },
+    /* Liens publics : laisser "" pour masquer un lien */
+    github: "https://github.com/Degital-it",
+    linkedin: "",
+    photo: "assets/images/hicham1.webp",
+    showPhoto: true
   },
 
   about: {
@@ -31,19 +34,17 @@ const portfolioData = {
     { value: "9+", label: { fr: "Projets réalisés", en: "Projects delivered" }, note: "Cf. projets ci-dessous" },
     { value: "2025", label: { fr: "Indépendant depuis", en: "Independent since" }, note: "" },
     { value: "20+", label: { fr: "Technologies", en: "Technologies" }, note: "" },
-    { value: "3", label: { fr: "SaaS en cours", en: "SaaS in progress" }, note: "" }
+    { value: "230+", label: { fr: "Tests automatisés (Rentivo)", en: "Automated tests (Rentivo)" }, note: "" }
   ],
 
   /* Compétences par catégorie — ajouter/retirer des items librement */
   skills: [
-    { category: { fr: "Frontend", en: "Frontend" }, items: ["HTML5","CSS3","JavaScript","React","Angular","Next.js","Bootstrap"] },
-    { category: { fr: "Backend", en: "Backend" }, items: ["Laravel","PHP","Java","Java EE","C#",".NET / ASP.NET"] },
-    { category: { fr: "Bases de données", en: "Databases" }, items: ["MySQL","MariaDB"] },
+    { category: { fr: "Frontend", en: "Frontend" }, items: ["React","TypeScript","Next.js","Angular","JavaScript","Tailwind CSS","HTML5","CSS3","Bootstrap"] },
+    { category: { fr: "Backend", en: "Backend" }, items: ["Laravel","PHP","Laravel Sanctum","Java","Java EE","C#",".NET / ASP.NET"] },
+    { category: { fr: "Bases de données", en: "Databases" }, items: ["PostgreSQL","MySQL","MariaDB","Row Level Security"] },
     { category: { fr: "API & intégration", en: "API & integration" }, items: ["REST API","Intégration de services externes / External services","WhatsApp Business API"] },
-    { category: { fr: "Outils", en: "Tools" }, items: ["Git","GitHub","VS Code","Visual Studio","NetBeans","Eclipse","Android Studio","XAMPP","phpMyAdmin","MySQL Workbench"] },
-    { category: { fr: "Systèmes", en: "Systems" }, items: ["Windows 10/11","Linux (notions / basics)","Déploiement VPS / VPS deployment"] },
-    { category: { fr: "Smartphones", en: "Smartphones" }, items: ["Installation & dépannage / setup & troubleshooting","Réparation GSM / GSM repair"] },
-    { category: { fr: "Bureautique", en: "Office" }, items: ["Word","Excel","PowerPoint"] }
+    { category: { fr: "Outils", en: "Tools" }, items: ["Git","GitHub","PHPUnit","Vitest","Postman","VS Code","Claude Code","Android Studio"] },
+    { category: { fr: "Déploiement", en: "Deployment" }, items: ["Déploiement VPS / VPS deployment","Hostinger","DNS & domaines / DNS & domains","Netlify","Linux (notions / basics)"] },
   ],
 
   /* Expérience professionnelle */
@@ -87,6 +88,96 @@ const portfolioData = {
 
   /* Projets — chaque objet génère une carte + une page détail via project.html?id=... */
   projects: [
+{
+  id: "rentivo",
+
+  title: {
+    fr: "Rentivo : SaaS multi-agences pour la location de véhicules",
+    en: "Rentivo: multi-tenant SaaS for car rental agencies"
+  },
+
+  client: {
+    fr: "Produit personnel",
+    en: "Personal product"
+  },
+
+  category: "saas",
+
+  type: {
+    fr: "Produit SaaS personnel",
+    en: "Personal SaaS product"
+  },
+
+  status: {
+    fr: "En cours",
+    en: "In progress"
+  },
+
+  short: {
+    fr: "SaaS B2B multi-tenant pour les agences de location de voitures : Laravel 13 + PostgreSQL avec isolation des données par Row Level Security, SPA React + TypeScript en FR / AR / EN, plus de 230 tests automatisés.",
+    en: "Multi-tenant B2B SaaS for car rental agencies: Laravel 13 + PostgreSQL with Row Level Security data isolation, a React + TypeScript SPA in FR / AR / EN, and 230+ automated tests."
+  },
+
+  context: {
+    fr: "Rentivo est mon propre produit, destiné à être vendu par abonnement aux agences de location de voitures, d'abord en Algérie puis à l'international. Je le conçois et le développe seul, à partir d'un cahier des charges que j'ai rédigé.",
+    en: "Rentivo is my own product, designed to be sold on a subscription basis to car rental agencies, first in Algeria and then internationally. I design and build it on my own, from a specification I wrote."
+  },
+
+  problem: {
+    fr: "Plusieurs agences partagent la même application : les données d'une agence ne doivent jamais être visibles par une autre, même en cas de bug dans le code. Il faut aussi gérer finement les droits des employés (rôles, succursales) et proposer l'interface en arabe (de droite à gauche), en français et en anglais.",
+    en: "Many agencies share the same application: one agency's data must never be visible to another, even if there is a bug in the code. Employee permissions (roles, branches) must also be fine-grained, and the interface must be available in Arabic (right-to-left), French and English."
+  },
+
+  solution: {
+    fr: "Backend Laravel 13 (PHP 8.4) organisé en monolithe modulaire (Actions, FormRequests, Resources). Isolation des données à deux niveaux : un Global Scope Laravel et la Row Level Security de PostgreSQL (avec FORCE), le tenant étant toujours déduit de l'utilisateur connecté côté serveur. Authentification Sanctum en mode SPA (cookies httpOnly + CSRF), rôles et permissions par agence avec spatie/laravel-permission, clés UUIDv7, montants en centimes. Frontend React 19 + TypeScript + Vite + Tailwind + shadcn/ui, TanStack Query et i18next (FR / AR en RTL / EN).",
+    en: "Laravel 13 (PHP 8.4) backend organised as a modular monolith (Actions, FormRequests, Resources). Two layers of data isolation: a Laravel Global Scope and PostgreSQL Row Level Security (with FORCE), with the tenant always resolved server-side from the authenticated user. Sanctum SPA authentication (httpOnly cookies + CSRF), per-agency roles and permissions with spatie/laravel-permission, UUIDv7 keys, amounts stored in cents. React 19 + TypeScript + Vite + Tailwind + shadcn/ui frontend with TanStack Query and i18next (FR / AR in RTL / EN)."
+  },
+
+  features: {
+    fr: [
+      "Architecture multi-tenant : une base, Row Level Security PostgreSQL",
+      "Test systématique « l'agence A ne voit pas les données de l'agence B »",
+      "Authentification Sanctum (cookies + CSRF, limitation des tentatives)",
+      "54 permissions, rôles par défaut et rôles personnalisés, succursales",
+      "API employés : création, rôles, désactivation, mot de passe provisoire",
+      "Interface FR / AR (RTL) / EN avec i18next",
+      "Plus de 230 tests backend (PHPUnit) et 80 tests frontend (Vitest)"
+    ],
+    en: [
+      "Multi-tenant architecture: one database, PostgreSQL Row Level Security",
+      "Systematic \"agency A cannot see agency B's data\" tests",
+      "Sanctum authentication (cookies + CSRF, rate limiting)",
+      "54 permissions, default and custom roles, branches",
+      "Employee API: creation, roles, deactivation, temporary passwords",
+      "FR / AR (RTL) / EN interface with i18next",
+      "230+ backend tests (PHPUnit) and 80 frontend tests (Vitest)"
+    ]
+  },
+
+  role: {
+    fr: "Projet mené seul de bout en bout : cahier des charges, architecture, modélisation de la base, backend, frontend, tests et documentation technique.",
+    en: "Solo project, end to end: specification, architecture, database design, backend, frontend, tests and technical documentation."
+  },
+
+  technologies: [
+    "Laravel 13",
+    "PostgreSQL",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Sanctum",
+    "PHPUnit"
+  ],
+
+  filters: ["web", "saas", "backend", "frontend", "personal", "in-progress"],
+
+  images: [
+    "assets/images/location.webp"
+  ],
+
+  github: "",
+  demo: ""
+},
    
 {
   id: "saas-notifications-livraison",
@@ -173,7 +264,7 @@ const portfolioData = {
   filters: ["web", "saas", "backend", "freelance"],
 
   images: [
-    "assets/images/notifications-livraison-1.png"
+    "assets/images/notifications-livraison-1.webp"
   ],
 
   github: "",
@@ -257,7 +348,7 @@ const portfolioData = {
   filters: ["web", "saas", "backend", "in-progress"],
 
   images: [
-    "assets/images/Admin-archivage.png"
+    "assets/images/Admin-archivage.webp"
   ],
 
   github: "",
@@ -320,101 +411,75 @@ const portfolioData = {
   technologies: ["Angular", "Laravel", "MySQL"],
   filters: ["web", "saas", "team", "delivered"],
   images: [
-    "assets/images/sira-services.png"
+    "assets/images/sira-services.webp"
   ],
   github: "",
   demo: ""
 },
     
+
+
+
 {
-  id: "saas-location-vehicules",
-
+  id: "erp-immobilier",
   title: {
-    fr: "SaaS de gestion pour agences de location de véhicules",
-    en: "Vehicle Rental Management SaaS"
+    fr: "ERP de gestion immobilière",
+    en: "Real Estate Agency ERP"
   },
-
   client: {
-    fr: "Produit personnel",
-    en: "Personal product"
+    fr: "Projet en équipe",
+    en: "Team project"
   },
-
-  category: "saas",
-
+  category: "web",
   type: {
-    fr: "Produit SaaS personnel",
-    en: "Personal SaaS product"
+    fr: "Projet en équipe",
+    en: "Team project"
   },
-
   status: {
-    fr: "En cours de développement",
-    en: "Under development"
+    fr: "Non livré",
+    en: "Not delivered"
   },
-
   short: {
-    fr: "Conception et développement d'une plateforme SaaS destinée aux agences de location de véhicules, avec un modèle économique basé sur des abonnements.",
-    en: "Design and development of a SaaS platform for vehicle rental agencies, built around a subscription-based business model."
+    fr: "Développement du frontend et du backend d'un ERP pour la gestion d'agences immobilières.",
+    en: "Frontend and backend development of an ERP for managing real estate agencies."
   },
-
   context: {
-    fr: "Ce projet personnel consiste à concevoir une solution logicielle destinée aux professionnels de la location automobile. L'objectif est de proposer une plateforme web adaptée à leurs besoins métier, accessible en ligne et commercialisable sous forme d'abonnements.",
-    en: "This personal project involves designing a software solution for vehicle rental professionals. The goal is to provide a web platform tailored to their business needs, accessible online and offered through subscription plans."
+    fr: "Projet réalisé en équipe : un ERP destiné aux agences immobilières pour centraliser leur activité.",
+    en: "Team project: an ERP for real estate agencies to centralise their activity."
   },
-
   problem: {
-    fr: "Les agences de location de véhicules ont besoin d'outils adaptés pour organiser et gérer leurs activités quotidiennes. Le projet vise à répondre à ce besoin en développant une solution centralisée, conçue spécifiquement pour ce secteur d'activité.",
-    en: "Vehicle rental agencies need suitable tools to organize and manage their daily operations. This project aims to address this need by developing a centralized solution specifically designed for this industry."
+    fr: "Les agences immobilières ont besoin d'un outil unique pour gérer leurs biens, leurs clients et leurs opérations.",
+    en: "Real estate agencies need a single tool to manage their properties, clients and operations."
   },
-
   solution: {
-    fr: "Conception et développement autonomes d'une plateforme SaaS avec Next.js pour le frontend, Laravel pour le backend et MySQL pour la gestion des données. Le produit est pensé pour une commercialisation par abonnements, avec une architecture destinée à accueillir plusieurs agences clientes. Le développement est actuellement en cours.",
-    en: "Independent design and development of a SaaS platform using Next.js for the frontend, Laravel for the backend and MySQL for data management. The product is designed for subscription-based commercialization, with an architecture intended to support multiple rental agency customers. Development is currently ongoing."
+    fr: "Application web avec un frontend React, une API Laravel et une base MySQL. Le projet n'a pas été livré à ce jour.",
+    en: "Web application with a React frontend, a Laravel API and a MySQL database. The project has not been delivered to date."
   },
-
   features: {
     fr: [
-      "Plateforme SaaS dédiée aux agences de location",
-      "Architecture frontend avec Next.js",
-      "Backend développé avec Laravel",
-      "Gestion des données avec MySQL",
-      "Modèle économique basé sur les abonnements",
-      "Conception d'une solution destinée à plusieurs agences"
+      "Frontend React",
+      "API REST Laravel",
+      "Base de données MySQL"
     ],
     en: [
-      "SaaS platform dedicated to vehicle rental agencies",
-      "Frontend architecture with Next.js",
-      "Backend developed with Laravel",
-      "MySQL database management",
-      "Subscription-based business model",
-      "Solution designed for multiple rental agencies"
+      "React frontend",
+      "Laravel REST API",
+      "MySQL database"
     ]
   },
-
   role: {
-    fr: "Gestion autonome du projet : analyse des besoins, conception de l'architecture, développement frontend et backend, gestion de la base de données et conception du modèle SaaS.",
-    en: "Independent project management: requirements analysis, architecture design, frontend and backend development, database management and SaaS business model design."
+    fr: "Développement frontend et backend au sein de l'équipe.",
+    en: "Frontend and backend development within the team."
   },
-
-  technologies: [
-    "Next.js",
-    "React",
-    "Laravel",
-    "PHP",
-    "MySQL"
-  ],
-
-  filters: ["web", "saas", "personal", "in-progress"],
-
+  technologies: ["React", "Laravel", "MySQL"],
+  filters: ["web", "frontend", "backend", "team"],
   images: [
-    "assets/images/location.png"
+    "assets/images/immo.webp"
   ],
-
   github: "",
   demo: ""
 },
-
-
-   {
+{
   id: "site-livraison",
   title: {
     fr: "Site web avec administration — Société de livraison",
@@ -474,7 +539,7 @@ const portfolioData = {
   technologies: ["HTML", "CSS", "JavaScript", "PHP"],
   filters: ["web", "frontend", "backend", "delivered"],
   images: [
-    "assets/images/admin.png"
+    "assets/images/admin.webp"
   ],
   github: "",
   demo: ""
@@ -556,7 +621,7 @@ const portfolioData = {
   filters: ["web", "frontend", "delivered"],
 
   images: [
-    "assets/images/brosserie-tamgout.png"
+    "assets/images/brosserie-tamgout.webp"
   ],
 
   github: "",
@@ -628,7 +693,7 @@ const portfolioData = {
   ],
   filters: ["web", "frontend", "delivered"],
   images: [
-    "assets/images/spikegate.png"
+    "assets/images/spikegate.webp"
   ],
   github: "",
   demo: ""
@@ -697,7 +762,7 @@ const portfolioData = {
     "MySQL"
   ],
   filters: ["desktop", "team", "delivered"],
-  images: [ "assets/images/java.jpeg"],
+  images: [ "assets/images/java.webp"],
   github: "",
   demo: ""
 }
@@ -717,16 +782,8 @@ const portfolioData = {
     period: { fr: "Nov. 2023", en: "Nov. 2023" } 
   },
   { 
-    title: { fr: "Formation en réparation de téléphones mobiles (GSM)", en: "Mobile phone repair training (GSM)" }, 
-    period: { fr: "2020", en: "2020" } 
-  },
-  { 
     title: { fr: "Baccalauréat — Gestion & Économie", en: "Baccalaureate — Management & Economics" }, 
     period: { fr: "2017 – 2018", en: "2017 – 2018" } 
-  },
-  { 
-    title: { fr: "Formation d'Animateur Scientifique — AYEN", en: "Scientific Animator Training — AYEN" }, 
-    period: { fr: "2017", en: "2017" } 
   },
 ],
   associative: {
@@ -741,8 +798,8 @@ const portfolioData = {
   languages: [
     { name: { fr: "Arabe", en: "Arabic" }, level: { fr: "Courant", en: "Fluent" } },
     { name: { fr: "Kabyle", en: "Kabyle" }, level: { fr: "Courant", en: "Fluent" } },
-    { name: { fr: "Français", en: "French" }, level: { fr: "Très bon niveau", en: "Very good" } },
-    { name: { fr: "Anglais", en: "English" }, level: { fr: "Intermédiaire", en: "Intermediate" } }
+    { name: { fr: "Français", en: "French" }, level: { fr: "C1 (TCF : 590 points)", en: "C1 (TCF: 590 points)" } },
+    { name: { fr: "Anglais", en: "English" }, level: { fr: "B2 (EF SET)", en: "B2 (EF SET)" } }
   ],
 
   qualities: [
