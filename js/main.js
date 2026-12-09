@@ -48,7 +48,8 @@ const staticTranslations = {
     "contact.sub": "Poste, stage, mission freelance ou hackathon : je réponds en français, en anglais ou en arabe.",
     "contact.copy": "Copier l'e-mail", "contact.copied": "E-mail copié ✓",
     "footer.made": "Conçu et codé à la main, sans framework.", "footer.top": "Haut de page ↑",
-    "detail.back": "← Tous les projets"
+    "detail.back": "← Tous les projets",
+    "term.role": "développeur full-stack", "term.status": "Rentivo en construction"
   },
   en: {
     "nav.about": "About", "nav.projects": "Work", "nav.skills": "Skills",
@@ -70,7 +71,8 @@ const staticTranslations = {
     "contact.sub": "Full-time role, internship, freelance work or hackathon: I reply in English, French or Arabic.",
     "contact.copy": "Copy email", "contact.copied": "Email copied ✓",
     "footer.made": "Designed and hand-coded, no framework.", "footer.top": "Back to top ↑",
-    "detail.back": "← All projects"
+    "detail.back": "← All projects",
+    "term.role": "full-stack developer", "term.status": "building Rentivo"
   }
 };
 
@@ -115,7 +117,7 @@ function renderAll() {
   });
 
   const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
-  const btn = $("#langToggle"); if (btn) btn.textContent = L === "fr" ? "EN" : "FR";
+  $$(".lang-switch [data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === L)));
 
   document.dispatchEvent(new CustomEvent("portfolio:rendered"));
   observeReveals();
@@ -182,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
   startRotator();
 
   $("#themeToggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
-  $("#langToggle")?.addEventListener("click", () => applyLang(state.lang === "fr" ? "en" : "fr"));
+  $$(".lang-switch [data-lang]").forEach((b) => b.addEventListener("click", () => { if (b.dataset.lang !== state.lang) applyLang(b.dataset.lang); }));
 
   // Menu mobile
   const hamburger = $("#hamburger"), nav = $("#nav");

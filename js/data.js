@@ -41,9 +41,9 @@ const portfolioData = {
     { category: { fr: "Frontend", en: "Frontend" }, items: ["React","TypeScript","Next.js","Angular","JavaScript","Tailwind CSS","HTML5","CSS3","Bootstrap"] },
     { category: { fr: "Backend", en: "Backend" }, items: ["Laravel","PHP","Laravel Sanctum","Java","Java EE","C#",".NET / ASP.NET"] },
     { category: { fr: "Bases de données", en: "Databases" }, items: ["PostgreSQL","MySQL","MariaDB","Row Level Security"] },
-    { category: { fr: "API & intégration", en: "API & integration" }, items: ["REST API","Intégration de services externes / External services","WhatsApp Business API"] },
+    { category: { fr: "API & intégration", en: "API & integration" }, items: ["REST API",{ fr: "Intégration de services externes", en: "Third-party service integration" },"WhatsApp Business API"] },
     { category: { fr: "Outils", en: "Tools" }, items: ["Git","GitHub","PHPUnit","Vitest","Postman","VS Code","Claude Code","Android Studio"] },
-    { category: { fr: "Déploiement", en: "Deployment" }, items: ["Déploiement VPS / VPS deployment","Hostinger","DNS & domaines / DNS & domains","Netlify","Linux (notions / basics)"] },
+    { category: { fr: "Déploiement", en: "Deployment" }, items: [{ fr: "Déploiement sur VPS", en: "VPS deployment" },"Hostinger",{ fr: "DNS et noms de domaine", en: "DNS & domains" },"Netlify",{ fr: "Linux (notions)", en: "Linux (basics)" }] },
   ],
 
   /* Expérience professionnelle */

@@ -40,11 +40,11 @@ const TPL = (() => {
     skills: (d, lang) => d.skills.map((c, i) => `
       <article class="skill-card glow reveal">
         <header><span class="mono">${pad(i + 1)}</span><h3>${esc(tr(c.category, lang))}</h3></header>
-        <ul class="tags">${c.items.map((it) => `<li>${esc(it)}</li>`).join("")}</ul>
+        <ul class="tags">${c.items.map((it) => `<li>${esc(tr(it, lang))}</li>`).join("")}</ul>
       </article>`).join(""),
 
     marquee: (d) => {
-      const items = [...new Set(d.skills.slice(0, 3).flatMap((c) => c.items))];
+      const items = [...new Set(d.skills.slice(0, 3).flatMap((c) => c.items).filter((it) => typeof it === "string"))];
       const row = items.map((it) => `<span>${esc(it)}</span>`).join('<span class="dot" aria-hidden="true">✦</span>');
       return `<div class="marquee-track">${row}<span class="dot" aria-hidden="true">✦</span>${row}<span class="dot" aria-hidden="true">✦</span></div>`;
     },
