@@ -14,7 +14,9 @@ function $$(sel, root = document) { return [...root.querySelectorAll(sel)]; }
 
 /* ---------- STATE ---------- */
 const state = {
-  lang: localStorage.getItem("portfolio-lang") || "fr",
+  lang: new URLSearchParams(location.search).get("lang") === "en" ? "en"
+      : new URLSearchParams(location.search).get("lang") === "fr" ? "fr"
+      : (localStorage.getItem("portfolio-lang") || "fr"),
   theme: localStorage.getItem("portfolio-theme") || "light"
 };
 
@@ -36,6 +38,9 @@ function applyLang(lang) {
   document.documentElement.lang = lang;
   const btn = $("#langToggle");
   if (btn) btn.textContent = lang === "fr" ? "EN" : "FR";
+  const url = new URL(location.href);
+  if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+  history.replaceState(null, "", url);
   renderAll();
 }
 
@@ -69,8 +74,17 @@ function renderHero() {
   if (mobEl) mobEl.textContent = t(portfolioData.personal.mobility);
   const availEl = $("[data-i18n='hero.available']");
   if (availEl) availEl.textContent = t(portfolioData.personal.available);
-  const titleEl = $("[data-i18n='hero.title']");
-  if (titleEl) titleEl.textContent = t(portfolioData.personal.title);
+  $$("[data-i18n='hero.title']").forEach(el => { el.textContent = t(portfolioData.personal.title); });
+  // CV dans la langue affichée
+  $$("[data-cv-link]").forEach(a => { a.href = t(portfolioData.personal.cvLink); });
+  // Liens publics (GitHub, LinkedIn) : masqués si vides
+  ["github", "linkedin"].forEach(key => {
+    const url = portfolioData.personal[key];
+    $$(`[data-link='${key}']`).forEach(a => {
+      if (url) { a.href = url; a.hidden = false; } else { a.hidden = true; }
+    });
+    $$(`[data-link-row='${key}']`).forEach(row => { row.hidden = !url; });
+  });
     // ===== PHOTO DANS LE HERO =====
   const heroPhoto = $("#heroPhoto");
   const heroPhotoImg = $("#heroPhotoImg");
@@ -198,7 +212,7 @@ function renderHomeProjects() {
 // Carte projet réutilisable (aussi utilisée dans projects.js)
 function projectCard(p) {
   const statusClass = p.status.fr === "Réalisé" ? "status-delivered"
-    : p.status.fr === "En cours" ? "status-progress" : "status-other";
+    : p.status.fr.startsWith("En cours") ? "status-progress" : "status-other";
   return `
     <a href="project.html?id=${p.id}" class="project-card reveal" aria-label="${t(p.title)}">
       <div class="project-thumb">
@@ -232,32 +246,6 @@ function renderContact() {
   const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
 }
 
-// Formulaire contact (mailto par défaut, remplaçable)
-function initContactForm() {
-  const form = $("#contactForm");
-  if (!form) return;
-  const status = $("#formStatus");
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) {
-      status.textContent = state.lang === "fr" ? "Merci de remplir tous les champs." : "Please fill all fields.";
-      status.className = "form-status error";
-      return;
-    }
-    const data = new FormData(form);
-    const subject = encodeURIComponent(`[Portfolio] ${data.get("subject")}`);
-    const body = encodeURIComponent(
-      `Nom/Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
-    );
-    window.location.href = `mailto:${portfolioData.personal.email}?subject=${subject}&body=${body}`;
-    status.textContent = state.lang === "fr"
-      ? "Votre client e-mail va s'ouvrir. Merci !"
-      : "Your email client will open. Thank you!";
-    status.className = "form-status success";
-    form.reset();
-  });
-}
-
 /* ---------- I18N : libellés statiques ---------- */
 const staticTranslations = {
   fr: {
@@ -280,11 +268,9 @@ const staticTranslations = {
     "problem.title": "Résolution de problèmes",
     "interests.title": "Centres d'intérêt",
     "contact.title": "Travaillons ensemble",
-    "form.name": "Nom", "form.email": "Email", "form.subject": "Sujet",
-    "form.message": "Message", "form.send": "Envoyer le message",
-    "form.note": "Ce formulaire ouvre votre client e-mail (mailto). Pour une intégration pro, remplacez l'action par Formspree ou EmailJS.",
     "hero.viewProjects": "Voir mes projets", "hero.contact": "Me contacter",
-    "hero.cv": "Télécharger mon CV"
+    "hero.cv": "Télécharger mon CV",
+    "hero.available": "Disponible pour des opportunités internationales"
   },
   en: {
     "nav.home": "Home", "nav.about": "About", "nav.skills": "Skills",
@@ -306,11 +292,9 @@ const staticTranslations = {
     "problem.title": "Problem solving",
     "interests.title": "Interests",
     "contact.title": "Let's work together",
-    "form.name": "Name", "form.email": "Email", "form.subject": "Subject",
-    "form.message": "Message", "form.send": "Send message",
-    "form.note": "This form opens your email client (mailto). For production, replace the action with Formspree or EmailJS.",
     "hero.viewProjects": "View my projects", "hero.contact": "Contact me",
-    "hero.cv": "Download my CV"
+    "hero.cv": "Download my CV (English)",
+    "hero.available": "Open to international opportunities"
   }
 };
 
@@ -361,7 +345,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (langBtn) langBtn.addEventListener("click", () => applyLang(state.lang === "fr" ? "en" : "fr"));
 
   applyLang(state.lang);
-  initContactForm();
   observeReveals();
 });
 /* ============================================================

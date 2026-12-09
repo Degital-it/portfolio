@@ -1160,3 +1160,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .detail-block { padding-left: 18px; }
   .detail-features li { padding: 10px 12px 10px 36px; }
 }
+/* ---------- LIENS PUBLICS (GitHub, LinkedIn) ---------- */
+.hero-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.hero-social:hover { color: var(--primary); }
+[hidden] { display: none !important; }
