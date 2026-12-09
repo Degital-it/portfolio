@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hicham Mellal — Développeur Full-Stack</title>
   <meta name="description" content="Hicham Mellal, développeur Full-Stack (Laravel, React, TypeScript, PostgreSQL) basé en Algérie : applications web, SaaS multi-tenant et logiciels de gestion. Ouvert aux opportunités internationales." />
+  <meta name="theme-color" content="#08090d" />
   <link rel="canonical" href="https://hicham-mellal.netlify.app/" />
   <link rel="alternate" hreflang="fr" href="https://hicham-mellal.netlify.app/" />
   <link rel="alternate" hreflang="en" href="https://hicham-mellal.netlify.app/?lang=en" />
   <link rel="alternate" hreflang="x-default" href="https://hicham-mellal.netlify.app/" />
   <meta property="og:title" content="Hicham Mellal — Développeur Full-Stack" />
-  <meta property="og:description" content="Applications web, SaaS et logiciels de gestion. Disponible pour opportunités internationales." />
+  <meta property="og:description" content="Laravel, React, TypeScript, PostgreSQL. SaaS, applications web et logiciels de gestion. Ouvert aux opportunités internationales." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:locale:alternate" content="en_US" />
@@ -33,381 +34,382 @@
   }
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <script>document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") || "dark";</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- HEADER -->
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="#home" class="logo" aria-label="Accueil Hicham Mellal">
-        <span class="logo-mark">HM</span>
-        <span class="logo-text">Hicham Mellal</span>
+      <a href="#home" class="logo" aria-label="Hicham Mellal">
+        <span class="logo-mark">hm<span>.</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale">
-        <a href="#home" data-i18n="nav.home">Accueil</a>
         <a href="#about" data-i18n="nav.about">À propos</a>
+        <a href="#work" data-i18n="nav.projects">Projets</a>
         <a href="#skills" data-i18n="nav.skills">Compétences</a>
-        <a href="#experience" data-i18n="nav.experience">Expérience</a>
-        <a href="projects.html" data-i18n="nav.projects">Projets</a>
-        <a href="#education" data-i18n="nav.education">Formation</a>
+        <a href="#journey" data-i18n="nav.journey">Parcours</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button class="lang-toggle" id="langToggle" aria-label="Changer la langue">EN</button>
-        <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+        <button class="icon-btn lang-toggle" id="langToggle" aria-label="Changer la langue">EN</button>
+        <button class="icon-btn" id="themeToggle" aria-label="Changer le thème">
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <a href="#contact" class="btn btn-primary header-cta" data-i18n="nav.contactMe">Me contacter</a>
-        <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
-          <span></span><span></span><span></span>
-        </button>
+        <a href="assets/cv/CV-Hicham-Mellal.pdf" class="btn btn-small btn-primary" data-cv-link download data-i18n="nav.cv">CV</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <main>
     <!-- HERO -->
-        <!-- HERO -->
-    <section class="hero section" id="home">
+    <section class="hero" id="home">
       <div class="container hero-grid">
-        
-        <!-- BLOC 1 : Badge + Nom + Titre (Toujours en premier) -->
-        <div class="hero-header-block">
-          <div class="badge badge-available">
-            <span data-i18n="hero.available">Disponible pour des opportunités internationales</span>
-          </div>
-          <h1 class="hero-name">Hicham Mellal</h1>
-          <h2 class="hero-title" data-i18n="hero.title">Développeur Full-Stack</h2>
-        </div>
-
-        <!-- BLOC 2 : La photo -->
-        <div class="hero-photo-wrap reveal">
-          <div class="hero-photo" id="heroPhoto" hidden>
-            <img id="heroPhotoImg" src="" alt="Portrait de Hicham Mellal" loading="eager" />
-          </div>
-          <div class="hero-photo-decoration" aria-hidden="true"></div>
-        </div>
-
-        <!-- BLOC 3 : Le reste (Texte + Boutons + Meta) -->
-        <div class="hero-content-rest reveal">
-          <p class="hero-text" data-i18n="hero.text"><!--pr-->Je conçois et développe des applications web, des solutions SaaS et des logiciels de gestion adaptés aux besoins métiers.<!--/pr--></p>
+        <div class="hero-text">
+          <p class="hero-status mono"><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.available">Disponible pour des opportunités internationales</span></p>
+          <h1 class="hero-name">
+            <span class="line"><span>Hicham</span></span>
+            <span class="line"><span class="outline">Mellal</span></span>
+          </h1>
+          <p class="hero-role">
+            <span data-i18n="hero.title">Développeur Full-Stack</span>
+            <span class="rotator mono" aria-hidden="true"><span id="rotator">Laravel</span><span class="caret"></span></span>
+          </p>
+          <p class="hero-lead" data-pr="heroText"><!--pr-->Je conçois et développe des applications web, des solutions SaaS et des logiciels de gestion adaptés aux besoins métiers.<!--/pr--></p>
           <div class="hero-actions">
-            <a href="projects.html" class="btn btn-primary">
-              <span data-i18n="hero.viewProjects">Voir mes projets</span>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#contact" class="btn btn-ghost" data-i18n="hero.contact">Me contacter</a>
-            <a href="assets/cv/CV-Hicham-Mellal.pdf" class="btn btn-outline" data-cv-link download>
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M6 9l6 6 6-6M5 21h14"/></svg>
-              <span data-i18n="hero.cv">Télécharger mon CV</span>
-            </a>
+            <a href="#work" class="btn btn-primary magnetic"><span data-i18n="hero.viewProjects">Voir mes projets</span><span aria-hidden="true">↓</span></a>
+            <a href="assets/cv/CV-Hicham-Mellal.pdf" class="btn btn-ghost" data-cv-link download><span data-i18n="hero.cv">Télécharger mon CV</span></a>
           </div>
-          <div class="hero-meta">
-            <span>📍 <span data-i18n="hero.location">Tizi-Ouzou, Algérie</span></span>
-            <a href="https://github.com/Degital-it" data-link="github" target="_blank" rel="noopener" class="hero-social"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg> GitHub</a>
-            <a href="#" data-link="linkedin" target="_blank" rel="noopener" class="hero-social" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg> LinkedIn</a>
-          </div>
+          <ul class="hero-links mono">
+            <li>📍 <span data-i18n="hero.location">Tizi-Ouzou, Algérie</span></li>
+            <li><a href="https://github.com/Degital-it" data-link="github" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li data-link-row="linkedin" hidden><a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="mailto:hichammellal.dev@gmail.com">hichammellal.dev@gmail.com</a></li>
+          </ul>
         </div>
 
+        <div class="hero-visual">
+          <figure class="portrait">
+            <img src="assets/images/hicham1.webp" alt="Portrait de Hicham Mellal" width="320" height="320" />
+          </figure>
+          <div class="terminal glow" aria-label="Terminal">
+            <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">~/hicham — zsh</span></div>
+            <pre class="terminal-body mono" id="terminal"><span class="c-prompt">$</span> whoami
+<span class="c-out">hicham mellal — full-stack developer</span>
+<span class="c-prompt">$</span> cat stack.json
+<span class="c-out">{ "back": ["Laravel", "PHP", "PostgreSQL"],
+  "front": ["React", "TypeScript", "Next.js"] }</span>
+<span class="c-prompt">$</span> ./status --now
+<span class="c-ok">● building Rentivo · open to work</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true" data-pr="marquee"><!--pr--><div class="marquee-track"><span>React</span><span class="dot" aria-hidden="true">✦</span><span>TypeScript</span><span class="dot" aria-hidden="true">✦</span><span>Next.js</span><span class="dot" aria-hidden="true">✦</span><span>Angular</span><span class="dot" aria-hidden="true">✦</span><span>JavaScript</span><span class="dot" aria-hidden="true">✦</span><span>Tailwind CSS</span><span class="dot" aria-hidden="true">✦</span><span>HTML5</span><span class="dot" aria-hidden="true">✦</span><span>CSS3</span><span class="dot" aria-hidden="true">✦</span><span>Bootstrap</span><span class="dot" aria-hidden="true">✦</span><span>Laravel</span><span class="dot" aria-hidden="true">✦</span><span>PHP</span><span class="dot" aria-hidden="true">✦</span><span>Laravel Sanctum</span><span class="dot" aria-hidden="true">✦</span><span>Java</span><span class="dot" aria-hidden="true">✦</span><span>Java EE</span><span class="dot" aria-hidden="true">✦</span><span>C#</span><span class="dot" aria-hidden="true">✦</span><span>.NET / ASP.NET</span><span class="dot" aria-hidden="true">✦</span><span>PostgreSQL</span><span class="dot" aria-hidden="true">✦</span><span>MySQL</span><span class="dot" aria-hidden="true">✦</span><span>MariaDB</span><span class="dot" aria-hidden="true">✦</span><span>Row Level Security</span><span class="dot" aria-hidden="true">✦</span><span>React</span><span class="dot" aria-hidden="true">✦</span><span>TypeScript</span><span class="dot" aria-hidden="true">✦</span><span>Next.js</span><span class="dot" aria-hidden="true">✦</span><span>Angular</span><span class="dot" aria-hidden="true">✦</span><span>JavaScript</span><span class="dot" aria-hidden="true">✦</span><span>Tailwind CSS</span><span class="dot" aria-hidden="true">✦</span><span>HTML5</span><span class="dot" aria-hidden="true">✦</span><span>CSS3</span><span class="dot" aria-hidden="true">✦</span><span>Bootstrap</span><span class="dot" aria-hidden="true">✦</span><span>Laravel</span><span class="dot" aria-hidden="true">✦</span><span>PHP</span><span class="dot" aria-hidden="true">✦</span><span>Laravel Sanctum</span><span class="dot" aria-hidden="true">✦</span><span>Java</span><span class="dot" aria-hidden="true">✦</span><span>Java EE</span><span class="dot" aria-hidden="true">✦</span><span>C#</span><span class="dot" aria-hidden="true">✦</span><span>.NET / ASP.NET</span><span class="dot" aria-hidden="true">✦</span><span>PostgreSQL</span><span class="dot" aria-hidden="true">✦</span><span>MySQL</span><span class="dot" aria-hidden="true">✦</span><span>MariaDB</span><span class="dot" aria-hidden="true">✦</span><span>Row Level Security</span><span class="dot" aria-hidden="true">✦</span></div><!--/pr--></div>
+    </section>
+
+    <!-- À PROPOS (bento) -->
+    <section class="section" id="about">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="section-index mono">01</span>
+          <h2 data-i18n="about.title">À propos</h2>
+        </header>
+        <div class="bento">
+          <article class="bento-card bento-about glow reveal">
+            <p class="about-text" data-pr="about"><!--pr-->Développeur full-stack titulaire d'un BTS en Informatique (Développement d'Applications Multiplateformes), avec une expérience concrète dans la conception et la livraison d'applications web, de solutions SaaS et de logiciels de gestion. Indépendant depuis 2025, je réalise des projets pour des clients professionnels et développe mes propres produits SaaS. À l'aise sur le frontend, le backend, les bases de données, l'intégration d'API et le déploiement, je souhaite rejoindre une équipe technique pour contribuer à des projets logiciels concrets.<!--/pr--></p>
+          </article>
+          <div class="bento-stats reveal" data-pr="stats"><!--pr-->
+      <div class="stat glow">
+        <span class="stat-value">9+</span>
+        <span class="stat-label">Projets réalisés</span>
+      </div>
+      <div class="stat glow">
+        <span class="stat-value">2025</span>
+        <span class="stat-label">Indépendant depuis</span>
+      </div>
+      <div class="stat glow">
+        <span class="stat-value">20+</span>
+        <span class="stat-label">Technologies</span>
+      </div>
+      <div class="stat glow">
+        <span class="stat-value">230+</span>
+        <span class="stat-label">Tests automatisés (Rentivo)</span>
+      </div><!--/pr--></div>
+          <article class="bento-card glow reveal">
+            <h3 class="card-label mono" data-i18n="lang.title">Langues</h3>
+            <ul class="lang-list" data-pr="languages"><!--pr-->
+      <li><span>Arabe</span><span class="mono">Courant</span></li>
+      <li><span>Kabyle</span><span class="mono">Courant</span></li>
+      <li><span>Français</span><span class="mono">C1 (TCF : 590 points)</span></li>
+      <li><span>Anglais</span><span class="mono">B2 (EF SET)</span></li><!--/pr--></ul>
+          </article>
+          <article class="bento-card glow reveal">
+            <h3 class="card-label mono" data-i18n="qual.title">Qualités</h3>
+            <ul class="pill-list" data-pr="qualities"><!--pr--><li>Autonomie</li><li>Travail d'équipe</li><li>Adaptabilité</li><li>Résolution de problèmes</li><li>Apprentissage rapide</li><li>Fiabilité</li><!--/pr--></ul>
+          </article>
+          <article class="bento-card bento-accent glow reveal">
+            <h3 class="card-label mono" data-i18n="about.now">En ce moment</h3>
+            <p data-i18n="about.nowText">Je construis Rentivo, un SaaS multi-agences en Laravel, PostgreSQL et React, et je cherche une équipe à rejoindre en Europe ou au Canada.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- À PROPOS -->
-    <section class="section" id="about">
+    <!-- PROJETS -->
+    <section class="section" id="work">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow" data-i18n="nav.about">À propos</span>
-          <h2 class="section-title" data-i18n="about.title">À propos de moi</h2>
+        <header class="section-head reveal">
+          <span class="section-index mono">02</span>
+          <h2 data-i18n="projects.title">Projets sélectionnés</h2>
+          <p class="section-sub" data-i18n="projects.sub">Des produits SaaS et des outils métier livrés à de vrais clients.</p>
+        </header>
+        <div data-pr="featured"><!--pr-->
+      <article class="featured glow reveal">
+        <div class="featured-text">
+          <p class="eyebrow mono"><span class="pulse" aria-hidden="true"></span>Projet phare · En cours</p>
+          <h3>Rentivo : SaaS multi-agences pour la location de véhicules</h3>
+          <p class="featured-desc">SaaS B2B multi-tenant pour les agences de location de voitures : Laravel 13 + PostgreSQL avec isolation des données par Row Level Security, SPA React + TypeScript en FR / AR / EN, plus de 230 tests automatisés.</p>
+          <ul class="metrics">
+            <li><strong>230+</strong><span>tests automatisés</span></li>
+            <li><strong>RLS</strong><span>isolation PostgreSQL</span></li>
+            <li><strong>3</strong><span>langues, dont l'arabe RTL</span></li></ul>
+          <ul class="tags"><li>Laravel 13</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Sanctum</li><li>PHPUnit</li></ul>
+          <a class="btn btn-primary" href="project.html?id=rentivo">Voir l'étude de cas<span aria-hidden="true">→</span></a>
         </div>
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <p data-i18n="about.text"><!--pr-->Développeur full-stack titulaire d'un BTS en Informatique (Développement d'Applications Multiplateformes), avec une expérience concrète dans la conception et la livraison d'applications web, de solutions SaaS et de logiciels de gestion. Indépendant depuis 2025, je réalise des projets pour des clients professionnels et développe mes propres produits SaaS. À l'aise sur le frontend, le backend, les bases de données, l'intégration d'API et le déploiement, je souhaite rejoindre une équipe technique pour contribuer à des projets logiciels concrets.<!--/pr--></p>
-            <div class="stats-grid" id="statsGrid"><!--pr-->
-      <div class="stat"><div class="stat-value">9+</div><div class="stat-label">Projets réalisés</div></div>
-      <div class="stat"><div class="stat-value">2025</div><div class="stat-label">Indépendant depuis</div></div>
-      <div class="stat"><div class="stat-value">20+</div><div class="stat-label">Technologies</div></div>
-      <div class="stat"><div class="stat-value">230+</div><div class="stat-label">Tests automatisés (Rentivo)</div></div><!--/pr--></div>
+        <a class="featured-visual" href="project.html?id=rentivo" tabindex="-1" aria-hidden="true">
+          
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/location.webp" alt="Rentivo : SaaS multi-agences pour la location de véhicules" loading="lazy" decoding="async"></div>
+    </div>
+        </a>
+      </article><!--/pr--></div>
+        <div class="work-grid" data-pr="homeProjects"><!--pr-->
+      <a href="project.html?id=saas-notifications-livraison" class="work-card glow reveal" aria-label="SaaS d'automatisation des notifications clients">
+        <div class="work-visual">
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications-livraison-1.webp" alt="SaaS d'automatisation des notifications clients" loading="lazy" decoding="async"></div>
+    </div></div>
+        <div class="work-body">
+          <div class="work-meta mono">
+            <span>02</span>
+            <span class="status is-done">Réalisé</span>
+            <span>Projet client</span>
           </div>
-          <div class="about-side reveal">
-            <div class="card info-card">
-              <h3 data-i18n="about.quick">En bref</h3>
-              <ul class="info-list">
-                <li><span data-i18n="about.role">Rôle</span><strong data-i18n="hero.title">Développeur Full-Stack</strong></li>
-                <li><span data-i18n="about.location">Localisation</span><strong data-i18n="hero.location">Tizi-Ouzou, Algérie</strong></li>
-                
-                <li><span data-i18n="about.email">Email</span><strong id="aboutEmail"><!--pr-->hichammellal.dev@gmail.com<!--/pr--></strong></li>
-              </ul>
-            </div>
+          <h3>SaaS d'automatisation des notifications clients</h3>
+          <p>Développement d'une solution SaaS permettant d'automatiser les notifications clients liées au suivi des colis, grâce à l'intégration de l'API WhatsApp Business et à la synchronisation des données de livraison.</p>
+          <ul class="tags tags-sm"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>WhatsApp Business API</li></ul>
+          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a href="project.html?id=saas-archives-municipales" class="work-card glow reveal" aria-label="SaaS de gestion des archives municipales">
+        <div class="work-visual">
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/Admin-archivage.webp" alt="SaaS de gestion des archives municipales" loading="lazy" decoding="async"></div>
+    </div></div>
+        <div class="work-body">
+          <div class="work-meta mono">
+            <span>03</span>
+            <span class="status is-progress">En cours</span>
+            <span>Projet professionnel</span>
           </div>
+          <h3>SaaS de gestion des archives municipales</h3>
+          <p>Conception et développement d'une application web dédiée à la gestion, au classement et à la recherche numérique des archives municipales.</p>
+          <ul class="tags tags-sm"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
+          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a href="project.html?id=saas-atelier-mecanique" class="work-card glow reveal" aria-label="SaaS de gestion d'atelier mécanique">
+        <div class="work-visual">
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/sira-services.webp" alt="SaaS de gestion d'atelier mécanique" loading="lazy" decoding="async"></div>
+    </div></div>
+        <div class="work-body">
+          <div class="work-meta mono">
+            <span>04</span>
+            <span class="status is-done">Réalisé</span>
+            <span>Projet en équipe</span>
+          </div>
+          <h3>SaaS de gestion d'atelier mécanique</h3>
+          <p>Conception et développement d'une plateforme SaaS de gestion d'atelier mécanique, avec une architecture frontend/backend et des fonctionnalités adaptées aux besoins métier.</p>
+          <ul class="tags tags-sm"><li>Angular</li><li>Laravel</li><li>MySQL</li></ul>
+          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a href="project.html?id=erp-immobilier" class="work-card glow reveal" aria-label="ERP de gestion immobilière">
+        <div class="work-visual">
+    <div class="browser">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/immo.webp" alt="ERP de gestion immobilière" loading="lazy" decoding="async"></div>
+    </div></div>
+        <div class="work-body">
+          <div class="work-meta mono">
+            <span>05</span>
+            <span class="status is-other">Non livré</span>
+            <span>Projet en équipe</span>
+          </div>
+          <h3>ERP de gestion immobilière</h3>
+          <p>Développement du frontend et du backend d'un ERP pour la gestion d'agences immobilières.</p>
+          <ul class="tags tags-sm"><li>React</li><li>Laravel</li><li>MySQL</li></ul>
+          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
+        </div>
+      </a><!--/pr--></div>
+        <div class="center reveal">
+          <a href="projects.html" class="btn btn-ghost"><span data-i18n="projects.all">Voir tous les projets</span><span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
 
     <!-- COMPÉTENCES -->
-    <section class="section section-alt" id="skills">
+    <section class="section" id="skills">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow" data-i18n="nav.skills">Compétences</span>
-          <h2 class="section-title" data-i18n="skills.title">Compétences techniques</h2>
-        </div>
-        <div class="skills-grid" id="skillsGrid"><!--pr-->
-      <div class="skill-card"><h3>Frontend</h3><div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">Angular</span><span class="chip">JavaScript</span><span class="chip">Tailwind CSS</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span></div></div>
-      <div class="skill-card"><h3>Backend</h3><div class="chips"><span class="chip">Laravel</span><span class="chip">PHP</span><span class="chip">Laravel Sanctum</span><span class="chip">Java</span><span class="chip">Java EE</span><span class="chip">C#</span><span class="chip">.NET / ASP.NET</span></div></div>
-      <div class="skill-card"><h3>Bases de données</h3><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">MariaDB</span><span class="chip">Row Level Security</span></div></div>
-      <div class="skill-card"><h3>API &amp; intégration</h3><div class="chips"><span class="chip">REST API</span><span class="chip">Intégration de services externes / External services</span><span class="chip">WhatsApp Business API</span></div></div>
-      <div class="skill-card"><h3>Outils</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">PHPUnit</span><span class="chip">Vitest</span><span class="chip">Postman</span><span class="chip">VS Code</span><span class="chip">Claude Code</span><span class="chip">Android Studio</span></div></div>
-      <div class="skill-card"><h3>Déploiement</h3><div class="chips"><span class="chip">Déploiement VPS / VPS deployment</span><span class="chip">Hostinger</span><span class="chip">DNS &amp; domaines / DNS &amp; domains</span><span class="chip">Netlify</span><span class="chip">Linux (notions / basics)</span></div></div><!--/pr--></div>
+        <header class="section-head reveal">
+          <span class="section-index mono">03</span>
+          <h2 data-i18n="skills.title">Compétences</h2>
+        </header>
+        <div class="skills-grid" data-pr="skills"><!--pr-->
+      <article class="skill-card glow reveal">
+        <header><span class="mono">01</span><h3>Frontend</h3></header>
+        <ul class="tags"><li>React</li><li>TypeScript</li><li>Next.js</li><li>Angular</li><li>JavaScript</li><li>Tailwind CSS</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li></ul>
+      </article>
+      <article class="skill-card glow reveal">
+        <header><span class="mono">02</span><h3>Backend</h3></header>
+        <ul class="tags"><li>Laravel</li><li>PHP</li><li>Laravel Sanctum</li><li>Java</li><li>Java EE</li><li>C#</li><li>.NET / ASP.NET</li></ul>
+      </article>
+      <article class="skill-card glow reveal">
+        <header><span class="mono">03</span><h3>Bases de données</h3></header>
+        <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>Row Level Security</li></ul>
+      </article>
+      <article class="skill-card glow reveal">
+        <header><span class="mono">04</span><h3>API &amp; intégration</h3></header>
+        <ul class="tags"><li>REST API</li><li>Intégration de services externes / External services</li><li>WhatsApp Business API</li></ul>
+      </article>
+      <article class="skill-card glow reveal">
+        <header><span class="mono">05</span><h3>Outils</h3></header>
+        <ul class="tags"><li>Git</li><li>GitHub</li><li>PHPUnit</li><li>Vitest</li><li>Postman</li><li>VS Code</li><li>Claude Code</li><li>Android Studio</li></ul>
+      </article>
+      <article class="skill-card glow reveal">
+        <header><span class="mono">06</span><h3>Déploiement</h3></header>
+        <ul class="tags"><li>Déploiement VPS / VPS deployment</li><li>Hostinger</li><li>DNS &amp; domaines / DNS &amp; domains</li><li>Netlify</li><li>Linux (notions / basics)</li></ul>
+      </article><!--/pr--></div>
       </div>
     </section>
 
-    <!-- EXPÉRIENCE -->
-    <section class="section" id="experience">
+    <!-- PARCOURS -->
+    <section class="section" id="journey">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow" data-i18n="nav.experience">Expérience</span>
-          <h2 class="section-title" data-i18n="exp.title">Expérience professionnelle</h2>
+        <header class="section-head reveal">
+          <span class="section-index mono">04</span>
+          <h2 data-i18n="journey.title">Parcours</h2>
+        </header>
+        <div class="journey">
+          <div>
+            <h3 class="col-title mono" data-i18n="exp.title">Expérience</h3>
+            <ol class="timeline" data-pr="experience"><!--pr-->
+      <li class="tl-item reveal">
+        <span class="tl-date mono">Mai 2025 – Présent</span>
+        <div class="tl-body">
+          <h3>Développeur Full-Stack Freelance</h3>
+          <p class="tl-org">Auto-entrepreneur</p>
+          <ul><li>Gestion du cycle complet des projets : recueil des besoins, conception, développement, tests, livraison et suivi.</li><li>Développement de solutions web, SaaS et logiciels de gestion adaptés aux besoins métier de clients professionnels.</li><li>Intégration de bases de données et de services externes.</li></ul>
         </div>
-        <div class="timeline" id="experienceTimeline"><!--pr-->
-      <div class="timeline-item">
-        <div class="timeline-head"><span class="timeline-role">Développeur Full-Stack Freelance</span><span class="timeline-period">Mai 2025 – Présent</span></div>
-        <div class="timeline-company">Auto-entrepreneur</div>
-        <ul><li>Gestion du cycle complet des projets : recueil des besoins, conception, développement, tests, livraison et suivi.</li><li>Développement de solutions web, SaaS et logiciels de gestion adaptés aux besoins métier de clients professionnels.</li><li>Intégration de bases de données et de services externes.</li></ul>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-head"><span class="timeline-role">Agent de Dispatch</span><span class="timeline-period">Oct. 2025 – Mars 2026</span></div>
-        <div class="timeline-company">Entreprise de livraison</div>
-        <ul><li>Coordination des tournées de livraison en temps réel, suivi opérationnel des livreurs et résolution des incidents.</li></ul>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-head"><span class="timeline-role">Commerçant E-commerce</span><span class="timeline-period">2023 – Présent</span></div>
-        <div class="timeline-company">Activité indépendante</div>
-        <ul><li>Gestion d'une activité de vente en ligne en parallèle du développement : publicité Facebook / TikTok, création de contenus et gestion des réseaux sociaux.</li></ul>
-      </div><!--/pr--></div>
-      </div>
-    </section>
-
-    <!-- PROJETS (aperçu) -->
-    <section class="section section-alt" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow" data-i18n="nav.projects">Projets</span>
-          <h2 class="section-title" data-i18n="projects.title">Projets sélectionnés</h2>
-          <p class="section-sub" data-i18n="projects.sub">Un aperçu de mes réalisations. Retrouvez tous les projets sur la page dédiée.</p>
+      </li>
+      <li class="tl-item reveal">
+        <span class="tl-date mono">Oct. 2025 – Mars 2026</span>
+        <div class="tl-body">
+          <h3>Agent de Dispatch</h3>
+          <p class="tl-org">Entreprise de livraison</p>
+          <ul><li>Coordination des tournées de livraison en temps réel, suivi opérationnel des livreurs et résolution des incidents.</li></ul>
         </div>
-        <div class="projects-grid" id="homeProjectsGrid"><!--pr-->
-      <a href="project.html?id=rentivo" class="project-card" aria-label="Rentivo : SaaS multi-agences pour la location de véhicules">
-        <div class="project-thumb"><img src="assets/images/location.webp" alt="Rentivo : SaaS multi-agences pour la location de véhicules" loading="lazy"></div>
-        <div class="project-body">
-          <div class="project-tags"><span class="tag-status status-progress">En cours</span><span class="tag-type">Produit SaaS personnel</span></div>
-          <h3 class="project-title">Rentivo : SaaS multi-agences pour la location de véhicules</h3>
-          <p class="project-desc">SaaS B2B multi-tenant pour les agences de location de voitures : Laravel 13 + PostgreSQL avec isolation des données par Row Level Security, SPA React + TypeScript en FR / AR / EN, plus de 230 tests automatisés.</p>
-          <div class="project-tech"><span class="tech-badge">Laravel 13</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">React</span><span class="tech-badge">TypeScript</span></div>
-          <span class="project-link">Voir le projet</span>
+      </li>
+      <li class="tl-item reveal">
+        <span class="tl-date mono">2023 – Présent</span>
+        <div class="tl-body">
+          <h3>Commerçant E-commerce</h3>
+          <p class="tl-org">Activité indépendante</p>
+          <ul><li>Gestion d'une activité de vente en ligne en parallèle du développement : publicité Facebook / TikTok, création de contenus et gestion des réseaux sociaux.</li></ul>
         </div>
-      </a>
-      <a href="project.html?id=saas-notifications-livraison" class="project-card" aria-label="SaaS d'automatisation des notifications clients">
-        <div class="project-thumb"><img src="assets/images/notifications-livraison-1.webp" alt="SaaS d'automatisation des notifications clients" loading="lazy"></div>
-        <div class="project-body">
-          <div class="project-tags"><span class="tag-status status-delivered">Réalisé</span><span class="tag-type">Projet client</span></div>
-          <h3 class="project-title">SaaS d'automatisation des notifications clients</h3>
-          <p class="project-desc">Développement d'une solution SaaS permettant d'automatiser les notifications clients liées au suivi des colis, grâce à l'intégration de l'API WhatsApp Business et à la synchronisation des données de livraison.</p>
-          <div class="project-tech"><span class="tech-badge">Laravel</span><span class="tech-badge">PHP</span><span class="tech-badge">MySQL</span><span class="tech-badge">WhatsApp Business API</span></div>
-          <span class="project-link">Voir le projet</span>
-        </div>
-      </a>
-      <a href="project.html?id=saas-archives-municipales" class="project-card" aria-label="SaaS de gestion des archives municipales">
-        <div class="project-thumb"><img src="assets/images/Admin-archivage.webp" alt="SaaS de gestion des archives municipales" loading="lazy"></div>
-        <div class="project-body">
-          <div class="project-tags"><span class="tag-status status-progress">En cours</span><span class="tag-type">Projet professionnel</span></div>
-          <h3 class="project-title">SaaS de gestion des archives municipales</h3>
-          <p class="project-desc">Conception et développement d'une application web dédiée à la gestion, au classement et à la recherche numérique des archives municipales.</p>
-          <div class="project-tech"><span class="tech-badge">Laravel</span><span class="tech-badge">PHP</span><span class="tech-badge">MySQL</span></div>
-          <span class="project-link">Voir le projet</span>
-        </div>
-      </a>
-      <a href="project.html?id=saas-atelier-mecanique" class="project-card" aria-label="SaaS de gestion d'atelier mécanique">
-        <div class="project-thumb"><img src="assets/images/sira-services.webp" alt="SaaS de gestion d'atelier mécanique" loading="lazy"></div>
-        <div class="project-body">
-          <div class="project-tags"><span class="tag-status status-delivered">Réalisé</span><span class="tag-type">Projet en équipe</span></div>
-          <h3 class="project-title">SaaS de gestion d'atelier mécanique</h3>
-          <p class="project-desc">Conception et développement d'une plateforme SaaS de gestion d'atelier mécanique, avec une architecture frontend/backend et des fonctionnalités adaptées aux besoins métier.</p>
-          <div class="project-tech"><span class="tech-badge">Angular</span><span class="tech-badge">Laravel</span><span class="tech-badge">MySQL</span></div>
-          <span class="project-link">Voir le projet</span>
-        </div>
-      </a>
-      <a href="project.html?id=erp-immobilier" class="project-card" aria-label="ERP de gestion immobilière">
-        <div class="project-thumb"><img src="assets/images/immo.webp" alt="ERP de gestion immobilière" loading="lazy"></div>
-        <div class="project-body">
-          <div class="project-tags"><span class="tag-status status-other">Non livré</span><span class="tag-type">Projet en équipe</span></div>
-          <h3 class="project-title">ERP de gestion immobilière</h3>
-          <p class="project-desc">Développement du frontend et du backend d'un ERP pour la gestion d'agences immobilières.</p>
-          <div class="project-tech"><span class="tech-badge">React</span><span class="tech-badge">Laravel</span><span class="tech-badge">MySQL</span></div>
-          <span class="project-link">Voir le projet</span>
-        </div>
-      </a>
-      <a href="project.html?id=site-livraison" class="project-card" aria-label="Site web avec administration — Société de livraison">
-        <div class="project-thumb"><img src="assets/images/admin.webp" alt="Site web avec administration — Société de livraison" loading="lazy"></div>
-        <div class="project-body">
-          <div class="project-tags"><span class="tag-status status-delivered">Réalisé</span><span class="tag-type">Site web avec interface d'administration</span></div>
-          <h3 class="project-title">Site web avec administration — Société de livraison</h3>
-          <p class="project-desc">Développement d'un site web avec un espace d'administration permettant de gérer les inscriptions des nouveaux expéditeurs et les messages envoyés par les clients.</p>
-          <div class="project-tech"><span class="tech-badge">HTML</span><span class="tech-badge">CSS</span><span class="tech-badge">JavaScript</span><span class="tech-badge">PHP</span></div>
-          <span class="project-link">Voir le projet</span>
-        </div>
-      </a><!--/pr--></div>
-        <div class="center-actions reveal">
-          <a href="projects.html" class="btn btn-primary" data-i18n="projects.all">Voir tous les projets</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- FORMATION -->
-    <section class="section" id="education">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow" data-i18n="nav.education">Formation</span>
-          <h2 class="section-title" data-i18n="edu.title">Formation</h2>
-        </div>
-        <div class="timeline timeline-simple" id="educationTimeline"><!--pr-->
-      <div class="timeline-item"><div class="timeline-head"><span class="timeline-role">Formation Web Application Development — Academy IQRA / APFET (720 heures)</span><span class="timeline-period">2025</span></div></div>
-      <div class="timeline-item"><div class="timeline-head"><span class="timeline-role">Formation Développement d'applications web — CCR Center Azazga (6 mois, théorique et pratique)</span><span class="timeline-period">2024</span></div></div>
-      <div class="timeline-item"><div class="timeline-head"><span class="timeline-role">BTS Informatique — Développement d'Applications Multiplateformes</span><span class="timeline-period">Nov. 2023</span></div></div>
-      <div class="timeline-item"><div class="timeline-head"><span class="timeline-role">Baccalauréat — Gestion &amp; Économie</span><span class="timeline-period">2017 – 2018</span></div></div><!--/pr--></div>
-      </div>
-    </section>
-
-    <!-- ASSOCIATIF + LANGUES + QUALITÉS -->
-    <section class="section section-alt" id="extras">
-      <div class="container">
-        <div class="extras-grid">
-          <div class="reveal">
-            <h2 class="section-title small" data-i18n="assoc.title">Expérience associative</h2>
-            <div class="card assoc-card">
-              <h3 id="assocRole"><!--pr-->Membre fondateur d'AYEN<!--/pr--></h3>
-              <span class="muted" id="assocPeriod"><!--pr-->2018 – 2022<!--/pr--></span>
-              <p id="assocDesc"><!--pr-->Animation et formation d'activités scientifiques et numériques pour les jeunes. Participation à l'organisation d'initiatives éducatives.<!--/pr--></p>
+      </li><!--/pr--></ol>
+          </div>
+          <div>
+            <h3 class="col-title mono" data-i18n="edu.title">Formation</h3>
+            <ol class="timeline" data-pr="education"><!--pr-->
+      <li class="tl-item reveal">
+        <span class="tl-date mono">2025</span>
+        <div class="tl-body"><h3>Formation Web Application Development — Academy IQRA / APFET (720 heures)</h3></div>
+      </li>
+      <li class="tl-item reveal">
+        <span class="tl-date mono">2024</span>
+        <div class="tl-body"><h3>Formation Développement d'applications web — CCR Center Azazga (6 mois, théorique et pratique)</h3></div>
+      </li>
+      <li class="tl-item reveal">
+        <span class="tl-date mono">Nov. 2023</span>
+        <div class="tl-body"><h3>BTS Informatique — Développement d'Applications Multiplateformes</h3></div>
+      </li>
+      <li class="tl-item reveal">
+        <span class="tl-date mono">2017 – 2018</span>
+        <div class="tl-body"><h3>Baccalauréat — Gestion &amp; Économie</h3></div>
+      </li><!--/pr--></ol>
+            <h3 class="col-title mono" data-i18n="assoc.title">Engagement associatif</h3>
+            <div class="assoc reveal">
+              <h4 data-pr="assocRole"><!--pr-->Membre fondateur d'AYEN<!--/pr--></h4>
+              <span class="mono" data-pr="assocPeriod"><!--pr-->2018 – 2022<!--/pr--></span>
+              <p data-pr="assocDesc"><!--pr-->Animation et formation d'activités scientifiques et numériques pour les jeunes. Participation à l'organisation d'initiatives éducatives.<!--/pr--></p>
             </div>
           </div>
-
-          <div class="reveal">
-            <h2 class="section-title small" data-i18n="lang.title">Langues</h2>
-            <div class="lang-list" id="langList"><!--pr-->
-      <div class="lang-item"><strong>Arabe</strong><span class="lang-level">Courant</span></div>
-      <div class="lang-item"><strong>Kabyle</strong><span class="lang-level">Courant</span></div>
-      <div class="lang-item"><strong>Français</strong><span class="lang-level">C1 (TCF : 590 points)</span></div>
-      <div class="lang-item"><strong>Anglais</strong><span class="lang-level">B2 (EF SET)</span></div><!--/pr--></div>
-          </div>
-
-          <div class="reveal">
-            <h2 class="section-title small" data-i18n="qual.title">Qualités</h2>
-            <div class="qualities-grid" id="qualitiesGrid"><!--pr-->
-      <div class="quality-card"><span>Autonomie</span></div>
-      <div class="quality-card"><span>Travail d'équipe</span></div>
-      <div class="quality-card"><span>Adaptabilité</span></div>
-      <div class="quality-card"><span>Résolution de problèmes</span></div>
-      <div class="quality-card"><span>Apprentissage rapide</span></div>
-      <div class="quality-card"><span>Fiabilité</span></div><!--/pr--></div>
-          </div>
-        </div>
-
-        <div class="problem-box reveal">
-          <div class="problem-icon">🧩</div>
-          <div>
-            <h3 data-i18n="problem.title">Résolution de problèmes</h3>
-            <p data-i18n="problem.text"><!--pr-->Au cours de mes projets, je suis régulièrement sollicité pour analyser et résoudre des problèmes techniques complexes, notamment lorsque l'origine d'un bug est difficile à identifier.<!--/pr--></p>
-          </div>
-        </div>
-
-        <div class="interests reveal">
-          <h3 data-i18n="interests.title">Centres d'intérêt</h3>
-          <div class="chips" id="interestsList"><!--pr--><span class="chip">Développement logiciel &amp; technologie</span><span class="chip">Innovation numérique</span><span class="chip">Photographie</span><span class="chip">Voyages</span><span class="chip">Sport</span><!--/pr--></div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section" id="contact">
+    <section class="section contact" id="contact">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-eyebrow" data-i18n="nav.contact">Contact</span>
-          <h2 class="section-title" data-i18n="contact.title">Travaillons ensemble</h2>
-        </div>
-        <div class="contact-grid">
-          <div class="contact-info reveal">
-            <div class="card info-card">
-              <h3>Hicham Mellal</h3>
-                          <ul class="contact-list">
-              <li>
-                <span class="ci-icon">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                </span>
-                <span>Tizi-Ouzou, Algérie</span>
-              </li>
-              <li>
-                <span class="ci-icon">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                </span>
-                <a href="mailto:hichammellal.dev@gmail.com">hichammellal.dev@gmail.com</a>
-              </li>
-              <li>
-                <span class="ci-icon">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                </span>
-                <a href="tel:+213654865281">+213 654 865 281</a>
-              </li>
-              <li>
-                <span class="ci-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span>
-                <a href="https://github.com/Degital-it" data-link="github" target="_blank" rel="noopener">github.com/Degital-it</a>
-              </li>
-              <li data-link-row="linkedin" hidden>
-                <span class="ci-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></span>
-                <a href="#" data-link="linkedin" target="_blank" rel="noopener" hidden>LinkedIn</a>
-              </li>
-            </ul>
-            </div>
+        <header class="section-head reveal">
+          <span class="section-index mono">05</span>
+          <h2 data-i18n="contact.kicker">Contact</h2>
+        </header>
+        <div class="contact-box glow reveal">
+          <p class="contact-big" data-i18n="contact.title">Construisons quelque chose ensemble.</p>
+          <p class="contact-sub" data-i18n="contact.sub">Poste, stage, mission freelance ou hackathon : je réponds en français, en anglais ou en arabe.</p>
+          <div class="contact-actions">
+            <a class="contact-mail" href="mailto:hichammellal.dev@gmail.com">hichammellal.dev@gmail.com <span aria-hidden="true">↗</span></a>
+            <button class="btn btn-ghost btn-small" id="copyEmail" type="button" data-i18n="contact.copy">Copier l'e-mail</button>
           </div>
-          
+          <ul class="contact-links mono">
+            <li><a href="tel:+213654865281">+213 654 865 281</a></li>
+            <li><a href="https://wa.me/213654865281" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+            <li><a href="https://github.com/Degital-it" data-link="github" target="_blank" rel="noopener">GitHub ↗</a></li>
+            <li data-link-row="linkedin" hidden><a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+            <li><a href="assets/cv/CV-Hicham-Mellal.pdf" data-cv-link download data-i18n="hero.cv">Télécharger mon CV</a></li>
+          </ul>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Hicham Mellal</strong>
-        <span data-i18n="hero.title">Développeur Full-Stack</span>
-      </div>
-      <nav class="footer-nav" aria-label="Footer">
-        <a href="#home" data-i18n="nav.home">Accueil</a>
-        <a href="#about" data-i18n="nav.about">À propos</a>
-        <a href="#skills" data-i18n="nav.skills">Compétences</a>
-        <a href="#experience" data-i18n="nav.experience">Expérience</a>
-        <a href="projects.html" data-i18n="nav.projects">Projets</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
-      </nav>
-      <div class="footer-meta">
-        <a id="footerEmail" href="#">—</a>
-        <span>© <span id="year"></span> Hicham Mellal</span>
-      </div>
+    <div class="container footer-inner mono">
+      <span>© <span id="year">2026</span> Hicham Mellal</span>
+      <span data-i18n="footer.made">Conçu et codé à la main, sans framework.</span>
+      <a href="#home" data-i18n="footer.top">Haut de page ↑</a>
     </div>
   </footer>
 
   <script src="js/data.js"></script>
+  <script src="js/templates.js"></script>
   <script src="js/main.js"></script>
-
-    <!-- Bouton WhatsApp Flottant -->
-  <a href="https://wa.me/213654865281" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Discuter sur WhatsApp">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
-      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-    </svg>
-  </a>
 </body>
 </html>

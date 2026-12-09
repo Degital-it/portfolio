@@ -90,6 +90,13 @@ const portfolioData = {
   projects: [
 {
   id: "rentivo",
+  featured: true,
+  /* Chiffres clés affichés sur la carte « Projet phare » */
+  metrics: [
+    { value: "230+", label: { fr: "tests automatisés", en: "automated tests" } },
+    { value: "RLS", label: { fr: "isolation PostgreSQL", en: "PostgreSQL isolation" } },
+    { value: "3", label: { fr: "langues, dont l'arabe RTL", en: "languages incl. Arabic RTL" } }
+  ],
 
   title: {
     fr: "Rentivo : SaaS multi-agences pour la location de véhicules",

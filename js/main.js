@@ -1,462 +1,227 @@
 /* ============================================================
-   MAIN.JS — Logique commune : thème, i18n, nav mobile,
-   animations au scroll, formulaire contact, données statiques.
+   MAIN.JS — Logique commune à toutes les pages :
+   thème, langue FR/EN, rendu des sections, animations.
+   Le contenu vient de js/data.js, le HTML de js/templates.js.
    ============================================================ */
 
 /* ---------- UTILITAIRES ---------- */
-function t(obj) {
-  if (!obj) return "";
-  if (typeof obj === "string") return obj;
-  return obj[state.lang] || obj.fr || "";
-}
-function $(sel, root = document) { return root.querySelector(sel); }
-function $$(sel, root = document) { return [...root.querySelectorAll(sel)]; }
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* ---------- STATE ---------- */
+/* ---------- ÉTAT ---------- */
+const urlLang = new URLSearchParams(location.search).get("lang");
 const state = {
-  lang: new URLSearchParams(location.search).get("lang") === "en" ? "en"
-      : new URLSearchParams(location.search).get("lang") === "fr" ? "fr"
-      : (localStorage.getItem("portfolio-lang") || "fr"),
-  theme: localStorage.getItem("portfolio-theme") || "light"
+  lang: urlLang === "en" || urlLang === "fr" ? urlLang : (localStorage.getItem("portfolio-lang") || "fr"),
+  theme: localStorage.getItem("portfolio-theme") || "dark"
+};
+function t(obj) { return TPL.tr(obj, state.lang); }
+
+/* ---------- THÈME ---------- */
+function applyTheme(theme) {
+  state.theme = theme;
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("portfolio-theme", theme);
+  const meta = $('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "dark" ? "#08090d" : "#f4f2ec";
+}
+
+/* ---------- LIBELLÉS FIXES ---------- */
+const staticTranslations = {
+  fr: {
+    "nav.about": "À propos", "nav.projects": "Projets", "nav.skills": "Compétences",
+    "nav.journey": "Parcours", "nav.contact": "Contact", "nav.cv": "CV",
+    "hero.title": "Développeur Full-Stack", "hero.available": "Disponible pour des opportunités internationales",
+    "hero.viewProjects": "Voir mes projets", "hero.cv": "Télécharger mon CV", "hero.location": "Tizi-Ouzou, Algérie",
+    "about.title": "À propos", "about.now": "En ce moment",
+    "about.nowText": "Je construis Rentivo, un SaaS multi-agences en Laravel, PostgreSQL et React, et je cherche une équipe à rejoindre en Europe ou au Canada.",
+    "lang.title": "Langues", "qual.title": "Qualités",
+    "projects.title": "Projets sélectionnés",
+    "projects.sub": "Des produits SaaS et des outils métier livrés à de vrais clients.",
+    "projects.all": "Voir tous les projets",
+    "projects.pageTitle": "Tous les projets",
+    "projects.pageSub": "SaaS, applications web et logiciels de gestion : filtrez par type ou par statut.",
+    "projects.empty": "Aucun projet ne correspond à ce filtre.",
+    "skills.title": "Compétences",
+    "journey.title": "Parcours", "exp.title": "Expérience", "edu.title": "Formation",
+    "assoc.title": "Engagement associatif",
+    "contact.kicker": "Contact", "contact.title": "Construisons quelque chose ensemble.",
+    "contact.sub": "Poste, stage, mission freelance ou hackathon : je réponds en français, en anglais ou en arabe.",
+    "contact.copy": "Copier l'e-mail", "contact.copied": "E-mail copié ✓",
+    "footer.made": "Conçu et codé à la main, sans framework.", "footer.top": "Haut de page ↑",
+    "detail.back": "← Tous les projets"
+  },
+  en: {
+    "nav.about": "About", "nav.projects": "Work", "nav.skills": "Skills",
+    "nav.journey": "Journey", "nav.contact": "Contact", "nav.cv": "Résumé",
+    "hero.title": "Full-Stack Developer", "hero.available": "Open to international opportunities",
+    "hero.viewProjects": "See my work", "hero.cv": "Download my résumé (EN)", "hero.location": "Tizi-Ouzou, Algeria",
+    "about.title": "About", "about.now": "Right now",
+    "about.nowText": "I'm building Rentivo, a multi-tenant SaaS with Laravel, PostgreSQL and React, and I'm looking for a team to join in Europe or Canada.",
+    "lang.title": "Languages", "qual.title": "Strengths",
+    "projects.title": "Selected work",
+    "projects.sub": "SaaS products and business tools shipped for real clients.",
+    "projects.all": "See all projects",
+    "projects.pageTitle": "All projects",
+    "projects.pageSub": "SaaS, web apps and management software: filter by type or status.",
+    "projects.empty": "No project matches this filter.",
+    "skills.title": "Skills",
+    "journey.title": "Journey", "exp.title": "Experience", "edu.title": "Education",
+    "assoc.title": "Volunteering",
+    "contact.kicker": "Contact", "contact.title": "Let's build something together.",
+    "contact.sub": "Full-time role, internship, freelance work or hackathon: I reply in English, French or Arabic.",
+    "contact.copy": "Copy email", "contact.copied": "Email copied ✓",
+    "footer.made": "Designed and hand-coded, no framework.", "footer.top": "Back to top ↑",
+    "detail.back": "← All projects"
+  }
 };
 
-/* ---------- THEME ---------- */
-function applyTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  state.theme = theme;
-  localStorage.setItem("portfolio-theme", theme);
+/* ---------- RENDU ---------- */
+function fill(key, html) {
+  $$(`[data-pr="${key}"]`).forEach((el) => { el.innerHTML = html; });
 }
-function toggleTheme() {
-  applyTheme(state.theme === "light" ? "dark" : "light");
-}
-applyTheme(state.theme);
 
-/* ---------- LANGUE ---------- */
+function renderAll() {
+  const d = portfolioData, L = state.lang;
+  document.documentElement.lang = L;
+
+  $$("[data-i18n]").forEach((el) => {
+    const label = staticTranslations[L][el.dataset.i18n];
+    if (label) el.textContent = label;
+  });
+
+  fill("heroText", TPL.esc(t(d.personal.heroText)));
+  fill("marquee", TPL.marquee(d));
+  fill("about", TPL.esc(t(d.about)));
+  fill("stats", TPL.stats(d, L));
+  fill("languages", TPL.languages(d, L));
+  fill("qualities", TPL.qualities(d, L));
+  fill("skills", TPL.skills(d, L));
+  fill("experience", TPL.experience(d, L));
+  fill("education", TPL.education(d, L));
+  fill("assocRole", TPL.esc(t(d.associative.role)));
+  fill("assocPeriod", TPL.esc(t(d.associative.period)));
+  fill("assocDesc", TPL.esc(t(d.associative.description)));
+
+  const featured = d.projects.find((p) => p.featured);
+  fill("featured", featured ? TPL.featured(featured, L) : "");
+  const others = d.projects.filter((p) => p !== featured);
+  fill("homeProjects", others.slice(0, 4).map((p, i) => TPL.card(p, L, i + 2)).join(""));
+
+  // CV dans la langue affichée, liens publics masqués s'ils sont vides
+  $$("[data-cv-link]").forEach((a) => { a.href = t(d.personal.cvLink); });
+  ["github", "linkedin"].forEach((key) => {
+    const url = d.personal[key];
+    $$(`[data-link="${key}"]`).forEach((a) => { if (url) a.href = url; });
+    $$(`[data-link-row="${key}"]`).forEach((row) => { row.hidden = !url; });
+  });
+
+  const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+  const btn = $("#langToggle"); if (btn) btn.textContent = L === "fr" ? "EN" : "FR";
+
+  document.dispatchEvent(new CustomEvent("portfolio:rendered"));
+  observeReveals();
+  bindGlow();
+}
+
 function applyLang(lang) {
   state.lang = lang;
   localStorage.setItem("portfolio-lang", lang);
-  document.documentElement.lang = lang;
-  const btn = $("#langToggle");
-  if (btn) btn.textContent = lang === "fr" ? "EN" : "FR";
   const url = new URL(location.href);
   if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
   history.replaceState(null, "", url);
   renderAll();
+  startRotator();
 }
 
-/* ---------- HEADER / NAV ---------- */
-const hamburger = $("#hamburger");
-const nav = $("#nav");
-if (hamburger && nav) {
-  hamburger.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    hamburger.classList.toggle("open", open);
-    hamburger.setAttribute("aria-expanded", open);
-  });
-  nav.addEventListener("click", (e) => {
-    if (e.target.tagName === "A") {
-      nav.classList.remove("open");
-      hamburger.classList.remove("open");
-      hamburger.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-/* ---------- RENDER DYNAMIQUE ---------- */
-
-// Hero text
-function renderHero() {
-  const textEl = $("[data-i18n='hero.text']");
-  if (textEl) textEl.textContent = t(portfolioData.personal.heroText);
-  const locEl = $("[data-i18n='hero.location']");
-  if (locEl) locEl.textContent = t(portfolioData.personal.location);
-  const mobEl = $("[data-i18n='hero.mobility']");
-  if (mobEl) mobEl.textContent = t(portfolioData.personal.mobility);
-  const availEl = $("[data-i18n='hero.available']");
-  if (availEl) availEl.textContent = t(portfolioData.personal.available);
-  $$("[data-i18n='hero.title']").forEach(el => { el.textContent = t(portfolioData.personal.title); });
-  // CV dans la langue affichée
-  $$("[data-cv-link]").forEach(a => { a.href = t(portfolioData.personal.cvLink); });
-  // Liens publics (GitHub, LinkedIn) : masqués si vides
-  ["github", "linkedin"].forEach(key => {
-    const url = portfolioData.personal[key];
-    $$(`[data-link='${key}']`).forEach(a => {
-      if (url) { a.href = url; a.hidden = false; } else { a.hidden = true; }
-    });
-    $$(`[data-link-row='${key}']`).forEach(row => { row.hidden = !url; });
-  });
-    // ===== PHOTO DANS LE HERO =====
-  const heroPhoto = $("#heroPhoto");
-  const heroPhotoImg = $("#heroPhotoImg");
-  if (heroPhoto && heroPhotoImg) {
-    const hasPhoto = portfolioData.personal.showPhoto &&
-                     portfolioData.personal.photo &&
-                     portfolioData.personal.photo.trim() !== "";
-    if (hasPhoto) {
-      heroPhotoImg.src = portfolioData.personal.photo;
-      heroPhoto.hidden = false;
-    } else {
-      heroPhoto.hidden = true;
-    }
-  }
-}
-
-// About text + stats
-function renderAbout() {
-  const aboutText = $("[data-i18n='about.text']");
-  if (aboutText) aboutText.textContent = t(portfolioData.about);
-
-  const statsGrid = $("#statsGrid");
-  if (statsGrid) {
-    statsGrid.innerHTML = portfolioData.stats.map(s => `
-      <div class="stat">
-        <div class="stat-value">${s.value}</div>
-        <div class="stat-label">${t(s.label)}</div>
-      </div>`).join("");
-  }
-  const emailEl = $("#aboutEmail");
-  if (emailEl) {
-    emailEl.textContent = portfolioData.personal.email;
-  }
-}
-
-// Compétences
-function renderSkills() {
-  const grid = $("#skillsGrid");
-  if (!grid) return;
-  grid.innerHTML = portfolioData.skills.map(cat => `
-    <div class="skill-card reveal">
-      <h3>${t(cat.category)}</h3>
-      <div class="chips">
-        ${cat.items.map(i => `<span class="chip">${i}</span>`).join("")}
-      </div>
-    </div>`).join("");
-  observeReveals();
-}
-
-// Expérience
-function renderExperience() {
-  const tl = $("#experienceTimeline");
-  if (!tl) return;
-  tl.innerHTML = portfolioData.experiences.map(exp => `
-    <div class="timeline-item reveal">
-      <div class="timeline-head">
-        <span class="timeline-role">${t(exp.role)}</span>
-        <span class="timeline-period">${t(exp.period)}</span>
-      </div>
-      <div class="timeline-company">${t(exp.company)}</div>
-      <ul>${exp.bullets[state.lang].map(b => `<li>${b}</li>`).join("")}</ul>
-    </div>`).join("");
-  observeReveals();
-}
-
-// Formation
-function renderEducation() {
-  const tl = $("#educationTimeline");
-  if (!tl) return;
-  tl.innerHTML = portfolioData.education.map(e => `
-    <div class="timeline-item reveal">
-      <div class="timeline-head">
-        <span class="timeline-role">${t(e.title)}</span>
-        <span class="timeline-period">${t(e.period)}</span>
-      </div>
-    </div>`).join("");
-  observeReveals();
-}
-
-// Associatif + langues + qualités + intérêts
-function renderExtras() {
-  const assocRole = $("#assocRole");
-  if (assocRole) assocRole.textContent = t(portfolioData.associative.role);
-  const assocPeriod = $("#assocPeriod");
-  if (assocPeriod) assocPeriod.textContent = t(portfolioData.associative.period);
-  const assocDesc = $("#assocDesc");
-  if (assocDesc) assocDesc.textContent = t(portfolioData.associative.description);
-
-  const langList = $("#langList");
-  if (langList) {
-    langList.innerHTML = portfolioData.languages.map(l => `
-      <div class="lang-item">
-        <strong>${t(l.name)}</strong>
-        <span class="lang-level">${t(l.level)}</span>
-      </div>`).join("");
-  }
-
-  const qualitiesGrid = $("#qualitiesGrid");
-  if (qualitiesGrid) {
-    const icons = { autonomy: "🧭", team: "🤝", adapt: "🔄", problem: "🧩", learn: "⚡", reliability: "🛡️" };
-    qualitiesGrid.innerHTML = portfolioData.qualities.map(q => `
-      <div class="quality-card">
-        <span class="q-icon">${icons[q.key] || "•"}</span>
-        <span>${t(q)}</span>
-      </div>`).join("");
-  }
-
-  const interestsList = $("#interestsList");
-  if (interestsList) {
-    interestsList.innerHTML = portfolioData.interests.map(i => `<span class="chip">${t(i)}</span>`).join("");
-  }
-
-  const problemText = $("[data-i18n='problem.text']");
-  if (problemText) problemText.textContent = t(portfolioData.problemSolving);
-}
-
-// Projets (aperçu accueil)
-function renderHomeProjects() {
-  const grid = $("#homeProjectsGrid");
-  if (!grid) return;
-  grid.innerHTML = portfolioData.projects.slice(0, 6).map(p => projectCard(p)).join("");
-  observeReveals();
-}
-
-// Carte projet réutilisable (aussi utilisée dans projects.js)
-function projectCard(p) {
-  const statusClass = p.status.fr === "Réalisé" ? "status-delivered"
-    : p.status.fr.startsWith("En cours") ? "status-progress" : "status-other";
-  return `
-    <a href="project.html?id=${p.id}" class="project-card reveal" aria-label="${t(p.title)}">
-      <div class="project-thumb">
-        ${p.images && p.images[0] ? `<img src="${p.images[0]}" alt="${t(p.title)}" loading="lazy">` : `<span>{ ${p.technologies[0] || "code"} }</span>`}
-      </div>
-      <div class="project-body">
-        <div class="project-tags">
-          <span class="tag-status ${statusClass}">${t(p.status)}</span>
-          <span class="tag-type">${t(p.type)}</span>
-        </div>
-        <h3 class="project-title">${t(p.title)}</h3>
-        <p class="project-desc">${t(p.short)}</p>
-        <div class="project-tech">
-          ${p.technologies.slice(0, 4).map(tech => `<span class="tech-badge">${tech}</span>`).join("")}
-        </div>
-        <span class="project-link">
-          ${state.lang === "fr" ? "Voir le projet" : "View project"}
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </span>
-      </div>
-    </a>`;
-}
-
-// Contact / footer
-function renderContact() {
-  const email = portfolioData.personal.email;
-  const phone = portfolioData.personal.phone;
-  const ce = $("#contactEmail"); if (ce) { ce.textContent = email; ce.href = "mailto:" + email; }
-  const cp = $("#contactPhone"); if (cp) { cp.textContent = phone; cp.href = "tel:" + phone.replace(/\s/g, ""); }
-  const fe = $("#footerEmail"); if (fe) { fe.textContent = email; fe.href = "mailto:" + email; }
-  const y = $("#year"); if (y) y.textContent = new Date().getFullYear();
-}
-
-/* ---------- I18N : libellés statiques ---------- */
-const staticTranslations = {
-  fr: {
-    "nav.home": "Accueil", "nav.about": "À propos", "nav.skills": "Compétences",
-    "nav.experience": "Expérience", "nav.projects": "Projets", "nav.education": "Formation",
-    "nav.contact": "Contact", "nav.contactMe": "Me contacter",
-    "about.title": "À propos de moi", "about.quick": "En bref", "about.role": "Rôle",
-    "about.location": "Localisation", "about.mobilityLabel": "Mobilité", "about.email": "Email",
-    "skills.title": "Compétences techniques",
-    "exp.title": "Expérience professionnelle",
-    "projects.title": "Projets sélectionnés",
-    "projects.sub": "Un aperçu de mes réalisations. Retrouvez tous les projets sur la page dédiée.",
-    "projects.all": "Voir tous les projets",
-    "projects.pageTitle": "Tous mes projets",
-    "projects.pageSub": "SaaS, applications web et desktop — filtres par catégorie, statut et type.",
-    "projects.empty": "Aucun projet ne correspond à ces filtres.",
-    "edu.title": "Formation",
-    "assoc.title": "Expérience associative",
-    "lang.title": "Langues", "qual.title": "Qualités",
-    "problem.title": "Résolution de problèmes",
-    "interests.title": "Centres d'intérêt",
-    "contact.title": "Travaillons ensemble",
-    "hero.viewProjects": "Voir mes projets", "hero.contact": "Me contacter",
-    "hero.cv": "Télécharger mon CV",
-    "hero.available": "Disponible pour des opportunités internationales"
-  },
-  en: {
-    "nav.home": "Home", "nav.about": "About", "nav.skills": "Skills",
-    "nav.experience": "Experience", "nav.projects": "Projects", "nav.education": "Education",
-    "nav.contact": "Contact", "nav.contactMe": "Contact me",
-    "about.title": "About me", "about.quick": "Quick facts", "about.role": "Role",
-    "about.location": "Location", "about.mobilityLabel": "Mobility", "about.email": "Email",
-    "skills.title": "Technical skills",
-    "exp.title": "Professional experience",
-    "projects.title": "Selected projects",
-    "projects.sub": "A preview of my work. Browse all projects on the dedicated page.",
-    "projects.all": "View all projects",
-    "projects.pageTitle": "All my projects",
-    "projects.pageSub": "SaaS, web and desktop applications — filter by category, status and type.",
-    "projects.empty": "No project matches these filters.",
-    "edu.title": "Education",
-    "assoc.title": "Associative experience",
-    "lang.title": "Languages", "qual.title": "Qualities",
-    "problem.title": "Problem solving",
-    "interests.title": "Interests",
-    "contact.title": "Let's work together",
-    "hero.viewProjects": "View my projects", "hero.contact": "Contact me",
-    "hero.cv": "Download my CV (English)",
-    "hero.available": "Open to international opportunities"
-  }
-};
-
-function translateStaticUI() {
-  $$("[data-i18n]").forEach(el => {
-    const key = el.getAttribute("data-i18n");
-    const label = staticTranslations[state.lang][key];
-    if (label) el.textContent = label;
-  });
-}
-
-/* ---------- REVEAL AU SCROLL ---------- */
+/* ---------- APPARITION AU SCROLL ---------- */
 let revealObserver;
 function observeReveals() {
-  if (!revealObserver) {
-    revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    $$(".reveal").forEach((el) => el.classList.add("visible"));
+    return;
   }
-  $$(".reveal:not(.visible)").forEach(el => revealObserver.observe(el));
-}
-
-/* ---------- RENDER ALL ---------- */
-function renderAll() {
-  translateStaticUI();
-  renderHero();
-  renderAbout();
-  renderSkills();
-  renderExperience();
-  renderEducation();
-  renderExtras();
-  renderHomeProjects();
-  renderContact();
-  // Les scripts spécifiques (projects.js, project-detail.js) écoutent cet event
-  document.dispatchEvent(new CustomEvent("portfolio:rendered"));
-}
-
-/* ---------- INIT ---------- */
-document.addEventListener("DOMContentLoaded", () => {
-  const themeBtn = $("#themeToggle");
-  if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
-  const langBtn = $("#langToggle");
-  if (langBtn) langBtn.addEventListener("click", () => applyLang(state.lang === "fr" ? "en" : "fr"));
-
-  applyLang(state.lang);
-  observeReveals();
-});
-/* ============================================================
-   EFFETS PREMIUM — ajoutés à la fin de main.js
-   Tout est additif : supprime ce bloc pour revenir en arrière
-   ============================================================ */
-
-/* ---------- 1. Barre de progression de lecture ---------- */
-function initScrollProgress() {
-  const bar = document.getElementById("scrollProgress");
-  if (!bar) return;
-  const update = () => {
-    const h = document.documentElement;
-    const max = h.scrollHeight - h.clientHeight;
-    const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
-    bar.style.width = pct + "%";
-  };
-  window.addEventListener("scroll", update, { passive: true });
-  window.addEventListener("resize", update);
-  update();
-}
-
-/* ---------- 2. Glow + tilt 3D sur les cartes projets ---------- */
-function initProjectCardEffects() {
-  const isDesktop = window.matchMedia("(min-width: 1025px) and (hover: hover)").matches;
-  const cards = document.querySelectorAll(".project-card");
-
-  cards.forEach(card => {
-    // --- DESKTOP : Suivi de la souris (Tilt 3D) ---
-    if (isDesktop) {
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-        const rx = ((y / rect.height) - .5) * -6;
-        const ry = ((x / rect.width) - .5) * 6;
-        card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
-    } 
-    // --- MOBILE : Mise à jour du Glow au toucher (Tap) ---
-    else {
-      card.addEventListener("touchstart", (e) => {
-        const rect = card.getBoundingClientRect();
-        const touch = e.touches[0];
-        const x = touch.clientX - rect.left;
-        const y = touch.clientY - rect.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-      }, { passive: true });
-    }
-  });
-}
-
-/* ---------- 3. Compteur animé sur les stats ---------- */
-function animateCounter(el, target, duration = 1400) {
-  const start = performance.now();
-  const isYear = target >= 1900 && target <= 2100;
-  const from = isYear ? target - 30 : 0;
-  const to = target;
-  const step = (now) => {
-    const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
-    const val = Math.round(from + (to - from) * eased);
-    el.textContent = isYear ? String(val) : val + (el.dataset.suffix || "");
-    if (t < 1) requestAnimationFrame(step);
-    else el.textContent = String(to) + (el.dataset.suffix || "");
-  };
-  requestAnimationFrame(step);
-}
-
-function initStatsCounters() {
-  const stats = document.querySelectorAll(".stat-value");
-  if (!stats.length) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      if (el.dataset.counted) return;
-      el.dataset.counted = "1";
-      const raw = el.textContent.trim();
-      const match = raw.match(/^(\d+)(\+?)$/);
-      if (!match) return;
-      const num = parseInt(match[1], 10);
-      const suffix = match[2] || "";
-      el.dataset.suffix = suffix;
-      animateCounter(el, num);
-      el.parentElement.classList.add("counting");
-      setTimeout(() => el.parentElement.classList.remove("counting"), 1500);
-      io.unobserve(el);
+  revealObserver ??= new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); }
     });
-  }, { threshold: .4 });
-  stats.forEach(s => io.observe(s));
+  }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
+  $$(".reveal:not(.visible)").forEach((el) => revealObserver.observe(el));
 }
 
-/* ---------- 4. Re-init des effets après rendu dynamique ---------- */
-function reinitEffects() {
-  initProjectCardEffects();
-  initStatsCounters();
-}
-
-/* ---------- 5. Initialisation globale des effets ---------- */
-document.addEventListener("DOMContentLoaded", () => {
-  initScrollProgress();
-  // délai court pour laisser renderAll() finir de générer les cartes
-  setTimeout(reinitEffects, 50);
-  // ré-applique après changement de langue (les cartes sont régénérées)
-  document.addEventListener("portfolio:rendered", () => {
-    setTimeout(reinitEffects, 50);
+/* ---------- HALO QUI SUIT LA SOURIS SUR LES CARTES ---------- */
+function bindGlow() {
+  $$(".glow:not([data-glow])").forEach((card) => {
+    card.dataset.glow = "1";
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
   });
+}
+
+/* ---------- MOT QUI DÉFILE DANS LE HERO ---------- */
+let rotatorTimer;
+function startRotator() {
+  const el = $("#rotator");
+  if (!el) return;
+  const words = ["Laravel", "React", "TypeScript", "PostgreSQL", "Next.js", "SaaS"];
+  let i = 0;
+  clearInterval(rotatorTimer);
+  if (reduceMotion) return;
+  rotatorTimer = setInterval(() => {
+    i = (i + 1) % words.length;
+    el.classList.add("out");
+    setTimeout(() => { el.textContent = words[i]; el.classList.remove("out"); }, 250);
+  }, 2200);
+}
+
+/* ---------- INITIALISATION ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  applyTheme(state.theme);
+  renderAll();
+  startRotator();
+
+  $("#themeToggle")?.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+  $("#langToggle")?.addEventListener("click", () => applyLang(state.lang === "fr" ? "en" : "fr"));
+
+  // Menu mobile
+  const hamburger = $("#hamburger"), nav = $("#nav");
+  hamburger?.addEventListener("click", () => {
+    const open = document.body.classList.toggle("nav-open");
+    hamburger.setAttribute("aria-expanded", open);
+  });
+  nav?.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") { document.body.classList.remove("nav-open"); hamburger?.setAttribute("aria-expanded", "false"); }
+  });
+
+  // En-tête compact + barre de progression
+  const header = $("#header"), bar = $("#scrollProgress");
+  const onScroll = () => {
+    const h = document.documentElement;
+    header?.classList.toggle("scrolled", h.scrollTop > 20);
+    if (bar) bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  // Copier l'e-mail
+  $("#copyEmail")?.addEventListener("click", async (e) => {
+    try {
+      await navigator.clipboard.writeText(portfolioData.personal.email);
+      e.currentTarget.textContent = staticTranslations[state.lang]["contact.copied"];
+    } catch { location.href = "mailto:" + portfolioData.personal.email; }
+  });
+
+  // Boutons « magnétiques » (ordinateur uniquement)
+  if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
+    $$(".magnetic").forEach((b) => {
+      b.addEventListener("pointermove", (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.2}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+      });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+  }
 });
