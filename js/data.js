@@ -19,7 +19,7 @@ const portfolioData = {
     },
     cvLink: { fr: "assets/cv/CV-Hicham-Mellal.pdf", en: "assets/cv/CV-Hicham-Mellal-EN.pdf" },
     /* Liens publics : laisser "" pour masquer un lien */
-    github: "https://github.com/Degital-it",
+    github: "", // masqué pour l'instant (à remettre : "https://github.com/Degital-it")
     linkedin: "",
     photo: "assets/images/hicham1.webp",
     showPhoto: true
