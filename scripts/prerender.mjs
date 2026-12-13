@@ -44,8 +44,7 @@ const blocks = {
   assocDesc: TPL.esc(TPL.tr(d.associative.description, L)),
   homeProjects: TPL.homeProjects(d, L),
   projectCount: TPL.pad(d.projects.length) + " projets",
-  projectIndex: TPL.index(all, L, d.projects.length),
-  allProjects: TPL.chapters(all, L, d.projects.length)
+  allProjects: TPL.cards(all, L, d.projects.length)
 };
 
 // Remplit chaque élément data-pr="clé" entre des marqueurs <!--pr-->…<!--/pr-->

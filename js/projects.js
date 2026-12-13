@@ -6,7 +6,6 @@ let currentFilter = "all";
 
 function renderProjectsPage() {
   const grid = document.getElementById("projectsGrid");
-  const index = document.getElementById("projectsIndex");
   const filters = document.getElementById("filters");
   if (!grid || !filters) return;
   const L = state.lang;
@@ -29,8 +28,7 @@ function renderProjectsPage() {
   const list = all
     .map((p, i) => ({ p, i }))
     .filter(({ p }) => currentFilter === "all" || p.filters.includes(currentFilter));
-  if (index) index.innerHTML = TPL.index(list, L, all.length);
-  grid.innerHTML = TPL.chapters(list, L, all.length);
+  grid.innerHTML = TPL.cards(list, L, all.length);
   document.getElementById("emptyState").hidden = list.length > 0;
   enhance(grid.parentNode);
 }
