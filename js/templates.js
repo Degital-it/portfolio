@@ -59,7 +59,7 @@ const TPL = (() => {
 
   const statusClass = (p) => p.status.fr === "Réalisé" || p.status.fr.startsWith("Réalisé") ? "is-done"
     : p.status.fr.startsWith("En cours") ? "is-progress"
-    : p.status.fr === "En production" ? "is-live" : "is-other";
+    : p.status.fr.startsWith("Livré") || p.status.fr === "En production" ? "is-live" : "is-other";
 
   const categoryLabel = (p, lang) => {
     const f = typeof projectFilters !== "undefined" && projectFilters.find((x) => x.key === p.category);
