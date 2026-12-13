@@ -213,14 +213,20 @@ const portfolioData = {
 {
   id: "saas-notifications-livraison",
 
+  metrics: [
+    { value: "100+", label: { fr: "expéditeurs synchronisés", en: "synced shippers" } },
+    { value: "15 min", label: { fr: "cycle de synchronisation", en: "sync cycle" } },
+    { value: "800+", label: { fr: "messages WhatsApp par jour", en: "WhatsApp messages a day" } }
+  ],
+
   title: {
-    fr: "SaaS d'automatisation des notifications clients",
-    en: "Customer Notification Automation SaaS"
+    fr: "Notifications WhatsApp automatiques pour une société de livraison",
+    en: "Automated WhatsApp notifications for a delivery company"
   },
 
   client: {
-    fr: "Entreprise de livraison",
-    en: "Delivery company"
+    fr: "Société de livraison algérienne",
+    en: "Algerian delivery company"
   },
 
   category: "saas",
@@ -231,56 +237,68 @@ const portfolioData = {
   },
 
   status: {
-    fr: "Réalisé",
-    en: "Completed"
+    fr: "En production",
+    en: "In production"
   },
 
   short: {
-    fr: "Développement d'une solution SaaS permettant d'automatiser les notifications clients liées au suivi des colis, grâce à l'intégration de l'API WhatsApp Business et à la synchronisation des données de livraison.",
-    en: "Development of a SaaS solution to automate customer notifications related to parcel tracking through WhatsApp Business API integration and delivery data synchronization."
+    fr: "Application web Laravel qui synchronise les colis de plus de 100 expéditeurs depuis la plateforme de suivi Ecotrack et prévient automatiquement chaque client final sur WhatsApp (API WhatsApp Business de Meta), avec suivi des statuts en temps réel, gestion des erreurs et relance en un clic.",
+    en: "Laravel web application that syncs parcels from 100+ shippers out of the Ecotrack tracking platform and automatically notifies each end customer on WhatsApp (Meta WhatsApp Business API), with real-time status tracking, error handling and one-click retry."
   },
 
   context: {
-    fr: "Dans le cadre de la digitalisation de ses opérations, une entreprise de livraison avait besoin d'une solution permettant d'automatiser la communication avec ses clients et de les informer de l'évolution de leurs livraisons. Le projet consistait à mettre en place un système centralisé capable de synchroniser les données de livraison et de déclencher automatiquement les notifications correspondantes.",
-    en: "As part of its operational digitalization, a delivery company needed a solution to automate customer communication and keep customers informed about delivery progress. The project involved building a centralized system capable of synchronizing delivery data and triggering corresponding notifications automatically."
+    fr: "Une société de livraison algérienne travaillait avec plus d'une centaine d'expéditeurs (boutiques en ligne) via la plateforme de suivi Ecotrack. Ses clients finaux n'étaient prévenus de l'arrivée de leur colis que par des appels ou des messages manuels. L'objectif était de centraliser les données de livraison et d'automatiser les notifications WhatsApp, à grande échelle.",
+    en: "An Algerian delivery company worked with over a hundred shippers (online stores) through the Ecotrack tracking platform. End customers were only told their parcel was on its way through phone calls or manual messages. The goal was to centralize delivery data and automate WhatsApp notifications at scale."
   },
 
   problem: {
-    fr: "La gestion manuelle des notifications représentait une charge opérationnelle supplémentaire. Elle nécessitait des interventions répétitives et pouvait entraîner des retards dans la transmission des informations aux clients. L'entreprise avait besoin d'un processus plus automatisé, fiable et centralisé.",
-    en: "Manual notification management created additional operational workload. It required repetitive interventions and could delay the delivery of information to customers. The company needed a more automated, reliable and centralized process."
+    fr: "Les notifications manuelles demandaient un temps de travail important et arrivaient souvent en retard. Les clients n'avaient pas toujours les informations utiles, en particulier pour les colis livrés en point relais (Stop Desk) : adresse du bureau, localisation GPS. Il n'y avait aucune visibilité sur les messages réellement reçus, lus ou en échec. Et le volume, plusieurs milliers de colis actifs et plus de 100 comptes expéditeurs, rendait tout suivi manuel impossible.",
+    en: "Manual notifications took a lot of staff time and often arrived late. Customers did not always get the information they needed, especially for parcels delivered to a pickup point (Stop Desk): office address, GPS location. There was no visibility on which messages were actually delivered, read or failed. And the volume, several thousand active parcels and more than 100 shipper accounts, made any manual follow-up impossible."
   },
 
   solution: {
-    fr: "Conception et développement d'une application web basée sur Laravel, intégrant l'API WhatsApp Business et le service de suivi des colis Ecotrack. Le système assure la synchronisation périodique des données de livraison, analyse leur évolution et permet l'automatisation de l'envoi des notifications WhatsApp aux clients. L'application dispose également d'un tableau de bord permettant de suivre les envois et les erreurs de notification. La solution a été déployée sur un serveur VPS.",
-    en: "Design and development of a web application based on Laravel, integrating the WhatsApp Business API and Ecotrack parcel tracking service. The system periodically synchronizes delivery data, monitors status changes and automates the sending of WhatsApp notifications to customers. The application also includes a dashboard for monitoring sent notifications and delivery errors. The solution was deployed on a VPS."
+    fr: "Conception et développement d'une application web Laravel connectée à l'API Ecotrack et à l'API WhatsApp Business (Meta Cloud API). Toutes les 15 minutes, le système récupère les colis de chaque expéditeur et détecte les nouveaux colis en livraison et les changements de statut. Chaque nouveau colis déclenche un job en file d'attente qui choisit le bon modèle de message (livraison à domicile, ou Stop Desk avec l'adresse et le lien GPS du point relais) et l'envoie sur WhatsApp. Un webhook Meta reçoit les statuts (envoyé, livré, lu, échec) et met à jour la base ; à la confirmation de livraison du message, un commentaire est ajouté automatiquement sur le colis dans Ecotrack. Côté fiabilité : workers gérés par Supervisor, nouvelles tentatives sur les erreurs temporaires, arrêt immédiat sur les erreurs définitives (numéro sans WhatsApp, numéro invalide), et une tâche planifiée qui marque « non confirmés » les messages restés sans réponse après 24 h. L'interface d'administration regroupe le tableau de bord, l'historique des envois, la page des erreurs avec relance en un clic, la gestion des expéditeurs et la configuration des points relais par commune. L'application tourne sur un VPS Linux (Nginx, PHP-FPM, MySQL), avec supervision des services, nettoyage des logs et optimisation des requêtes.",
+    en: "Design and development of a Laravel web application connected to the Ecotrack API and the WhatsApp Business API (Meta Cloud API). Every 15 minutes, the system fetches each shipper's parcels and detects new out-for-delivery parcels and status changes. Each new parcel triggers a queued job that picks the right message template (home delivery, or Stop Desk with the pickup point's address and GPS link) and sends it on WhatsApp. A Meta webhook receives statuses (sent, delivered, read, failed) and updates the database; once a message is confirmed delivered, a comment is automatically added to the parcel in Ecotrack. For reliability: workers managed by Supervisor, retries on temporary errors, immediate stop on permanent errors (number without WhatsApp, invalid number), and a scheduled task that flags messages left unanswered after 24 hours as \"unconfirmed\". The admin interface includes the dashboard, sent-message history, an errors page with one-click retry, shipper management and pickup-point configuration by municipality. The application runs on a Linux VPS (Nginx, PHP-FPM, MySQL), with service monitoring, log cleanup and query optimization."
   },
 
   features: {
     fr: [
-      "Intégration de l'API WhatsApp Business",
-      "Intégration du service de suivi des colis Ecotrack",
-      "Synchronisation automatique des données de livraison",
-      "Automatisation des notifications clients",
-      "Tableau de bord de suivi des notifications",
-      "Suivi des envois réussis et des erreurs",
-      "Filtrage des données par expéditeur",
-      "Déploiement et configuration sur VPS"
+      "Intégration de l'API WhatsApp Business (modèles de messages approuvés par Meta)",
+      "Intégration de l'API Ecotrack (colis, statuts, communes, wilayas)",
+      "Synchronisation automatique toutes les 15 minutes, pour plus de 100 expéditeurs",
+      "Modèles de message distincts : domicile, Stop Desk avec ou sans informations du point relais",
+      "Traitement asynchrone par files d'attente et workers Supervisor",
+      "Webhooks Meta : suivi des statuts livré, lu et échec",
+      "Commentaire automatique dans Ecotrack après livraison du message",
+      "Tableau de bord : colis en traitement, envois du jour, échecs",
+      "Historique des envois réussis, filtrable par date et par expéditeur",
+      "Page des erreurs classées par type (sans WhatsApp, numéro invalide, non confirmés) avec relance",
+      "Gestion des points relais (GPS, téléphone, adresse) par commune",
+      "Gestion des expéditeurs avec validation du token Ecotrack",
+      "Réglage du mode automatique ou manuel et des modèles de message",
+      "Supervision et maintenance du serveur (logs, disque, workers, planification)"
     ],
     en: [
-      "WhatsApp Business API integration",
-      "Ecotrack parcel tracking integration",
-      "Automatic delivery data synchronization",
-      "Automated customer notifications",
-      "Notification monitoring dashboard",
-      "Successful and failed message tracking",
-      "Sender-based data filtering",
-      "VPS deployment and configuration"
+      "WhatsApp Business API integration (Meta-approved message templates)",
+      "Ecotrack API integration (parcels, statuses, municipalities, provinces)",
+      "Automatic sync every 15 minutes for 100+ shippers",
+      "Separate message templates: home delivery, Stop Desk with or without pickup-point details",
+      "Asynchronous processing with queues and Supervisor workers",
+      "Meta webhooks: delivered, read and failed status tracking",
+      "Automatic comment in Ecotrack once the message is delivered",
+      "Dashboard: parcels in progress, today's sends, failures",
+      "Sent-message history, filterable by date and shipper",
+      "Errors page sorted by type (no WhatsApp, invalid number, unconfirmed) with retry",
+      "Pickup-point management (GPS, phone, address) by municipality",
+      "Shipper management with Ecotrack token validation",
+      "Automatic or manual mode and message template settings",
+      "Server monitoring and maintenance (logs, disk, workers, scheduling)"
     ]
   },
 
   role: {
-    fr: "Conception, développement backend, intégration des API, mise en place des automatisations et déploiement de la solution.",
-    en: "System design, backend development, API integration, automation implementation and solution deployment."
+    fr: "Conception de l'architecture, développement backend et interface, intégration des API, mise en place des automatisations (synchronisation, files d'attente, webhooks), déploiement sur VPS, supervision, diagnostic et optimisation en production.",
+    en: "Architecture design, backend and interface development, API integration, automation setup (sync, queues, webhooks), VPS deployment, monitoring, troubleshooting and optimization in production."
   },
 
   technologies: [
@@ -288,15 +306,36 @@ const portfolioData = {
     "PHP",
     "MySQL",
     "WhatsApp Business API",
+    "Meta Cloud API",
     "Ecotrack API",
-    "VPS"
+    "Supervisor",
+    "Nginx",
+    "VPS Linux",
+    "Git"
   ],
 
   filters: ["web", "saas", "backend", "freelance"],
 
   images: [
-    "assets/images/notifications-livraison-1.webp"
+    "assets/images/notifications/01-tableau-de-bord.webp"
   ],
+
+  gallery: {
+    note: {
+      fr: "Captures de l'application en production, anonymisées : le nom de la société, les expéditeurs, les clients, les numéros et les clés d'API ont été remplacés par des données fictives.",
+      en: "Screenshots of the production application, anonymized: the company name, shippers, customers, phone numbers and API keys were replaced with fictitious data."
+    },
+    items: [
+      { src: "assets/images/notifications/01-tableau-de-bord.webp", caption: { fr: "Tableau de bord : colis en cours, envois du jour et échecs", en: "Dashboard: parcels in progress, today's sends and failures" } },
+      { src: "assets/images/notifications/02-envois-reussis.webp", caption: { fr: "Historique des messages WhatsApp envoyés", en: "History of sent WhatsApp messages" } },
+      { src: "assets/images/notifications/03-echecs-envoi.webp", caption: { fr: "Échecs d'envoi classés par type, avec relance", en: "Send failures sorted by type, with retry" } },
+      { src: "assets/images/notifications/04-expediteurs.webp", caption: { fr: "Gestion des expéditeurs et de leurs tokens", en: "Shipper and token management" } },
+      { src: "assets/images/notifications/05-points-relais.webp", caption: { fr: "Points relais configurés par wilaya", en: "Pickup points configured by province" } },
+      { src: "assets/images/notifications/06-mode-envoi.webp", caption: { fr: "Mode d'envoi automatique ou manuel", en: "Automatic or manual sending mode" } },
+      { src: "assets/images/notifications/07-whatsapp-api.webp", caption: { fr: "Configuration de l'API WhatsApp Cloud et des modèles", en: "WhatsApp Cloud API and template settings" } },
+      { src: "assets/images/notifications/08-connexion.webp", caption: { fr: "Page de connexion", en: "Sign-in page" } }
+    ]
+  },
 
   github: "",
   demo: ""
