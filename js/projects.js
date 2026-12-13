@@ -1,30 +1,38 @@
 /* ============================================================
-   PROJECTS.JS — Page projects.html : filtres + grille complète
+   PROJECTS.JS — Page projects.html : filtres, index et projets
    ============================================================ */
 
 let currentFilter = "all";
 
 function renderProjectsPage() {
   const grid = document.getElementById("projectsGrid");
+  const index = document.getElementById("projectsIndex");
   const filters = document.getElementById("filters");
   if (!grid || !filters) return;
+  const L = state.lang;
+  const all = portfolioData.projects;
 
-  filters.innerHTML = projectFilters.map((f) => `
-    <button class="filter ${f.key === currentFilter ? "active" : ""}" data-filter="${f.key}" aria-pressed="${f.key === currentFilter}">
-      ${state.lang === "fr" ? f.fr : f.en}
+  filters.innerHTML = projectFilters
+    .map((f) => ({ f, n: f.key === "all" ? all.length : all.filter((p) => p.filters.includes(f.key)).length }))
+    .filter(({ n }) => n > 0)
+    .map(({ f, n }) => `
+    <button type="button" class="filter ${f.key === currentFilter ? "active" : ""}" data-filter="${f.key}" aria-pressed="${f.key === currentFilter}">
+      ${L === "fr" ? f.fr : f.en}<sup class="mono">${n}</sup>
     </button>`).join("");
   filters.querySelectorAll(".filter").forEach((btn) => btn.addEventListener("click", () => {
+    if (btn.dataset.filter === currentFilter) return;
     currentFilter = btn.dataset.filter;
-    renderProjectsPage();
+    grid.classList.add("is-filtering");
+    setTimeout(() => { renderProjectsPage(); grid.classList.remove("is-filtering"); }, reduceMotion ? 0 : 180);
   }));
 
-  const list = portfolioData.projects
+  const list = all
     .map((p, i) => ({ p, i }))
     .filter(({ p }) => currentFilter === "all" || p.filters.includes(currentFilter));
-  grid.innerHTML = list.map(({ p, i }) => TPL.card(p, state.lang, i + 1)).join("");
+  if (index) index.innerHTML = TPL.index(list, L, all.length);
+  grid.innerHTML = TPL.chapters(list, L, all.length);
   document.getElementById("emptyState").hidden = list.length > 0;
-  observeReveals();
-  bindGlow();
+  enhance(grid.parentNode);
 }
 
 document.addEventListener("portfolio:rendered", renderProjectsPage);

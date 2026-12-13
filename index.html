@@ -33,15 +33,15 @@
   }
   </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <script>document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") || "dark";</script>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("portfolio-theme") || "dark"; document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body data-page="home">
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Aller au contenu</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- HEADER -->
@@ -51,11 +51,12 @@
         <span class="logo-mark">hm<span>.</span></span>
       </a>
       <nav class="nav" id="nav" aria-label="Navigation principale" data-i18n-aria="a11y.nav">
-        <a href="#about" data-i18n="nav.about">À propos</a>
-        <a href="#work" data-i18n="nav.projects">Projets</a>
-        <a href="#skills" data-i18n="nav.skills">Compétences</a>
-        <a href="#journey" data-i18n="nav.journey">Parcours</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <span class="nav-indicator" aria-hidden="true"></span>
+        <a href="#about" data-section="about"><span class="nav-n mono">01</span><span data-i18n="nav.about">À propos</span></a>
+        <a href="#work" data-section="work"><span class="nav-n mono">02</span><span data-i18n="nav.projects">Projets</span></a>
+        <a href="#skills" data-section="skills"><span class="nav-n mono">03</span><span data-i18n="nav.skills">Compétences</span></a>
+        <a href="#journey" data-section="journey"><span class="nav-n mono">04</span><span data-i18n="nav.journey">Parcours</span></a>
+        <a href="#contact" data-section="contact"><span class="nav-n mono">05</span><span data-i18n="nav.contact">Contact</span></a>
       </nav>
       <div class="header-actions">
         <div class="lang-switch mono" role="group" aria-label="Langue" data-i18n-aria="a11y.lang"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
@@ -63,43 +64,46 @@
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
-        <a href="assets/cv/CV-Hicham-Mellal.pdf" class="btn btn-small btn-primary" data-cv-link download data-i18n="nav.cv">CV</a>
-        <button class="hamburger" id="hamburger" aria-label="Menu" data-i18n-aria="a11y.menu" aria-expanded="false"><span></span><span></span></button>
+        <a href="assets/cv/CV-Hicham-Mellal.pdf" class="btn btn-small btn-primary header-cv" data-cv-link download data-i18n="nav.cv">CV</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" data-i18n-aria="a11y.menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <!-- HERO -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <h1 class="hero-name">
-            <span class="line"><span>Hicham</span></span>
-            <span class="line"><span class="outline">Mellal</span></span>
-          </h1>
-          <p class="hero-role">
-            <span data-i18n="hero.title">Développeur Full-Stack</span>
-            <span class="rotator mono" aria-hidden="true"><span id="rotator">Laravel</span><span class="caret"></span></span>
-          </p>
-          <p class="hero-lead" data-pr="heroText"><!--pr-->Je conçois et développe des applications web, des solutions SaaS et des logiciels de gestion adaptés aux besoins métiers.<!--/pr--></p>
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary magnetic"><span data-i18n="hero.viewProjects">Voir mes projets</span><span aria-hidden="true">↓</span></a>
-            <a href="assets/cv/CV-Hicham-Mellal.pdf" class="btn btn-ghost" data-cv-link download><span data-i18n="hero.cv">Télécharger mon CV</span></a>
-          </div>
-          <ul class="hero-links mono">
-            <li>📍 <span data-i18n="hero.location">Tizi-Ouzou, Algérie</span></li>
-            <li data-link-row="github" hidden><a href="#" data-link="github" target="_blank" rel="noopener">GitHub ↗</a></li>
-            <li data-link-row="linkedin" hidden><a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-            <li><a href="mailto:hichammellal.dev@gmail.com">hichammellal.dev@gmail.com</a></li>
-          </ul>
-        </div>
+      <div class="container hero-inner">
+        <p class="hero-kicker mono">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.location">Tizi-Ouzou, Algérie</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          <span data-i18n="hero.mobility">Mobilité internationale</span>
+        </p>
 
-        <div class="hero-visual">
-          <figure class="portrait">
-            <img src="assets/images/hicham1.webp" alt="Portrait de Hicham Mellal" data-i18n-alt="a11y.portrait" width="320" height="320" />
-          </figure>
-          <div class="terminal glow" aria-hidden="true">
+        <h1 class="hero-name">
+          <span class="line"><span class="word">Hicham</span><span class="hero-portrait"><img src="assets/images/hicham1.webp" alt="Portrait de Hicham Mellal" data-i18n-alt="a11y.portrait" width="870" height="1080" fetchpriority="high" decoding="async" /></span></span>
+          <span class="line line-2"><span class="hero-role">
+              <span data-i18n="hero.title">Développeur Full-Stack</span>
+              <span class="rotator mono" aria-hidden="true"><span id="rotator">Laravel</span></span>
+            </span><span class="word serif">Mellal</span></span>
+        </h1>
+
+        <div class="hero-bottom">
+          <div class="hero-intro">
+            <p class="hero-lead" data-pr="heroText"><!--pr-->Je conçois et développe des applications web, des solutions SaaS et des logiciels de gestion adaptés aux besoins métiers.<!--/pr--></p>
+            <div class="hero-actions">
+              <a href="#work" class="btn btn-primary magnetic"><span class="btn-label" data-i18n="hero.viewProjects">Voir mes projets</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></a>
+              <a href="assets/cv/CV-Hicham-Mellal.pdf" class="btn btn-ghost" data-cv-link download><span class="btn-label" data-i18n="hero.cv">Télécharger mon CV</span></a>
+            </div>
+            <ul class="hero-links mono">
+              <li data-link-row="github" hidden><a href="#" data-link="github" target="_blank" rel="noopener">GitHub ↗</a></li>
+              <li data-link-row="linkedin" hidden><a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href="mailto:hichammellal.dev@gmail.com">hichammellal.dev@gmail.com</a></li>
+            </ul>
+          </div>
+
+          <div class="terminal" aria-hidden="true">
             <div class="terminal-bar"><i></i><i></i><i></i><span class="mono">~/hicham — zsh</span></div>
             <pre class="terminal-body mono" id="terminal"><span class="c-prompt">$</span> whoami
 <span class="c-out">hicham mellal — <span data-i18n="term.role">développeur full-stack</span></span>
@@ -115,31 +119,31 @@
       <div class="marquee" aria-hidden="true" data-pr="marquee"><!--pr--><div class="marquee-track"><span>React</span><span class="dot" aria-hidden="true">✦</span><span>TypeScript</span><span class="dot" aria-hidden="true">✦</span><span>Next.js</span><span class="dot" aria-hidden="true">✦</span><span>Angular</span><span class="dot" aria-hidden="true">✦</span><span>JavaScript</span><span class="dot" aria-hidden="true">✦</span><span>Tailwind CSS</span><span class="dot" aria-hidden="true">✦</span><span>HTML5</span><span class="dot" aria-hidden="true">✦</span><span>CSS3</span><span class="dot" aria-hidden="true">✦</span><span>Bootstrap</span><span class="dot" aria-hidden="true">✦</span><span>Laravel</span><span class="dot" aria-hidden="true">✦</span><span>PHP</span><span class="dot" aria-hidden="true">✦</span><span>Laravel Sanctum</span><span class="dot" aria-hidden="true">✦</span><span>Java</span><span class="dot" aria-hidden="true">✦</span><span>Java EE</span><span class="dot" aria-hidden="true">✦</span><span>C#</span><span class="dot" aria-hidden="true">✦</span><span>.NET / ASP.NET</span><span class="dot" aria-hidden="true">✦</span><span>PostgreSQL</span><span class="dot" aria-hidden="true">✦</span><span>MySQL</span><span class="dot" aria-hidden="true">✦</span><span>MariaDB</span><span class="dot" aria-hidden="true">✦</span><span>Row Level Security</span><span class="dot" aria-hidden="true">✦</span><span>React</span><span class="dot" aria-hidden="true">✦</span><span>TypeScript</span><span class="dot" aria-hidden="true">✦</span><span>Next.js</span><span class="dot" aria-hidden="true">✦</span><span>Angular</span><span class="dot" aria-hidden="true">✦</span><span>JavaScript</span><span class="dot" aria-hidden="true">✦</span><span>Tailwind CSS</span><span class="dot" aria-hidden="true">✦</span><span>HTML5</span><span class="dot" aria-hidden="true">✦</span><span>CSS3</span><span class="dot" aria-hidden="true">✦</span><span>Bootstrap</span><span class="dot" aria-hidden="true">✦</span><span>Laravel</span><span class="dot" aria-hidden="true">✦</span><span>PHP</span><span class="dot" aria-hidden="true">✦</span><span>Laravel Sanctum</span><span class="dot" aria-hidden="true">✦</span><span>Java</span><span class="dot" aria-hidden="true">✦</span><span>Java EE</span><span class="dot" aria-hidden="true">✦</span><span>C#</span><span class="dot" aria-hidden="true">✦</span><span>.NET / ASP.NET</span><span class="dot" aria-hidden="true">✦</span><span>PostgreSQL</span><span class="dot" aria-hidden="true">✦</span><span>MySQL</span><span class="dot" aria-hidden="true">✦</span><span>MariaDB</span><span class="dot" aria-hidden="true">✦</span><span>Row Level Security</span><span class="dot" aria-hidden="true">✦</span></div><!--/pr--></div>
     </section>
 
-    <!-- À PROPOS (bento) -->
+    <!-- À PROPOS -->
     <section class="section" id="about">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-index mono">01</span>
-          <h2 data-i18n="about.title">À propos</h2>
+        <header class="section-head">
+          <span class="section-index mono">(01)</span>
+          <h2 data-i18n="about.title" data-split>À propos</h2>
         </header>
-        <div class="bento">
-          <article class="bento-card bento-about glow reveal">
-            <p class="about-text" data-pr="about"><!--pr-->Développeur full-stack titulaire d'un BTS en Informatique (Développement d'Applications Multiplateformes), avec une expérience concrète dans la conception et la livraison d'applications web, de solutions SaaS et de logiciels de gestion. Indépendant depuis 2025, je réalise des projets pour des clients professionnels et développe mes propres produits SaaS. À l'aise sur le frontend, le backend, les bases de données, l'intégration d'API et le déploiement, je souhaite rejoindre une équipe technique pour contribuer à des projets logiciels concrets.<!--/pr--></p>
-          </article>
-          <div class="bento-stats reveal" data-pr="stats"><!--pr-->
-      <div class="stat glow">
-        <span class="stat-value">9+</span>
+        <div class="about-grid">
+          <div class="about-stats" data-pr="stats"><!--pr-->
+      <div class="stat">
+        <span class="stat-value" data-count="9+">9+</span>
         <span class="stat-label">Projets réalisés</span>
       </div>
-      <div class="stat glow">
-        <span class="stat-value">2025</span>
+      <div class="stat">
+        <span class="stat-value" data-count="2025">2025</span>
         <span class="stat-label">Indépendant depuis</span>
       </div>
-      <div class="stat glow">
-        <span class="stat-value">20+</span>
+      <div class="stat">
+        <span class="stat-value" data-count="20+">20+</span>
         <span class="stat-label">Technologies</span>
       </div><!--/pr--></div>
-          <article class="bento-card glow reveal">
+          <p class="about-text reveal" data-pr="about"><!--pr-->Développeur full-stack titulaire d'un BTS en Informatique (Développement d'Applications Multiplateformes), avec une expérience concrète dans la conception et la livraison d'applications web, de solutions SaaS et de logiciels de gestion. Indépendant depuis 2025, je réalise des projets pour des clients professionnels et développe mes propres produits SaaS. À l'aise sur le frontend, le backend, les bases de données, l'intégration d'API et le déploiement, je souhaite rejoindre une équipe technique pour contribuer à des projets logiciels concrets.<!--/pr--></p>
+        </div>
+        <div class="about-extra">
+          <article class="about-card reveal">
             <h3 class="card-label mono" data-i18n="lang.title">Langues</h3>
             <ul class="lang-list" data-pr="languages"><!--pr-->
       <li><span>Arabe</span><span class="mono">Courant</span></li>
@@ -147,7 +151,7 @@
       <li><span>Français</span><span class="mono">C1 (TCF : 590 points)</span></li>
       <li><span>Anglais</span><span class="mono">B2 (EF SET)</span></li><!--/pr--></ul>
           </article>
-          <article class="bento-card glow reveal">
+          <article class="about-card reveal">
             <h3 class="card-label mono" data-i18n="qual.title">Qualités</h3>
             <ul class="pill-list" data-pr="qualities"><!--pr--><li>Autonomie</li><li>Travail d'équipe</li><li>Adaptabilité</li><li>Résolution de problèmes</li><li>Apprentissage rapide</li><li>Fiabilité</li><!--/pr--></ul>
           </article>
@@ -156,109 +160,397 @@
     </section>
 
     <!-- PROJETS -->
-    <section class="section" id="work">
+    <section class="section section--work" id="work">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-index mono">02</span>
-          <h2 data-i18n="projects.title">Projets sélectionnés</h2>
-          <p class="section-sub" data-i18n="projects.sub">Des produits SaaS et des outils métier livrés à de vrais clients.</p>
+        <header class="section-head section-head--split">
+          <span class="section-index mono">(02)</span>
+          <h2 data-i18n="projects.title" data-split>Projets sélectionnés</h2>
+          <p class="section-sub reveal" data-i18n="projects.sub">Des produits SaaS et des outils métier livrés à de vrais clients.</p>
         </header>
-        <div data-pr="featured"><!--pr-->
-      <article class="featured glow reveal">
-        <div class="featured-text">
-          <p class="eyebrow mono"><span class="pulse" aria-hidden="true"></span>Projet phare · En cours</p>
-          <h3>Rentivo : SaaS multi-agences pour la location de véhicules</h3>
-          <p class="featured-desc">Logiciel SaaS B2B pour les agences de location de voitures : flotte, clients, réservations, contrats et abonnements, dans une seule application partagée par plusieurs agences. Laravel 13 + PostgreSQL (Row Level Security), React + TypeScript, interface en français et en arabe, mode sombre et mobile.</p>
+        <div class="chapters" data-pr="homeProjects"><!--pr-->
+    <article class="chapter chapter--feature" id="p-rentivo">
+      <div class="chapter-info">
+        <div class="chapter-top mono">
+          <span class="chapter-n">01<span>/09</span></span>
+          <span class="chip chip-accent">Projet phare</span>
+          <span class="status is-progress">En cours</span>
+        </div>
+        <h3 class="chapter-title" data-split><a href="project.html?id=rentivo">Rentivo : SaaS multi-agences pour la location de véhicules</a></h3>
+        <div class="chapter-body">
+          <p class="chapter-desc">Logiciel SaaS B2B pour les agences de location de voitures : flotte, clients, réservations, contrats et abonnements, dans une seule application partagée par plusieurs agences. Laravel 13 + PostgreSQL (Row Level Security), React + TypeScript, interface en français et en arabe, mode sombre et mobile.</p>
+          <dl class="chapter-meta">
+            <div><dt class="mono">Catégorie</dt><dd>SaaS · Produit SaaS personnel</dd></div>
+            <div><dt class="mono">Client</dt><dd>Produit personnel</dd></div>
+          </dl>
           <ul class="metrics">
-            <li><strong>1 200+</strong><span>tests automatisés</span></li>
-            <li><strong>RLS</strong><span>isolation PostgreSQL</span></li>
-            <li><strong>FR · AR</strong><span>arabe de droite à gauche</span></li></ul>
-          <ul class="tags"><li>Laravel 13</li><li>PHP 8.4</li><li>PostgreSQL 18</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>TanStack Query</li><li>Sanctum</li><li>PHPUnit</li><li>Vitest</li></ul>
-          <a class="btn btn-primary" href="project.html?id=rentivo">Voir l'étude de cas<span aria-hidden="true">→</span></a>
+    <li><strong>1 200+</strong><span>tests automatisés</span></li>
+    <li><strong>RLS</strong><span>isolation PostgreSQL</span></li>
+    <li><strong>FR · AR</strong><span>arabe de droite à gauche</span></li></ul>
+          <ul class="tags tags-sm"><li>Laravel 13</li><li>PHP 8.4</li><li>PostgreSQL 18</li><li>React 19</li><li>TypeScript</li><li>Tailwind CSS</li><li>shadcn/ui</li><li>TanStack Query</li><li>Sanctum</li><li>PHPUnit</li><li>Vitest</li></ul>
+          <div class="chapter-actions">
+            
+    <a class="btn btn-primary" href="project.html?id=rentivo"><span class="btn-label">Voir l'étude de cas</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            
+          </div>
         </div>
-        <a class="featured-visual" href="project.html?id=rentivo" tabindex="-1" aria-hidden="true">
-          
-    <div class="browser">
+      </div>
+      <div class="chapter-media" data-reveal-media>
+    <div class="gallery gallery--rail" data-gallery="rentivo" role="region" aria-roledescription="carousel" aria-label="Captures d'écran — Rentivo : SaaS multi-agences pour la location de véhicules">
+      <div class="gallery-track" tabindex="0">
+        
+        <figure class="slide" style="--r:1.3420" aria-roledescription="slide" aria-label="1 sur 7">
+          <button type="button" class="slide-open" data-open="0" aria-label="Agrandir : Planning de disponibilité des véhicules">
+            
+    <div class="browser" style="--r:1.3420;--w:1440px">
       <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-      <div class="browser-view"><img src="assets/images/rentivo/01-planning.webp" alt="Rentivo : SaaS multi-agences pour la location de véhicules" loading="lazy" decoding="async"></div>
+      <div class="browser-view"><img src="assets/images/rentivo/01-planning.webp" alt="Planning de disponibilité des véhicules" width="1440" height="1073" loading="lazy" decoding="async"></div>
     </div>
-        </a>
-      </article><!--/pr--></div>
-        <div class="work-grid" data-pr="homeProjects"><!--pr-->
-      <a href="project.html?id=saas-notifications-livraison" class="work-card glow reveal" aria-label="SaaS d'automatisation des notifications clients">
-        <div class="work-visual">
-    <div class="browser">
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">01</span>Planning de disponibilité des véhicules</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.3456" aria-roledescription="slide" aria-label="2 sur 7">
+          <button type="button" class="slide-open" data-open="1" aria-label="Agrandir : Flotte : statuts et échéances des documents">
+            
+    <div class="browser" style="--r:1.3456;--w:1421px">
       <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-      <div class="browser-view"><img src="assets/images/notifications-livraison-1.webp" alt="SaaS d'automatisation des notifications clients" loading="lazy" decoding="async"></div>
-    </div></div>
-        <div class="work-body">
-          <div class="work-meta mono">
-            <span>02</span>
-            <span class="status is-done">Réalisé</span>
-            <span>Projet client</span>
-          </div>
-          <h3>SaaS d'automatisation des notifications clients</h3>
-          <p>Développement d'une solution SaaS permettant d'automatiser les notifications clients liées au suivi des colis, grâce à l'intégration de l'API WhatsApp Business et à la synchronisation des données de livraison.</p>
-          <ul class="tags tags-sm"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>WhatsApp Business API</li></ul>
-          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
+      <div class="browser-view"><img src="assets/images/rentivo/02-vehicules.webp" alt="Flotte : statuts et échéances des documents" width="1421" height="1056" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">02</span>Flotte : statuts et échéances des documents</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.1960" aria-roledescription="slide" aria-label="3 sur 7">
+          <button type="button" class="slide-open" data-open="2" aria-label="Agrandir : Fiche client">
+            
+    <div class="browser" style="--r:1.1960;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/rentivo/03-fiche-client.webp" alt="Fiche client" width="1440" height="1204" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">03</span>Fiche client</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.3395" aria-roledescription="slide" aria-label="4 sur 7">
+          <button type="button" class="slide-open" data-open="3" aria-label="Agrandir : Réservations en arabe (RTL), mode sombre">
+            
+    <div class="browser" style="--r:1.3395;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/rentivo/04-reservations-arabe-sombre.webp" alt="Réservations en arabe (RTL), mode sombre" width="1440" height="1075" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">04</span>Réservations en arabe (RTL), mode sombre</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.1548" aria-roledescription="slide" aria-label="5 sur 7">
+          <button type="button" class="slide-open" data-open="4" aria-label="Agrandir : Contrat : signature et aperçu PDF">
+            
+    <div class="browser" style="--r:1.1548;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/rentivo/05-contrat-signature.webp" alt="Contrat : signature et aperçu PDF" width="1440" height="1247" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">05</span>Contrat : signature et aperçu PDF</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.1294" aria-roledescription="slide" aria-label="6 sur 7">
+          <button type="button" class="slide-open" data-open="5" aria-label="Agrandir : Console d'administration : abonnement d'une agence">
+            
+    <div class="browser" style="--r:1.1294;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/rentivo/06-console-agence.webp" alt="Console d'administration : abonnement d'une agence" width="1440" height="1275" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">06</span>Console d'administration : abonnement d'une agence</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.3585" aria-roledescription="slide" aria-label="7 sur 7">
+          <button type="button" class="slide-open" data-open="6" aria-label="Agrandir : Version mobile, en français et en arabe">
+            
+    <div class="browser" style="--r:1.3585;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/rentivo/07-mobile.webp" alt="Version mobile, en français et en arabe" width="1440" height="1060" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">07</span>Version mobile, en français et en arabe</figcaption>
+        </figure>
+      </div>
+      
+      <div class="gallery-ui">
+        <span class="gallery-count mono" aria-live="polite"><b data-current>01</b> / 07</span>
+        <div class="gallery-progress" aria-hidden="true"><span></span></div>
+        <div class="gallery-dots" role="group" aria-label="Captures d'écran"><button type="button" data-goto="0" aria-label="Capture 1" aria-current="true"></button><button type="button" data-goto="1" aria-label="Capture 2"></button><button type="button" data-goto="2" aria-label="Capture 3"></button><button type="button" data-goto="3" aria-label="Capture 4"></button><button type="button" data-goto="4" aria-label="Capture 5"></button><button type="button" data-goto="5" aria-label="Capture 6"></button><button type="button" data-goto="6" aria-label="Capture 7"></button></div>
+        <div class="gallery-arrows">
+          <button type="button" class="arrow-btn" data-dir="-1" aria-label="Capture précédente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="arrow-btn" data-dir="1" aria-label="Capture suivante"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
-      </a>
-      <a href="project.html?id=saas-archives-municipales" class="work-card glow reveal" aria-label="SaaS de gestion des archives municipales">
-        <div class="work-visual">
-    <div class="browser">
-      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-      <div class="browser-view"><img src="assets/images/Admin-archivage.webp" alt="SaaS de gestion des archives municipales" loading="lazy" decoding="async"></div>
+      </div>
     </div></div>
-        <div class="work-body">
-          <div class="work-meta mono">
-            <span>03</span>
-            <span class="status is-progress">En cours</span>
-            <span>Projet professionnel</span>
+    </article>
+    <article class="chapter chapter--left" id="p-saas-notifications-livraison">
+      <div class="chapter-info">
+        <div class="chapter-top mono">
+          <span class="chapter-n">02<span>/09</span></span>
+          
+          <span class="status is-live">En production</span>
+        </div>
+        <h3 class="chapter-title" data-split><a href="project.html?id=saas-notifications-livraison">Notifications WhatsApp automatiques pour une société de livraison</a></h3>
+        <div class="chapter-body">
+          <p class="chapter-desc">Application web Laravel qui synchronise les colis de plus de 100 expéditeurs depuis la plateforme de suivi Ecotrack et prévient automatiquement chaque client final sur WhatsApp (API WhatsApp Business de Meta), avec suivi des statuts en temps réel, gestion des erreurs et relance en un clic.</p>
+          <dl class="chapter-meta">
+            <div><dt class="mono">Catégorie</dt><dd>SaaS · Projet client</dd></div>
+            <div><dt class="mono">Client</dt><dd>Société de livraison algérienne</dd></div>
+          </dl>
+          <ul class="metrics">
+    <li><strong>100+</strong><span>expéditeurs synchronisés</span></li>
+    <li><strong>15 min</strong><span>cycle de synchronisation</span></li>
+    <li><strong>800+</strong><span>messages WhatsApp par jour</span></li></ul>
+          <ul class="tags tags-sm"><li>Laravel</li><li>PHP</li><li>MySQL</li><li>WhatsApp Business API</li><li>Meta Cloud API</li><li>Ecotrack API</li><li>Supervisor</li><li>Nginx</li><li>VPS Linux</li><li>Git</li></ul>
+          <div class="chapter-actions">
+            
+    <a class="btn btn-primary" href="project.html?id=saas-notifications-livraison"><span class="btn-label">Voir l'étude de cas</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            
           </div>
-          <h3>SaaS de gestion des archives municipales</h3>
-          <p>Conception et développement d'une application web dédiée à la gestion, au classement et à la recherche numérique des archives municipales.</p>
+        </div>
+      </div>
+      <div class="chapter-media" data-reveal-media data-parallax="22">
+    <div class="gallery gallery--stage" data-gallery="saas-notifications-livraison" role="region" aria-roledescription="carousel" aria-label="Captures d'écran — Notifications WhatsApp automatiques pour une société de livraison">
+      <div class="gallery-track" tabindex="0">
+        
+        <figure class="slide" style="--r:1.6000" aria-roledescription="slide" aria-label="1 sur 8">
+          <button type="button" class="slide-open" data-open="0" aria-label="Agrandir : Tableau de bord : colis en cours, envois du jour et échecs">
+            
+    <div class="browser" style="--r:1.6000;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/01-tableau-de-bord.webp" alt="Tableau de bord : colis en cours, envois du jour et échecs" width="1440" height="900" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">01</span>Tableau de bord : colis en cours, envois du jour et échecs</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.6000" aria-roledescription="slide" aria-label="2 sur 8">
+          <button type="button" class="slide-open" data-open="1" aria-label="Agrandir : Historique des messages WhatsApp envoyés">
+            
+    <div class="browser" style="--r:1.6000;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/02-envois-reussis.webp" alt="Historique des messages WhatsApp envoyés" width="1440" height="900" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">02</span>Historique des messages WhatsApp envoyés</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.7370" aria-roledescription="slide" aria-label="3 sur 8">
+          <button type="button" class="slide-open" data-open="2" aria-label="Agrandir : Échecs d'envoi classés par type, avec relance">
+            
+    <div class="browser" style="--r:1.7370;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/03-echecs-envoi.webp" alt="Échecs d'envoi classés par type, avec relance" width="1440" height="829" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">03</span>Échecs d'envoi classés par type, avec relance</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.9277" aria-roledescription="slide" aria-label="4 sur 8">
+          <button type="button" class="slide-open" data-open="3" aria-label="Agrandir : Gestion des expéditeurs et de leurs tokens">
+            
+    <div class="browser" style="--r:1.9277;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/04-expediteurs.webp" alt="Gestion des expéditeurs et de leurs tokens" width="1440" height="747" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">04</span>Gestion des expéditeurs et de leurs tokens</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.6552" aria-roledescription="slide" aria-label="5 sur 8">
+          <button type="button" class="slide-open" data-open="4" aria-label="Agrandir : Points relais configurés par wilaya">
+            
+    <div class="browser" style="--r:1.6552;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/05-points-relais.webp" alt="Points relais configurés par wilaya" width="1440" height="870" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">05</span>Points relais configurés par wilaya</figcaption>
+        </figure>
+        <figure class="slide" style="--r:1.9672" aria-roledescription="slide" aria-label="6 sur 8">
+          <button type="button" class="slide-open" data-open="5" aria-label="Agrandir : Mode d'envoi automatique ou manuel">
+            
+    <div class="browser" style="--r:1.9672;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/06-mode-envoi.webp" alt="Mode d'envoi automatique ou manuel" width="1440" height="732" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">06</span>Mode d'envoi automatique ou manuel</figcaption>
+        </figure>
+        <figure class="slide" style="--r:2.2893" aria-roledescription="slide" aria-label="7 sur 8">
+          <button type="button" class="slide-open" data-open="6" aria-label="Agrandir : Configuration de l'API WhatsApp Cloud et des modèles">
+            
+    <div class="browser" style="--r:2.2893;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/07-whatsapp-api.webp" alt="Configuration de l'API WhatsApp Cloud et des modèles" width="1440" height="629" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">07</span>Configuration de l'API WhatsApp Cloud et des modèles</figcaption>
+        </figure>
+        <figure class="slide" style="--r:2.3723" aria-roledescription="slide" aria-label="8 sur 8">
+          <button type="button" class="slide-open" data-open="7" aria-label="Agrandir : Page de connexion">
+            
+    <div class="browser" style="--r:2.3723;--w:1440px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/notifications/08-connexion.webp" alt="Page de connexion" width="1440" height="607" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">08</span>Page de connexion</figcaption>
+        </figure>
+      </div>
+      
+      <div class="gallery-ui">
+        <span class="gallery-count mono" aria-live="polite"><b data-current>01</b> / 08</span>
+        <div class="gallery-progress" aria-hidden="true"><span></span></div>
+        <div class="gallery-dots" role="group" aria-label="Captures d'écran"><button type="button" data-goto="0" aria-label="Capture 1" aria-current="true"></button><button type="button" data-goto="1" aria-label="Capture 2"></button><button type="button" data-goto="2" aria-label="Capture 3"></button><button type="button" data-goto="3" aria-label="Capture 4"></button><button type="button" data-goto="4" aria-label="Capture 5"></button><button type="button" data-goto="5" aria-label="Capture 6"></button><button type="button" data-goto="6" aria-label="Capture 7"></button><button type="button" data-goto="7" aria-label="Capture 8"></button></div>
+        <div class="gallery-arrows">
+          <button type="button" class="arrow-btn" data-dir="-1" aria-label="Capture précédente"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="arrow-btn" data-dir="1" aria-label="Capture suivante"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div></div>
+    </article>
+    <article class="chapter chapter--right" id="p-saas-archives-municipales">
+      <div class="chapter-info">
+        <div class="chapter-top mono">
+          <span class="chapter-n">03<span>/09</span></span>
+          
+          <span class="status is-progress">En cours</span>
+        </div>
+        <h3 class="chapter-title" data-split><a href="project.html?id=saas-archives-municipales">SaaS de gestion des archives municipales</a></h3>
+        <div class="chapter-body">
+          <p class="chapter-desc">Conception et développement d'une application web dédiée à la gestion, au classement et à la recherche numérique des archives municipales.</p>
+          <dl class="chapter-meta">
+            <div><dt class="mono">Catégorie</dt><dd>SaaS · Projet professionnel</dd></div>
+            <div><dt class="mono">Client</dt><dd>Structure municipale</dd></div>
+          </dl>
+          
           <ul class="tags tags-sm"><li>Laravel</li><li>PHP</li><li>MySQL</li></ul>
-          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <a href="project.html?id=saas-atelier-mecanique" class="work-card glow reveal" aria-label="SaaS de gestion d'atelier mécanique">
-        <div class="work-visual">
-    <div class="browser">
-      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-      <div class="browser-view"><img src="assets/images/sira-services.webp" alt="SaaS de gestion d'atelier mécanique" loading="lazy" decoding="async"></div>
-    </div></div>
-        <div class="work-body">
-          <div class="work-meta mono">
-            <span>04</span>
-            <span class="status is-done">Réalisé</span>
-            <span>Projet en équipe</span>
+          <div class="chapter-actions">
+            
+    <a class="btn btn-primary" href="project.html?id=saas-archives-municipales"><span class="btn-label">Voir l'étude de cas</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            
           </div>
-          <h3>SaaS de gestion d'atelier mécanique</h3>
-          <p>Conception et développement d'une plateforme SaaS de gestion d'atelier mécanique, avec une architecture frontend/backend et des fonctionnalités adaptées aux besoins métier.</p>
+        </div>
+      </div>
+      <div class="chapter-media" data-reveal-media data-parallax="22">
+    <div class="gallery gallery--stage is-single" data-gallery="saas-archives-municipales" role="region" aria-roledescription="carousel" aria-label="Captures d'écran — SaaS de gestion des archives municipales">
+      <div class="gallery-track" tabindex="0">
+        
+        <figure class="slide" style="--r:2.2315" aria-roledescription="slide" aria-label="1 sur 1">
+          <button type="button" class="slide-open" data-open="0" aria-label="Agrandir : SaaS de gestion des archives municipales">
+            
+    <div class="browser" style="--r:2.2315;--w:1600px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/Admin-archivage.webp" alt="SaaS de gestion des archives municipales" width="1600" height="717" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">01</span>SaaS de gestion des archives municipales</figcaption>
+        </figure>
+      </div>
+      
+    </div></div>
+    </article>
+    <article class="chapter chapter--immersive" id="p-saas-atelier-mecanique">
+      <div class="chapter-info">
+        <div class="chapter-top mono">
+          <span class="chapter-n">04<span>/09</span></span>
+          
+          <span class="status is-done">Réalisé</span>
+        </div>
+        <h3 class="chapter-title" data-split><a href="project.html?id=saas-atelier-mecanique">SaaS de gestion d'atelier mécanique</a></h3>
+        <div class="chapter-body">
+          <p class="chapter-desc">Conception et développement d'une plateforme SaaS de gestion d'atelier mécanique, avec une architecture frontend/backend et des fonctionnalités adaptées aux besoins métier.</p>
+          <dl class="chapter-meta">
+            <div><dt class="mono">Catégorie</dt><dd>SaaS · Projet en équipe</dd></div>
+            <div><dt class="mono">Client</dt><dd>Projet en équipe</dd></div>
+          </dl>
+          
           <ul class="tags tags-sm"><li>Angular</li><li>Laravel</li><li>MySQL</li></ul>
-          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
-        </div>
-      </a>
-      <a href="project.html?id=erp-immobilier" class="work-card glow reveal" aria-label="ERP de gestion immobilière">
-        <div class="work-visual">
-    <div class="browser">
-      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
-      <div class="browser-view"><img src="assets/images/immo.webp" alt="ERP de gestion immobilière" loading="lazy" decoding="async"></div>
-    </div></div>
-        <div class="work-body">
-          <div class="work-meta mono">
-            <span>05</span>
-            <span class="status is-other">Non livré</span>
-            <span>Projet en équipe</span>
+          <div class="chapter-actions">
+            
+    <a class="btn btn-primary" href="project.html?id=saas-atelier-mecanique"><span class="btn-label">Voir l'étude de cas</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            
           </div>
-          <h3>ERP de gestion immobilière</h3>
-          <p>Développement du frontend et du backend d'un ERP pour la gestion d'agences immobilières.</p>
-          <ul class="tags tags-sm"><li>React</li><li>Laravel</li><li>MySQL</li></ul>
-          <span class="work-link mono">Voir l'étude de cas <span aria-hidden="true">↗</span></span>
         </div>
-      </a><!--/pr--></div>
-        <div class="center reveal">
-          <a href="projects.html" class="btn btn-ghost"><span data-i18n="projects.all">Voir tous les projets</span><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="chapter-media" data-reveal-media data-parallax="22">
+    <div class="gallery gallery--stage is-single" data-gallery="saas-atelier-mecanique" role="region" aria-roledescription="carousel" aria-label="Captures d'écran — SaaS de gestion d'atelier mécanique">
+      <div class="gallery-track" tabindex="0">
+        
+        <figure class="slide" style="--r:2.2504" aria-roledescription="slide" aria-label="1 sur 1">
+          <button type="button" class="slide-open" data-open="0" aria-label="Agrandir : SaaS de gestion d'atelier mécanique">
+            
+    <div class="browser" style="--r:2.2504;--w:1600px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/sira-services.webp" alt="SaaS de gestion d'atelier mécanique" width="1600" height="711" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">01</span>SaaS de gestion d'atelier mécanique</figcaption>
+        </figure>
+      </div>
+      
+    </div></div>
+    </article>
+    <article class="chapter chapter--left" id="p-erp-immobilier">
+      <div class="chapter-info">
+        <div class="chapter-top mono">
+          <span class="chapter-n">05<span>/09</span></span>
+          
+          <span class="status is-other">Non livré</span>
+        </div>
+        <h3 class="chapter-title" data-split><a href="project.html?id=erp-immobilier">ERP de gestion immobilière</a></h3>
+        <div class="chapter-body">
+          <p class="chapter-desc">Développement du frontend et du backend d'un ERP pour la gestion d'agences immobilières.</p>
+          <dl class="chapter-meta">
+            <div><dt class="mono">Catégorie</dt><dd>Web · Projet en équipe</dd></div>
+            <div><dt class="mono">Client</dt><dd>Projet en équipe</dd></div>
+          </dl>
+          
+          <ul class="tags tags-sm"><li>React</li><li>Laravel</li><li>MySQL</li></ul>
+          <div class="chapter-actions">
+            
+    <a class="btn btn-primary" href="project.html?id=erp-immobilier"><span class="btn-label">Voir l'étude de cas</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="chapter-media" data-reveal-media data-parallax="22">
+    <div class="gallery gallery--stage is-single" data-gallery="erp-immobilier" role="region" aria-roledescription="carousel" aria-label="Captures d'écran — ERP de gestion immobilière">
+      <div class="gallery-track" tabindex="0">
+        
+        <figure class="slide" style="--r:2.1115" aria-roledescription="slide" aria-label="1 sur 1">
+          <button type="button" class="slide-open" data-open="0" aria-label="Agrandir : ERP de gestion immobilière">
+            
+    <div class="browser" style="--r:2.1115;--w:606px">
+      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+      <div class="browser-view"><img src="assets/images/immo.webp" alt="ERP de gestion immobilière" width="606" height="287" loading="lazy" decoding="async"></div>
+    </div>
+            <span class="slide-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+          </button>
+          <figcaption><span class="mono">01</span>ERP de gestion immobilière</figcaption>
+        </figure>
+      </div>
+      
+    </div></div>
+    </article><!--/pr--></div>
+        <div class="work-more reveal">
+          <a href="projects.html" class="work-more-link">
+            <span class="mono" data-pr="projectCount"><!--pr-->09 projets<!--/pr--></span>
+            <span class="work-more-label" data-i18n="projects.all">Voir tous les projets</span>
+            <span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </a>
         </div>
       </div>
     </section>
@@ -266,34 +558,40 @@
     <!-- COMPÉTENCES -->
     <section class="section" id="skills">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-index mono">03</span>
-          <h2 data-i18n="skills.title">Compétences</h2>
+        <header class="section-head">
+          <span class="section-index mono">(03)</span>
+          <h2 data-i18n="skills.title" data-split>Compétences</h2>
         </header>
-        <div class="skills-grid" data-pr="skills"><!--pr-->
-      <article class="skill-card glow reveal">
-        <header><span class="mono">01</span><h3>Frontend</h3></header>
-        <ul class="tags"><li>React</li><li>TypeScript</li><li>Next.js</li><li>Angular</li><li>JavaScript</li><li>Tailwind CSS</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li></ul>
+        <div class="skill-table" data-pr="skills"><!--pr-->
+      <article class="skill-row reveal">
+        <span class="skill-n mono">01</span>
+        <h3>Frontend</h3>
+        <ul class="skill-items"><li>React</li><li>TypeScript</li><li>Next.js</li><li>Angular</li><li>JavaScript</li><li>Tailwind CSS</li><li>HTML5</li><li>CSS3</li><li>Bootstrap</li></ul>
       </article>
-      <article class="skill-card glow reveal">
-        <header><span class="mono">02</span><h3>Backend</h3></header>
-        <ul class="tags"><li>Laravel</li><li>PHP</li><li>Laravel Sanctum</li><li>Java</li><li>Java EE</li><li>C#</li><li>.NET / ASP.NET</li></ul>
+      <article class="skill-row reveal">
+        <span class="skill-n mono">02</span>
+        <h3>Backend</h3>
+        <ul class="skill-items"><li>Laravel</li><li>PHP</li><li>Laravel Sanctum</li><li>Java</li><li>Java EE</li><li>C#</li><li>.NET / ASP.NET</li></ul>
       </article>
-      <article class="skill-card glow reveal">
-        <header><span class="mono">03</span><h3>Bases de données</h3></header>
-        <ul class="tags"><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>Row Level Security</li></ul>
+      <article class="skill-row reveal">
+        <span class="skill-n mono">03</span>
+        <h3>Bases de données</h3>
+        <ul class="skill-items"><li>PostgreSQL</li><li>MySQL</li><li>MariaDB</li><li>Row Level Security</li></ul>
       </article>
-      <article class="skill-card glow reveal">
-        <header><span class="mono">04</span><h3>API &amp; intégration</h3></header>
-        <ul class="tags"><li>REST API</li><li>Intégration de services externes</li><li>WhatsApp Business API</li></ul>
+      <article class="skill-row reveal">
+        <span class="skill-n mono">04</span>
+        <h3>API &amp; intégration</h3>
+        <ul class="skill-items"><li>REST API</li><li>Intégration de services externes</li><li>WhatsApp Business API</li></ul>
       </article>
-      <article class="skill-card glow reveal">
-        <header><span class="mono">05</span><h3>Outils</h3></header>
-        <ul class="tags"><li>Git</li><li>GitHub</li><li>PHPUnit</li><li>Vitest</li><li>Postman</li><li>VS Code</li><li>Claude Code</li><li>Android Studio</li></ul>
+      <article class="skill-row reveal">
+        <span class="skill-n mono">05</span>
+        <h3>Outils</h3>
+        <ul class="skill-items"><li>Git</li><li>GitHub</li><li>PHPUnit</li><li>Vitest</li><li>Postman</li><li>VS Code</li><li>Claude Code</li><li>Android Studio</li></ul>
       </article>
-      <article class="skill-card glow reveal">
-        <header><span class="mono">06</span><h3>Déploiement</h3></header>
-        <ul class="tags"><li>Déploiement sur VPS</li><li>Hostinger</li><li>DNS et noms de domaine</li><li>Netlify</li><li>Linux (notions)</li></ul>
+      <article class="skill-row reveal">
+        <span class="skill-n mono">06</span>
+        <h3>Déploiement</h3>
+        <ul class="skill-items"><li>Déploiement sur VPS</li><li>Hostinger</li><li>DNS et noms de domaine</li><li>Netlify</li><li>Linux (notions)</li></ul>
       </article><!--/pr--></div>
       </div>
     </section>
@@ -301,12 +599,12 @@
     <!-- PARCOURS -->
     <section class="section" id="journey">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-index mono">04</span>
-          <h2 data-i18n="journey.title">Parcours</h2>
+        <header class="section-head">
+          <span class="section-index mono">(04)</span>
+          <h2 data-i18n="journey.title" data-split>Parcours</h2>
         </header>
         <div class="journey">
-          <div>
+          <div class="journey-col">
             <h3 class="col-title mono" data-i18n="exp.title">Expérience</h3>
             <ol class="timeline" data-pr="experience"><!--pr-->
       <li class="tl-item reveal">
@@ -334,7 +632,7 @@
         </div>
       </li><!--/pr--></ol>
           </div>
-          <div>
+          <div class="journey-col">
             <h3 class="col-title mono" data-i18n="edu.title">Formation</h3>
             <ol class="timeline" data-pr="education"><!--pr-->
       <li class="tl-item reveal">
@@ -355,8 +653,8 @@
       </li><!--/pr--></ol>
             <h3 class="col-title mono" data-i18n="assoc.title">Engagement associatif</h3>
             <div class="assoc reveal">
-              <h4 data-pr="assocRole"><!--pr-->Membre fondateur d'AYEN<!--/pr--></h4>
               <span class="mono" data-pr="assocPeriod"><!--pr-->2018 – 2022<!--/pr--></span>
+              <h4 data-pr="assocRole"><!--pr-->Membre fondateur d'AYEN<!--/pr--></h4>
               <p data-pr="assocDesc"><!--pr-->Animation et formation d'activités scientifiques et numériques pour les jeunes. Participation à l'organisation d'initiatives éducatives.<!--/pr--></p>
             </div>
           </div>
@@ -367,23 +665,25 @@
     <!-- CONTACT -->
     <section class="section contact" id="contact">
       <div class="container">
-        <header class="section-head reveal">
-          <span class="section-index mono">05</span>
+        <header class="section-head">
+          <span class="section-index mono">(05)</span>
           <h2 data-i18n="contact.kicker">Contact</h2>
         </header>
-        <div class="contact-box glow reveal">
-          <p class="contact-big" data-i18n="contact.title">Construisons quelque chose ensemble.</p>
-          <p class="contact-sub" data-i18n="contact.sub">Poste, stage, mission freelance ou hackathon : je réponds en français, en anglais ou en arabe.</p>
-          <div class="contact-actions">
-            <a class="contact-mail" href="mailto:hichammellal.dev@gmail.com">hichammellal.dev@gmail.com <span aria-hidden="true">↗</span></a>
-            <button class="btn btn-ghost btn-small" id="copyEmail" type="button" data-i18n="contact.copy">Copier l'e-mail</button>
+        <div class="contact-box">
+          <p class="contact-big" data-i18n="contact.title" data-split>Construisons quelque chose ensemble.</p>
+          <div class="contact-grid">
+            <p class="contact-sub reveal" data-i18n="contact.sub">Poste, stage, mission freelance ou hackathon : je réponds en français, en anglais ou en arabe.</p>
+            <div class="contact-actions reveal">
+              <a class="contact-mail" href="mailto:hichammellal.dev@gmail.com"><span>hichammellal.dev@gmail.com</span> <span aria-hidden="true">↗</span></a>
+              <button class="btn btn-ghost btn-small" id="copyEmail" type="button" data-i18n="contact.copy">Copier l'e-mail</button>
+            </div>
           </div>
-          <ul class="contact-links mono">
-            <li><a href="tel:+213654865281">+213 654 865 281</a></li>
-            <li><a href="https://wa.me/213654865281" target="_blank" rel="noopener">WhatsApp ↗</a></li>
-            <li data-link-row="github" hidden><a href="#" data-link="github" target="_blank" rel="noopener">GitHub ↗</a></li>
-            <li data-link-row="linkedin" hidden><a href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></li>
-            <li><a href="assets/cv/CV-Hicham-Mellal.pdf" data-cv-link download data-i18n="hero.cv">Télécharger mon CV</a></li>
+          <ul class="contact-links reveal">
+            <li><a class="contact-pill" href="tel:+213654865281"><span class="mono" data-i18n="contact.phone">Téléphone</span>+213 654 865 281</a></li>
+            <li><a class="contact-pill" href="https://wa.me/213654865281" target="_blank" rel="noopener"><span class="mono">WhatsApp</span>+213 654 865 281 ↗</a></li>
+            <li data-link-row="github" hidden><a class="contact-pill" href="#" data-link="github" target="_blank" rel="noopener"><span class="mono">GitHub</span>GitHub ↗</a></li>
+            <li data-link-row="linkedin" hidden><a class="contact-pill" href="#" data-link="linkedin" target="_blank" rel="noopener"><span class="mono">LinkedIn</span>LinkedIn ↗</a></li>
+            <li><a class="contact-pill contact-pill--accent" href="assets/cv/CV-Hicham-Mellal.pdf" data-cv-link download><span class="mono">PDF</span><span data-i18n="hero.cv">Télécharger mon CV</span></a></li>
           </ul>
         </div>
       </div>
@@ -391,12 +691,19 @@
   </main>
 
   <footer class="footer">
-    <div class="container footer-inner mono">
-      <span>© <span id="year">2026</span> Hicham Mellal</span>
-      <span data-i18n="footer.made">Conçu et codé à la main, sans framework.</span>
-      <a href="#home" data-i18n="footer.top">Haut de page ↑</a>
+    <div class="container">
+      <div class="footer-inner mono">
+        <span>© <span id="year">2026</span> Hicham Mellal</span>
+        <span data-i18n="footer.made">Conçu et codé à la main, sans framework.</span>
+        <a href="#home" class="footer-top" data-i18n="footer.top">Haut de page ↑</a>
+      </div>
     </div>
   </footer>
+
+  <a href="#home" class="to-top" id="toTop" aria-label="Haut de page" data-i18n-aria="a11y.top">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="22"/><circle class="ring" cx="24" cy="24" r="22" pathLength="100"/></svg>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+  </a>
 
   <script src="js/data.js"></script>
   <script src="js/templates.js"></script>
