@@ -47,19 +47,19 @@ const TPL = (() => {
       view: "Voir l'étude de cas", visit: "Voir le site", featured: "Projet phare",
       client: "Client", category: "Catégorie", status: "Statut", stack: "Stack", role: "Rôle",
       prev: "Capture précédente", next: "Capture suivante", open: "Agrandir", shot: "Capture",
-      of: "sur", gallery: "Captures d'écran", project: "Projet", year: "Année"
+      of: "sur", gallery: "Captures d'écran", project: "Projet", year: "Année", shots: "captures"
     },
     en: {
       view: "Read the case study", visit: "Visit the site", featured: "Featured project",
       client: "Client", category: "Category", status: "Status", stack: "Stack", role: "Role",
       prev: "Previous screenshot", next: "Next screenshot", open: "Enlarge", shot: "Screenshot",
-      of: "of", gallery: "Screenshots", project: "Project", year: "Year"
+      of: "of", gallery: "Screenshots", project: "Project", year: "Year", shots: "screenshots"
     }
   };
 
   const statusClass = (p) => p.status.fr === "Réalisé" || p.status.fr.startsWith("Réalisé") ? "is-done"
     : p.status.fr.startsWith("En cours") ? "is-progress"
-    : p.status.fr === "En production" ? "is-live" : "is-other";
+    : p.status.fr.startsWith("Livré") || p.status.fr === "En production" ? "is-live" : "is-other";
 
   const categoryLabel = (p, lang) => {
     const f = typeof projectFilters !== "undefined" && projectFilters.find((x) => x.key === p.category);
@@ -133,45 +133,33 @@ const TPL = (() => {
   const btn = (href, label, cls = "btn-primary", extra = "") => `
     <a class="btn ${cls}" href="${esc(href)}"${extra}><span class="btn-label">${label}</span><span class="btn-arrow" aria-hidden="true">${arrow("next")}</span></a>`;
 
-  /* Compositions variées : le projet phare en pleine largeur,
-     puis image à gauche, image à droite, image immersive… */
-  const LAYOUTS = ["left", "right", "immersive"];
-  /* k = position dans la liste affichée ; le premier projet phare prend toute la largeur */
-  const layoutsFor = (list) => {
-    const lead = list.length && list[0].featured ? 1 : 0;
-    return list.map((p, k) => (k < lead ? "feature" : LAYOUTS[(k - lead) % LAYOUTS.length]));
-  };
-
-  const chapter = (p, lang, index, total, layout = "left") => {
+  /* Carte projet : grande capture entière (non déformée), titre, courte
+     description, technologies et statut. Toute la carte mène à l'étude de cas,
+     où se trouvent la galerie complète et le plein écran. */
+  const card = (p, lang, index, total) => {
     const T = L[lang];
     const href = `project.html?id=${p.id}`;
-    const many = shots(p, lang).length > 1;
-    const mode = layout === "feature" || (layout === "immersive" && many) ? "rail" : "stage";
+    const src = (p.images && p.images[0]) || (p.gallery && p.gallery.items[0] && p.gallery.items[0].src) || "";
+    const count = shots(p, lang).length;
     return `
-    <article class="chapter chapter--${layout}" id="p-${esc(p.id)}">
-      <div class="chapter-info">
+    <a class="card reveal" href="${esc(href)}" id="p-${esc(p.id)}">
+      <div class="card-media">
+        ${browser(src, tr(p.title, lang))}
+        ${count > 1 ? `<span class="card-count mono">${count} ${T.shots}</span>` : ""}
+      </div>
+      <div class="card-body">
         <div class="chapter-top mono">
           <span class="chapter-n">${pad(index)}<span>/${pad(total)}</span></span>
           ${p.featured ? `<span class="chip chip-accent">${T.featured}</span>` : ""}
           <span class="status ${statusClass(p)}">${esc(tr(p.status, lang))}</span>
         </div>
-        <h3 class="chapter-title" data-split><a href="${esc(href)}">${esc(tr(p.title, lang))}</a></h3>
-        <div class="chapter-body">
-          <p class="chapter-desc">${esc(tr(p.short, lang))}</p>
-          <dl class="chapter-meta">
-            <div><dt class="mono">${T.category}</dt><dd>${esc(categoryLabel(p, lang))} · ${esc(tr(p.type, lang))}</dd></div>
-            ${p.client ? `<div><dt class="mono">${T.client}</dt><dd>${esc(tr(p.client, lang))}</dd></div>` : ""}
-          </dl>
-          ${metrics(p, lang)}
-          ${tags(p.technologies, "tags-sm")}
-          <div class="chapter-actions">
-            ${btn(href, T.view)}
-            ${p.demo ? btn(p.demo, T.visit + " ↗", "btn-ghost", ' target="_blank" rel="noopener"') : ""}
-          </div>
-        </div>
+        <h3 class="card-title">${esc(tr(p.title, lang))}</h3>
+        <p class="card-desc">${esc(tr(p.short, lang))}</p>
+        <p class="card-cat mono">${esc(categoryLabel(p, lang))} · ${esc(tr(p.type, lang))}</p>
+        ${tags(p.technologies.slice(0, 5), "tags-sm")}
+        <span class="card-link">${T.view} <span class="btn-arrow" aria-hidden="true">${arrow("next")}</span></span>
       </div>
-      <div class="chapter-media" data-reveal-media${mode === "stage" ? ' data-parallax="22"' : ""}>${gallery(p, lang, mode)}</div>
-    </article>`;
+    </a>`;
   };
 
   return {
@@ -220,30 +208,14 @@ const TPL = (() => {
     interests: (d, lang) => d.interests.map((i) => `<li>${esc(tr(i, lang))}</li>`).join(""),
 
     /* Projets de l'accueil : le projet phare puis les suivants */
-    homeProjects: (d, lang, count = 5) => {
-      const featured = d.projects.filter((p) => p.featured);
-      const list = [...featured, ...d.projects.filter((p) => !p.featured)].slice(0, count);
-      const layouts = layoutsFor(list);
-      return list.map((p, k) => chapter(p, lang, d.projects.indexOf(p) + 1, d.projects.length, layouts[k])).join("");
+    homeProjects: (d, lang, count = 6) => {
+      const list = [...d.projects.filter((p) => p.featured), ...d.projects.filter((p) => !p.featured)].slice(0, count);
+      return list.map((p) => card(p, lang, d.projects.indexOf(p) + 1, d.projects.length)).join("");
     },
 
-    /* Index compact de tous les projets (page projets) */
-    index: (list, lang, total) => list.map(({ p, i }) => `
-      <li>
-        <a href="#p-${esc(p.id)}">
-          <span class="mono idx-n">${pad(i + 1)}</span>
-          <span class="idx-title">${esc(tr(p.title, lang))}</span>
-          <span class="idx-type">${esc(tr(p.type, lang))}</span>
-          <span class="status ${statusClass(p)} mono">${esc(tr(p.status, lang))}</span>
-        </a>
-      </li>`).join(""),
+    cards: (list, lang, total) => list.map(({ p, i }) => card(p, lang, i + 1, total)).join(""),
 
-    chapters: (list, lang, total) => {
-      const layouts = layoutsFor(list.map(({ p }) => p));
-      return list.map(({ p, i }, k) => chapter(p, lang, i + 1, total, layouts[k])).join("");
-    },
-
-    chapter, gallery, browser, tags, metrics, btn, arrow, img
+    card, gallery, browser, tags, metrics, btn, arrow, img
   };
 })();
 

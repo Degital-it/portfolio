@@ -237,8 +237,8 @@ const portfolioData = {
   },
 
   status: {
-    fr: "En production",
-    en: "In production"
+    fr: "Livré et en production",
+    en: "Delivered and in production"
   },
 
   short: {
@@ -314,7 +314,7 @@ const portfolioData = {
     "Git"
   ],
 
-  filters: ["web", "saas", "backend", "freelance"],
+  filters: ["web", "saas", "backend", "freelance", "delivered"],
 
   images: [
     "assets/images/notifications/01-tableau-de-bord.webp"
@@ -363,8 +363,8 @@ const portfolioData = {
   },
 
   status: {
-    fr: "En cours",
-    en: "In progress"
+    fr: "Livré et en production",
+    en: "Delivered and in production"
   },
 
   short: {
@@ -383,8 +383,8 @@ const portfolioData = {
   },
 
   solution: {
-    fr: "Conception et développement d'une application web avec Laravel et MySQL, destinée à centraliser la gestion des archives municipales. La solution vise à structurer les données archivées et à faciliter leur consultation grâce à un système de recherche organisé. Le projet est actuellement en cours de développement.",
-    en: "Design and development of a web application using Laravel and MySQL to centralize municipal archive management. The solution aims to structure archived data and facilitate access through an organized search system. The project is currently under development."
+    fr: "Conception et développement d'une application web avec Laravel et MySQL, destinée à centraliser la gestion des archives municipales. La solution vise à structurer les données archivées et à faciliter leur consultation grâce à un système de recherche organisé. L'application est livrée et utilisée au quotidien par le client.",
+    en: "Design and development of a web application using Laravel and MySQL to centralize municipal archive management. The solution aims to structure archived data and facilitate access through an organized search system. The application has been delivered and is used daily by the client."
   },
 
   features: {
@@ -415,7 +415,7 @@ const portfolioData = {
     "MySQL"
   ],
 
-  filters: ["web", "saas", "backend", "in-progress"],
+  filters: ["web", "saas", "backend", "delivered"],
 
   images: [
     "assets/images/Admin-archivage.webp"
@@ -441,8 +441,8 @@ const portfolioData = {
     en: "Team project"
   },
   status: {
-    fr: "Réalisé",
-    en: "Delivered"
+    fr: "Livré et en production",
+    en: "Delivered and in production"
   },
   short: {
     fr: "Conception et développement d'une plateforme SaaS de gestion d'atelier mécanique, avec une architecture frontend/backend et des fonctionnalités adaptées aux besoins métier.",
@@ -785,8 +785,8 @@ const portfolioData = {
     en: "Desktop application"
   },
   status: {
-    fr: "Réalisé",
-    en: "Completed"
+    fr: "Livré et en production",
+    en: "Delivered and in production"
   },
   short: {
     fr: "Développement d'une application desktop permettant de centraliser et de simplifier la gestion quotidienne d'un atelier mécanique et de tôlerie : clients, véhicules, prestations, devis, factures et casses.",
@@ -907,4 +907,4 @@ const projectFilters = [
   { key: "personal", fr: "Projet personnel", en: "Personal project" },
   { key: "in-progress", fr: "En cours", en: "In progress" },
   { key: "delivered", fr: "Réalisé", en: "Delivered" }
-];
+];
