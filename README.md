@@ -17,10 +17,15 @@ Portfolio de **Hicham Mellal**, développeur Full-Stack (Laravel, React, TypeScr
 
 HTML, CSS et JavaScript sans framework ni dépendance. Tout le contenu (FR et EN) est dans **`js/data.js`**.
 
+Design éditorial (Space Grotesk, Instrument Serif, Inter, JetBrains Mono ; accent vert acide), projets présentés en grand avec des compositions variées, galeries de captures (flèches, progression, glisser/swipe, plein écran au clavier et au doigt), animations au défilement qui respectent `prefers-reduced-motion`.
+
+Pour ajouter une capture : déposer le `.webp` dans `assets/images/`, l'ajouter au projet dans `js/data.js` (`images` ou `gallery.items`) et indiquer ses dimensions dans `SIZES` en haut de `js/templates.js` (évite les sauts de mise en page).
+
 | Fichier | Rôle |
 |---|---|
 | `js/data.js` | toutes les données du site (textes FR/EN, projets, compétences) |
-| `js/main.js` | thème, langue, rendu des sections, animations |
+| `js/templates.js` | gabarits HTML partagés avec le pré-rendu, dimensions des images |
+| `js/main.js` | thème, langue, rendu des sections, animations, galeries, plein écran, navigation |
 | `js/projects.js`, `js/project-detail.js` | page des projets et page de détail |
 | `scripts/prerender.mjs` | écrit le contenu français directement dans le HTML (SEO) |
 

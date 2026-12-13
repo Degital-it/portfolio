@@ -20,15 +20,14 @@ import vm from "node:vm";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ctx = vm.createContext({});
 vm.runInContext(
-  readFileSync(join(root, "js/data.js"), "utf8") + "\n;globalThis.portfolioData = portfolioData;" +
+  readFileSync(join(root, "js/data.js"), "utf8") +
+  "\n;globalThis.portfolioData = portfolioData; globalThis.projectFilters = projectFilters;" +
   readFileSync(join(root, "js/templates.js"), "utf8"),
   ctx
 );
 const { portfolioData: d, TPL } = ctx;
 const L = "fr";
-
-const featured = d.projects.find((p) => p.featured);
-const others = d.projects.filter((p) => p !== featured);
+const all = d.projects.map((p, i) => ({ p, i }));
 
 const blocks = {
   heroText: TPL.esc(TPL.tr(d.personal.heroText, L)),
@@ -43,9 +42,10 @@ const blocks = {
   assocRole: TPL.esc(TPL.tr(d.associative.role, L)),
   assocPeriod: TPL.esc(TPL.tr(d.associative.period, L)),
   assocDesc: TPL.esc(TPL.tr(d.associative.description, L)),
-  featured: featured ? TPL.featured(featured, L) : "",
-  homeProjects: others.slice(0, 4).map((p, i) => TPL.card(p, L, i + 2)).join(""),
-  allProjects: d.projects.map((p, i) => TPL.card(p, L, i + 1)).join("")
+  homeProjects: TPL.homeProjects(d, L),
+  projectCount: TPL.pad(d.projects.length) + " projets",
+  projectIndex: TPL.index(all, L, d.projects.length),
+  allProjects: TPL.chapters(all, L, d.projects.length)
 };
 
 // Remplit chaque élément data-pr="clé" entre des marqueurs <!--pr-->…<!--/pr-->
