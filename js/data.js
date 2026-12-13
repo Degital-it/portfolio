@@ -92,9 +92,9 @@ const portfolioData = {
   featured: true,
   /* Chiffres clés affichés sur la carte « Projet phare » */
   metrics: [
-    { value: "230+", label: { fr: "tests automatisés", en: "automated tests" } },
+    { value: "1 200+", label: { fr: "tests automatisés", en: "automated tests" } },
     { value: "RLS", label: { fr: "isolation PostgreSQL", en: "PostgreSQL isolation" } },
-    { value: "3", label: { fr: "langues, dont l'arabe RTL", en: "languages incl. Arabic RTL" } }
+    { value: "FR · AR", label: { fr: "arabe de droite à gauche", en: "right-to-left Arabic" } }
   ],
 
   title: {
@@ -120,66 +120,91 @@ const portfolioData = {
   },
 
   short: {
-    fr: "SaaS B2B multi-tenant pour les agences de location de voitures : Laravel 13 + PostgreSQL avec isolation des données par Row Level Security, SPA React + TypeScript en FR / AR / EN, plus de 230 tests automatisés.",
-    en: "Multi-tenant B2B SaaS for car rental agencies: Laravel 13 + PostgreSQL with Row Level Security data isolation, a React + TypeScript SPA in FR / AR / EN, and 230+ automated tests."
+    fr: "Logiciel SaaS B2B pour les agences de location de voitures : flotte, clients, réservations, contrats et abonnements, dans une seule application partagée par plusieurs agences. Laravel 13 + PostgreSQL (Row Level Security), React + TypeScript, interface en français et en arabe, mode sombre et mobile.",
+    en: "B2B SaaS for car rental agencies: fleet, customers, reservations, contracts and subscriptions in a single application shared by many agencies. Laravel 13 + PostgreSQL (Row Level Security), React + TypeScript, French and Arabic interface, dark mode and mobile."
   },
 
   context: {
-    fr: "Rentivo est mon propre produit, destiné à être vendu par abonnement aux agences de location de voitures, d'abord en Algérie puis à l'international. Je le conçois et le développe seul, à partir d'un cahier des charges que j'ai rédigé.",
-    en: "Rentivo is my own product, designed to be sold on a subscription basis to car rental agencies, first in Algeria and then internationally. I design and build it on my own, from a specification I wrote."
+    fr: "Rentivo est mon propre produit, destiné à être vendu par abonnement mensuel aux agences de location de voitures, d'abord en Algérie puis à l'international. Beaucoup d'agences travaillent encore avec des carnets, Excel et WhatsApp : pas de vue claire sur les véhicules disponibles, des contrats papier et des documents clients dispersés. J'ai rédigé le cahier des charges (32 sections), un dictionnaire de champs, un plan des modules et un design system complet, puis je développe l'application module par module, chacun livré de bout en bout (base, API, écrans, tests).",
+    en: "Rentivo is my own product, designed to be sold as a monthly subscription to car rental agencies, first in Algeria and then internationally. Many agencies still run on notebooks, Excel and WhatsApp: no clear view of available cars, paper contracts and scattered customer documents. I wrote the specification (32 sections), a field dictionary, a module plan and a full design system, then build the application module by module, each one delivered end to end (database, API, screens, tests)."
   },
 
   problem: {
-    fr: "Plusieurs agences partagent la même application : les données d'une agence ne doivent jamais être visibles par une autre, même en cas de bug dans le code. Il faut aussi gérer finement les droits des employés (rôles, succursales) et proposer l'interface en arabe (de droite à gauche), en français et en anglais.",
-    en: "Many agencies share the same application: one agency's data must never be visible to another, even if there is a bug in the code. Employee permissions (roles, branches) must also be fine-grained, and the interface must be available in Arabic (right-to-left), French and English."
+    fr: "Plusieurs agences partagent la même application : les données d'une agence ne doivent jamais être visibles par une autre, même en cas de bug dans le code. Un véhicule ne doit jamais être réservé deux fois sur la même période. Les droits des employés doivent être fins (rôles, succursales), les pièces d'identité et permis des clients protégés, les montants exacts, et l'interface utilisable en arabe (de droite à gauche) comme en français, sur ordinateur comme sur téléphone au comptoir.",
+    en: "Many agencies share the same application: one agency's data must never be visible to another, even if there is a bug in the code. A vehicle must never be booked twice for the same period. Employee permissions must be fine-grained (roles, branches), customers' ID cards and licences protected, amounts exact, and the interface usable in Arabic (right-to-left) as well as French, on desktop and on a phone at the counter."
   },
 
   solution: {
-    fr: "Backend Laravel 13 (PHP 8.4) organisé en monolithe modulaire (Actions, FormRequests, Resources). Isolation des données à deux niveaux : un Global Scope Laravel et la Row Level Security de PostgreSQL (avec FORCE), le tenant étant toujours déduit de l'utilisateur connecté côté serveur. Authentification Sanctum en mode SPA (cookies httpOnly + CSRF), rôles et permissions par agence avec spatie/laravel-permission, clés UUIDv7, montants en centimes. Frontend React 19 + TypeScript + Vite + Tailwind + shadcn/ui, TanStack Query et i18next (FR / AR en RTL / EN).",
-    en: "Laravel 13 (PHP 8.4) backend organised as a modular monolith (Actions, FormRequests, Resources). Two layers of data isolation: a Laravel Global Scope and PostgreSQL Row Level Security (with FORCE), with the tenant always resolved server-side from the authenticated user. Sanctum SPA authentication (httpOnly cookies + CSRF), per-agency roles and permissions with spatie/laravel-permission, UUIDv7 keys, amounts stored in cents. React 19 + TypeScript + Vite + Tailwind + shadcn/ui frontend with TanStack Query and i18next (FR / AR in RTL / EN)."
+    fr: "Backend Laravel 13 (PHP 8.4) en monolithe modulaire (Actions, FormRequests, Resources) sur PostgreSQL 18. Isolation des données à deux niveaux : un Global Scope Laravel et la Row Level Security de PostgreSQL (avec FORCE), l'agence étant toujours déduite de l'utilisateur connecté côté serveur. Authentification Sanctum en mode SPA (cookies httpOnly + CSRF), rôles et permissions par agence avec spatie/laravel-permission, clés UUIDv7, montants en centimes, journal d'audit. Frontend React 19 + TypeScript + Vite + Tailwind + shadcn/ui, TanStack Query, i18next (FR / AR en RTL), mode sombre, et un design system unique documenté qui sert de référence à chaque écran. Une Console d'administration séparée (avec double authentification) gère les agences, les plans, les abonnements et la validation des paiements.",
+    en: "Laravel 13 (PHP 8.4) modular monolith (Actions, FormRequests, Resources) on PostgreSQL 18. Two layers of data isolation: a Laravel Global Scope and PostgreSQL Row Level Security (with FORCE), the agency always resolved server-side from the authenticated user. Sanctum SPA authentication (httpOnly cookies + CSRF), per-agency roles and permissions with spatie/laravel-permission, UUIDv7 keys, amounts in cents, audit log. React 19 + TypeScript + Vite + Tailwind + shadcn/ui frontend with TanStack Query, i18next (FR / AR in RTL), dark mode, and a single documented design system used as the reference for every screen. A separate admin Console (with two-factor authentication) manages agencies, plans, subscriptions and payment validation."
   },
 
   features: {
     fr: [
-      "Architecture multi-tenant : une base, Row Level Security PostgreSQL",
-      "Test systématique « l'agence A ne voit pas les données de l'agence B »",
-      "Authentification Sanctum (cookies + CSRF, limitation des tentatives)",
-      "54 permissions, rôles par défaut et rôles personnalisés, succursales",
-      "API employés : création, rôles, désactivation, mot de passe provisoire",
-      "Interface FR / AR (RTL) / EN avec i18next",
-      "Plus de 230 tests backend (PHPUnit) et 80 tests frontend (Vitest)"
+      "Multi-tenant : une seule base, isolation par Row Level Security PostgreSQL, testée agence A contre agence B",
+      "Véhicules : catégories, photos, documents (assurance, contrôle technique, vignette) avec alertes d'échéance, kilométrage, maintenance, état et dommages",
+      "Clients : fiche complète, pièce d'identité et permis, documents, notes, détection des doublons, liste noire",
+      "Réservations : planning de disponibilité, contrôle des conflits côté serveur, location immédiate au comptoir",
+      "Employés et rôles : 54 permissions, rôles personnalisés, succursales, mot de passe provisoire",
+      "Console d'administration : inscriptions, agences, plans et tarifs, abonnements, paiements BaridiMob / CCP validés sur reçu, alertes",
+      "Interface FR / AR (RTL), mode sombre, version mobile (listes en cartes, barre d'onglets)",
+      "Plus de 600 tests backend (PHPUnit) et 600 tests frontend (Vitest)",
+      "À venir : contrats avec état des lieux, signature et PDF FR / AR, paiements et cautions, caisse, tableau de bord"
     ],
     en: [
-      "Multi-tenant architecture: one database, PostgreSQL Row Level Security",
-      "Systematic \"agency A cannot see agency B's data\" tests",
-      "Sanctum authentication (cookies + CSRF, rate limiting)",
-      "54 permissions, default and custom roles, branches",
-      "Employee API: creation, roles, deactivation, temporary passwords",
-      "FR / AR (RTL) / EN interface with i18next",
-      "230+ backend tests (PHPUnit) and 80 frontend tests (Vitest)"
+      "Multi-tenant: one database, PostgreSQL Row Level Security isolation, tested agency A against agency B",
+      "Vehicles: categories, photos, documents (insurance, inspection, road tax) with expiry alerts, mileage, maintenance, condition and damages",
+      "Customers: full profile, ID card and driving licence, documents, notes, duplicate detection, blacklist",
+      "Reservations: availability planning, server-side conflict checks, walk-in rentals at the counter",
+      "Employees and roles: 54 permissions, custom roles, branches, temporary passwords",
+      "Admin Console: sign-ups, agencies, plans and pricing, subscriptions, BaridiMob / CCP payments validated from receipts, alerts",
+      "FR / AR (RTL) interface, dark mode, mobile version (lists as cards, tab bar)",
+      "600+ backend tests (PHPUnit) and 600+ frontend tests (Vitest)",
+      "Coming next: contracts with vehicle inspection, signature and FR / AR PDF, payments and deposits, cash desk, dashboard"
     ]
   },
 
   role: {
-    fr: "Projet mené seul de bout en bout : cahier des charges, architecture, modélisation de la base, backend, frontend, tests et documentation technique.",
-    en: "Solo project, end to end: specification, architecture, database design, backend, frontend, tests and technical documentation."
+    fr: "Projet mené seul de bout en bout : analyse du métier, cahier des charges, architecture, modélisation de la base, design system et maquettes, backend, frontend, tests et documentation technique. Je travaille avec Claude Code comme assistant de développement, en relisant et en validant chaque étape.",
+    en: "Solo project, end to end: business analysis, specification, architecture, database design, design system and mockups, backend, frontend, tests and technical documentation. I use Claude Code as a development assistant, reviewing and validating every step."
   },
 
   technologies: [
     "Laravel 13",
-    "PostgreSQL",
-    "React",
+    "PHP 8.4",
+    "PostgreSQL 18",
+    "React 19",
     "TypeScript",
     "Tailwind CSS",
+    "shadcn/ui",
+    "TanStack Query",
     "Sanctum",
-    "PHPUnit"
+    "PHPUnit",
+    "Vitest"
   ],
 
   filters: ["web", "saas", "backend", "frontend", "personal", "in-progress"],
 
   images: [
-    "assets/images/location.webp"
+    "assets/images/rentivo/01-planning.webp"
   ],
+
+  /* Galerie de la page détail. note = mention sous la galerie */
+  gallery: {
+    note: {
+      fr: "Écrans issus des maquettes de l'application, avec des données de démonstration.",
+      en: "Screens taken from the application mockups, with demo data."
+    },
+    items: [
+      { src: "assets/images/rentivo/01-planning.webp", caption: { fr: "Planning de disponibilité des véhicules", en: "Vehicle availability planning" } },
+      { src: "assets/images/rentivo/02-vehicules.webp", caption: { fr: "Flotte : statuts et échéances des documents", en: "Fleet: statuses and document expiry" } },
+      { src: "assets/images/rentivo/03-fiche-client.webp", caption: { fr: "Fiche client", en: "Customer profile" } },
+      { src: "assets/images/rentivo/04-reservations-arabe-sombre.webp", caption: { fr: "Réservations en arabe (RTL), mode sombre", en: "Reservations in Arabic (RTL), dark mode" } },
+      { src: "assets/images/rentivo/05-contrat-signature.webp", caption: { fr: "Contrat : signature et aperçu PDF", en: "Contract: signature and PDF preview" } },
+      { src: "assets/images/rentivo/06-console-agence.webp", caption: { fr: "Console d'administration : abonnement d'une agence", en: "Admin Console: an agency's subscription" } },
+      { src: "assets/images/rentivo/07-mobile.webp", caption: { fr: "Version mobile, en français et en arabe", en: "Mobile version, in French and Arabic" } }
+    ]
+  },
 
   github: "",
   demo: ""

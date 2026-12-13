@@ -73,6 +73,19 @@ function renderProjectDetail() {
       </aside>
     </div>
 
+    ${p.gallery && p.gallery.items.length ? `
+    <section class="case-gallery reveal">
+      <h2>${fr ? "Captures" : "Screenshots"}</h2>
+      ${p.gallery.note ? `<p class="gallery-note">${esc(t(p.gallery.note))}</p>` : ""}
+      <div class="gallery-grid">
+        ${p.gallery.items.map((g) => `
+        <figure class="gallery-item">
+          <a href="${esc(g.src)}" target="_blank" rel="noopener">${TPL.browser(g.src, t(g.caption))}</a>
+          <figcaption>${esc(t(g.caption))}</figcaption>
+        </figure>`).join("")}
+      </div>
+    </section>` : ""}
+
     <a class="case-next glow" href="project.html?id=${esc(next.id)}">
       <span class="mono">${fr ? "Projet suivant" : "Next project"}</span>
       <strong>${esc(t(next.title))} →</strong>
