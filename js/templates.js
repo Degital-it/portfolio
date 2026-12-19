@@ -22,6 +22,14 @@ const TPL = (() => {
     "assets/images/hicham1.webp": [870, 1080],
     "assets/images/immo.webp": [606, 287],
     "assets/images/java.webp": [902, 498],
+    "assets/images/orderly/01-accueil.webp": [1440, 900],
+    "assets/images/orderly/02-commandes.webp": [1440, 988],
+    "assets/images/orderly/03-fiche-commande.webp": [1440, 1000],
+    "assets/images/orderly/04-expedition.webp": [1440, 860],
+    "assets/images/orderly/05-paniers-abandonnes.webp": [1440, 860],
+    "assets/images/orderly/06-visiteurs.webp": [1440, 860],
+    "assets/images/orderly/07-reglages.webp": [1440, 870],
+    "assets/images/orderly/08-mobile.webp": [1440, 964],
     "assets/images/notifications/01-tableau-de-bord.webp": [1440, 900],
     "assets/images/notifications/02-envois-reussis.webp": [1440, 900],
     "assets/images/notifications/03-echecs-envoi.webp": [1440, 829],
@@ -59,7 +67,7 @@ const TPL = (() => {
 
   const statusClass = (p) => p.status.fr === "Réalisé" || p.status.fr.startsWith("Réalisé") ? "is-done"
     : p.status.fr.startsWith("En cours") ? "is-progress"
-    : p.status.fr.startsWith("Livré") || p.status.fr === "En production" ? "is-live" : "is-other";
+    : p.status.fr.startsWith("Livré") || p.status.fr.startsWith("En production") ? "is-live" : "is-other";
 
   const categoryLabel = (p, lang) => {
     const f = typeof projectFilters !== "undefined" && projectFilters.find((x) => x.key === p.category);
