@@ -209,7 +209,129 @@ const portfolioData = {
   github: "",
   demo: ""
 },
-   
+
+{
+  id: "plateforme-ecommerce-cod",
+
+  title: {
+    fr: "Orderly : plateforme e-commerce COD sur mesure",
+    en: "Orderly: custom cash-on-delivery e-commerce platform"
+  },
+
+  client: {
+    fr: "Projet personnel",
+    en: "Personal project"
+  },
+
+  category: "web",
+
+  type: {
+    fr: "Application métier / plateforme e-commerce",
+    en: "Business application / e-commerce platform"
+  },
+
+  status: {
+    fr: "En production (version 1)",
+    en: "In production (version 1)"
+  },
+
+  short: {
+    fr: "Ma propre alternative à Shopify, sans abonnement, pensée pour vendre et livrer en Algérie : page de vente, prise de commande, appels de confirmation, envoi des colis aux sociétés de livraison par API et suivi, dans une administration installable sur téléphone.",
+    en: "My own Shopify alternative, with no subscription, built to sell and deliver in Algeria: sales page, order intake, confirmation calls, parcel dispatch to delivery companies through their APIs and tracking, in an admin panel that installs on a phone."
+  },
+
+  context: {
+    fr: "Je vends en ligne en Algérie depuis 2023, avec paiement à la livraison (COD). Plutôt que de payer chaque mois un abonnement à Shopify ou à un outil équivalent, peu adaptés à la confirmation par téléphone et aux sociétés de livraison locales, j'ai construit ma propre plateforme pour gérer cette activité de bout en bout.",
+    en: "I have been selling online in Algeria since 2023, with cash on delivery (COD). Instead of paying a monthly subscription to Shopify or a similar tool, which fit poorly with phone confirmation and local delivery companies, I built my own platform to run the business end to end."
+  },
+
+  problem: {
+    fr: "En vente COD, chaque commande doit être confirmée par téléphone avant l'envoi, sinon les colis reviennent. Il fallait suivre les appels et les relances, ne pas perdre les clients qui abandonnent le formulaire, créer les colis chez la société de livraison sans ressaisie, gérer le stock et les variantes (coloris, pointures), être prévenu de chaque commande même loin de l'ordinateur, mesurer l'efficacité des publicités et filtrer les fausses commandes.",
+    en: "With COD, every order has to be confirmed by phone before shipping, otherwise parcels come back. I needed to track calls and follow-ups, keep the customers who abandon the order form, create parcels with the delivery company without retyping anything, manage stock and variants (colours, shoe sizes), be notified of every order even away from the computer, measure ad performance and filter out fake orders."
+  },
+
+  solution: {
+    fr: "Une plateforme web légère : pages de vente et administration en HTML, CSS et JavaScript, logique serveur en fonctions serverless sur Vercel, données dans Supabase (PostgreSQL). Chaque commande suit un parcours clair : nouvelle, à confirmer (jusqu'à 3 appels par jour pendant 3 jours, avec relances), confirmée, expédiée, livrée ou retournée, avec un historique complet. Depuis la fiche de la commande, un clic crée le colis chez World Express (via ECOTRACK) ou Anderson grâce à leurs API, et le numéro de suivi est enregistré sur la commande. Un message WhatsApp prérempli (récapitulatif et photo du produit) s'ouvre en un clic pour confirmer avec le client. Les paniers abandonnés sont enregistrés pendant la saisie du formulaire, avec appel et WhatsApp en un clic. L'administration est installable comme une application (PWA) et envoie une notification push et un message Telegram à chaque nouvelle commande. Un tableau de bord des visiteurs et le suivi Meta (Pixel et API de conversions) mesurent l'efficacité des publicités.",
+    en: "A lightweight web platform: sales pages and admin panel in HTML, CSS and JavaScript, server logic in serverless functions on Vercel, data in Supabase (PostgreSQL). Each order follows a clear flow: new, to confirm (up to 3 calls a day over 3 days, with follow-ups), confirmed, shipped, delivered or returned, with a full history. From the order page, one click creates the parcel with World Express (through ECOTRACK) or Anderson using their APIs, and the tracking number is saved on the order. A prefilled WhatsApp message (summary and product photo) opens in one click to confirm with the customer. Abandoned carts are captured while the form is being filled in, with one-click call and WhatsApp. The admin panel installs like an app (PWA) and sends a push notification and a Telegram message for every new order. A visitor dashboard and Meta tracking (Pixel and Conversions API) measure ad performance."
+  },
+
+  features: {
+    fr: [
+      "Gestion des commandes : statuts, filtres, fiche détaillée et historique de chaque commande",
+      "Suivi des appels de confirmation : jusqu'à 3 tentatives par jour sur 3 jours, avec relances",
+      "Envoi des colis depuis l'administration vers World Express (ECOTRACK) ou Anderson via leurs API, numéro de suivi enregistré sur la commande",
+      "Message WhatsApp prérempli en un clic (récapitulatif et photo du produit) pour confirmer avec le client",
+      "Paniers abandonnés récupérés pendant la saisie, avec appel et WhatsApp en un clic",
+      "Gestion du stock et des variantes (coloris, pointures) sans toucher au code",
+      "Notifications de nouvelle commande sur téléphone (push et Telegram)",
+      "Administration installable comme une application (PWA), adaptée au mobile",
+      "Tableau de bord des visiteurs et entonnoir de conversion",
+      "Suivi publicitaire Meta : Pixel et API de conversions côté serveur",
+      "Protection contre les fausses commandes et accès administrateur sécurisé",
+      "Export des commandes vers Excel"
+    ],
+    en: [
+      "Order management: statuses, filters, detailed order page and full history of each order",
+      "Confirmation call tracking: up to 3 attempts a day over 3 days, with follow-ups",
+      "Parcel dispatch from the admin panel to World Express (ECOTRACK) or Anderson through their APIs, tracking number saved on the order",
+      "One-click prefilled WhatsApp message (summary and product photo) to confirm with the customer",
+      "Abandoned carts captured while the form is filled in, with one-click call and WhatsApp",
+      "Stock and variant management (colours, shoe sizes) without touching the code",
+      "New-order notifications on the phone (push and Telegram)",
+      "Admin panel installable as an app (PWA), mobile-friendly",
+      "Visitor dashboard and conversion funnel",
+      "Meta ad tracking: Pixel and server-side Conversions API",
+      "Fake-order protection and secure admin access",
+      "Order export to Excel"
+    ]
+  },
+
+  role: {
+    fr: "Projet mené seul : conception, développement, déploiement et maintenance. Je l'utilise au quotidien pour ma propre activité de vente en ligne.",
+    en: "Solo project: design, development, deployment and maintenance. I use it every day for my own online sales business."
+  },
+
+  technologies: [
+    "JavaScript",
+    "HTML / CSS",
+    "Vercel Serverless",
+    "Supabase",
+    "PostgreSQL",
+    "ECOTRACK API",
+    "Anderson API",
+    "Web Push (PWA)",
+    "Telegram Bot API",
+    "Meta Pixel & CAPI",
+    "Git"
+  ],
+
+  filters: ["web", "frontend", "backend", "personal", "delivered"],
+
+  images: [
+    "assets/images/orderly/01-accueil.webp"
+  ],
+
+  gallery: {
+    note: {
+      fr: "Écrans de l'application en production, reconstitués avec des données fictives : boutiques, clients, numéros, commandes et chiffres ne sont pas réels, et aucun identifiant ni clé n'est affiché.",
+      en: "Screens of the production application, recreated with fictitious data: stores, customers, phone numbers, orders and figures are not real, and no IDs or keys are shown."
+    },
+    items: [
+      { src: "assets/images/orderly/01-accueil.webp", caption: { fr: "Accueil : commandes, confirmation, chiffre d'affaires et livraison", en: "Home: orders, confirmation, revenue and delivery" } },
+      { src: "assets/images/orderly/02-commandes.webp", caption: { fr: "Commandes : onglets confirmation, expédition et suivi, filtres", en: "Orders: confirmation, shipping and tracking tabs, filters" } },
+      { src: "assets/images/orderly/03-fiche-commande.webp", caption: { fr: "Fiche commande : appels de confirmation sur 3 jours et historique", en: "Order page: confirmation calls over 3 days and history" } },
+      { src: "assets/images/orderly/04-expedition.webp", caption: { fr: "Envoi du colis à la société de livraison par API", en: "Sending the parcel to the delivery company through its API" } },
+      { src: "assets/images/orderly/05-paniers-abandonnes.webp", caption: { fr: "Paniers abandonnés, avec WhatsApp en un clic", en: "Abandoned carts, with one-click WhatsApp" } },
+      { src: "assets/images/orderly/06-visiteurs.webp", caption: { fr: "Visiteurs et entonnoir de conversion", en: "Visitors and conversion funnel" } },
+      { src: "assets/images/orderly/07-reglages.webp", caption: { fr: "Réglages : notifications, variantes et connexions", en: "Settings: notifications, variants and connections" } },
+      { src: "assets/images/orderly/08-mobile.webp", caption: { fr: "Administration sur téléphone (PWA)", en: "Admin panel on a phone (PWA)" } }
+    ]
+  },
+
+  github: "",
+  demo: ""
+},
+
 {
   id: "saas-notifications-livraison",
 
@@ -907,4 +1029,4 @@ const projectFilters = [
   { key: "personal", fr: "Projet personnel", en: "Personal project" },
   { key: "in-progress", fr: "En cours", en: "In progress" },
   { key: "delivered", fr: "Réalisé", en: "Delivered" }
-];
+];
